@@ -18,11 +18,11 @@ Bản hiện tại trên đĩa là cơ sở chỉnh sửa. Quy tắc này áp d�
 
 - **CT DL-CT08CL6-1000/1 có tỷ số 1000:1, đã chốt theo xác nhận của người dùng.** Với một lượt dây sơ cấp: `Iout = Iin / 1000`; ví dụ 10 A AC cho dòng thứ cấp danh định 10 mA. Không ghi tỷ số là giả thiết hoặc chưa xác nhận. Tỷ số danh định không thay thế kiểm tra burden cho phép, tuyến tính, bão hòa, dải dòng và đáp ứng tần số; không coi ví dụ này là số đo thực nghiệm.
 
-- Một node: Blue Pill STM32F103, CT, BPW34, hai MCP6002 và module MAX3485 ở giai đoạn thử.
+- Một node ở giai đoạn thử module: Blue Pill STM32F103, CT, BPW34, hai MCP6002 và module MAX13487E. Node phát qua PA9 → RXD/DI; module tự chuyển chiều, PB0 và TXD/RO để hở trong bài thử chỉ phát.
 - PCB node dùng cấu hình trong BOM/schematic hiện hành; không tự đổi mã, giá trị, chân hoặc footprint.
-- Một gateway: ESP32 DevKit và module MAX13487E. Cấu hình gateway của hệ thống PCB gồm hai bo này.
+- Bài thử module chỉ dùng node → USB–RS485 CH340 → laptop, giữ đủ bốn trường hợp và sáu cột CSV. Cấu hình gateway của hệ thống PCB giữ nguyên ESP32 DevKit và module MAX13487E.
 - Node dùng adapter 5 V riêng; gateway lấy nguồn USB laptop.
-- Node–gateway dùng RS485; gateway–laptop dùng USB. Không tự bổ sung LoRa, pin, cloud hoặc chức năng ngắt điện.
+- Trong hệ thống PCB, node–gateway dùng RS485; gateway–laptop dùng USB. Trong bài thử module, USB–RS485 nhận trực tiếp từ node. Không tự bổ sung LoRa, pin, cloud hoặc chức năng ngắt điện.
 - **Cáp RS485 RBTF 2P22L2 có trở kháng đặc trưng 120 Ω, đã chốt theo xác nhận của người dùng.** Dùng giá trị này khi giải thích lựa chọn điện trở kết thúc đường truyền. Nguồn chốt thông số cáp là người dùng; không gọi là kết quả đo hoặc thông số đã kiểm chứng từ datasheet hãng. Cơ sở nguyên tắc kết thúc đường truyền là Texas Instruments, *The RS-485 Design Guide — SLLA272D*, mục 6 “Bus Termination and Stub Length”.
 - Mạch thực của module MAX13487E chưa được xác nhận; không đoán header hoặc mặc định mức UART tương thích ESP32.
 

@@ -1,0 +1,1287 @@
+
+--- PAGE 1 ---
+Thiết kế mạch Arduino Nano 2 PAGE 1  OF 58 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Thiết kế sơ đồ nguyên lý và 
+bo mạch in Arduino Nano 2 
+sử dụng phần mềm Altium 
+ 
+ 
+ 
+ 
+     V0.1 
+  
+20/09/2021 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE 2 ---
+Thiết kế mạch Arduino Nano 2 PAGE 2  OF 58 
+ 
+ 
+ 
+ 
+  
+Các phiên bản Ngày phát hành Ghi chú 
+0.1 20/09/2021 Phiên bản đầu tiên - Phạm Thanh Tú (ptt.hitech@gmail.com) 
+
+--- PAGE 3 ---
+Thiết kế mạch Arduino Nano 2 PAGE 3  OF 58 
+ 
+MỤC LỤC 
+1  GIỚI THIỆU .................................................... .......................................................... 4  
+1.1  Phạm vi áp dụng ................................................................................................... 4 
+1.2  Các từ viết tắt ........................................................................................................ 4 
+1.3  Arduino Nano 2 ..................................................................................................... 4 
+2  VẼ SƠ ĐỒ NGUYÊN LÝ ARDUINO NANO 2 ............................. ............................. 7  
+2.1  Khởi động Altium Designer ................................................................................... 7 
+2.2  Tạo Project mới .................................................................................................... 8 
+2.3  Thư viện linh kiện ................................................................................................ 10 
+2.3.1  Tạo thư viện linh kiện schematic ............................................................................................. 1 0 
+2.3.2  Tạo linh kiện cho thư viện schematic ...................................................................................... 12 
+2.3.3  Tạo thư viện PCB .................................................................................................................... 18 
+2.3.4  Tạo linh kiện cho thư viện PCB (Footprint) ............................................................................. 19 
+2.4  Sơ đồ nguyên lý .................................................................................................. 23 
+2.4.1  Vẽ sơ đồ nguyên lý .................................................................................................................. 23 
+2.4.2  Xuất BOM (Bill of Materials) .................................................................................................... 28 
+2.5  Thiết kế PCB Layout ........................................................................................... 30 
+2.5.1  Tạo thiết kế PCB layout ........................................................................................................... 30 
+2.5.2  Import DXF, tạo board outline ................................................................................................. 30 
+2.5.3  Import Netlist, Placement ........................................................................................................ 35 
+2.5.4  Thiết lập các quy tắc thiết kế cho bo mạch ............................................................................. 37 
+2.5.5  Routing & Planes ..................................................................................................................... 41 
+2.5.6  Silkscreen ................................................................................................................................ 42 
+2.5.7  Thực hiện kiểm tra lỗi .............................................................................................................. 43 
+2.5.8  Chuẩn bị dữ liệu cho sản xuất ................................................................................................. 46 
+3  TÀI LIỆU THAM KHẢO .......................................................................................... 52  
+4  MỘT SỐ PHÍM TẮT TRONG ALTIUM .................................. ................................. 52  
+4.1  Phím tắt phần thiết kế mạch nguyên lý (SCHEMATIC) ....................................... 52 
+4.2  Phím tắt phần thiết kế mạch in( Layout) ............................................................. 54 
+4.3  Phím tắt phần 3D MODE (3D VISUALIZATION) ................................................. 57 
+ 
+ 
+Danh sách các bảng trong tài liệu 
+Bảng 1-1: Các từ viết tắt trong tài liệu .......................................................................... 4 
+Bảng 1-2: Một số định dạng file theo phần mềm thiết kế ............................................ 4 
+ 
+
+--- PAGE 4 ---
+Thiết kế mạch Arduino Nano 2 PAGE 4  OF 58 
+ 
+1 Giới thiệu 
+1.1 Phạm vi áp dụng 
+Tài liệu này : 
+ Hướng dẫn các bước để thiết kế sơ đồ nguyên lý và bo mạch in A rduino Nano 2 
+bằng phần mềm Altium. 
+ Phù hợp cho các bạn mới bắt đầu làm quen với Altium, muốn sử d ụng phần 
+mềm Altium để thiết kế sơ đồ nguyên lý và bo mạch in. 
+1.2 Các từ viết tắt 
+Bảng 1-1: Các từ viết tắt trong tài liệu 
+Term Description
+BOM Bill Of Materials
+EDA Electronic Desi gn Automation
+EMS Electronic Manufacturin g Services
+HW Hardware
+ID Identification (housing)
+ME Mechanical En gineering
+NI Not-Installed
+PI Power Inte grity
+QA Qualit y Assurance
+RF Radio Frequenc y
+SI Si gnal Integrity
+SW Software
+TBD To Be Done / To Be Defined
+ 
+Bảng 1-2: Một số định dạng file theo phần mềm thiết kế 
+File nature EDA File extension
+Project Altium .Pr jPcb 
+Schematic Altium .SchDoc 
+Schematic symbol library Altium .SCHLIB 
+PCB symbol library Altium .PcbLib 
+Layout Altium .PcbDoc 
+3D ME file (Import to Layout tools) .DXF or IDF (.EMN, .EMP)
+1.3 Arduino Nano 2 
+ 
+Arduino Nano là một bo mạch nhỏ, hoàn chỉnh và giống một breadboard dựa trên  
+ATmega328. Nó chỉ thiếu một giắc cắm nguồn DC, và hoạt động với  cáp USB Mini-B 
+thay vì cáp tiêu chuẩn. 
+ 
+• Vi điều khiển ATmega328 với bootloader được lập trình sẵn 
+• Điện áp đầu vào (khuyến cáo): +7V đến +12V 
+• Điện áp đầu vào (giới hạn): +6V đến +20V 
+• Bộ nhớ Flash 32KB (trong đó 2KB được sử dụng bởi bootloader) 
+• SRAM 2KB 
+• 1KB EEPROM  
+• Tốc độ xung nhịp: 16MHz 
+
+--- PAGE 5 ---
+Thiết kế mạch Arduino Nano 2 PAGE 5  OF 58 
+ 
+Arduino Nano Pinout Configuration 
+Pin Category Pin Name Details 
+Power Vin,3.3V, 5V, GND Vin: Input voltage to Arduino when using an 
+external power source (6-12V). 
+5V: Regulated power supply used to power 
+microcontroller and other components on the 
+board. 
+3.3V: 3.3V supply generated by on-board 
+voltage regulator. Maximum current draw is 
+50mA. 
+GND: Ground pins. 
+Reset Reset Resets the microcontroller. 
+Analog Pins A0 – A7 Used to measure analog voltage in the range 
+of 0-5V 
+Input/Output 
+Pins 
+Digital Pins D0 - 
+D13 
+Can be used as input or output pins. 0V (low) 
+and 5V (high) 
+Serial Rx, Tx Used to receive and transmit TTL serial data. 
+External 
+Interrupts 
+2, 3 To trigger an interrupt. 
+PWM 3, 5, 6, 9, 11 Provides 8-bit PWM output. 
+SPI 10 (SS), 11 
+(MOSI), 12 (MISO) 
+Used for SPI communication. 
+
+--- PAGE 6 ---
+Thiết kế mạch Arduino Nano 2 PAGE 6  OF 58 
+ 
+and 13 (SCK) 
+Inbuilt LED 13 To turn on the inbuilt LED. 
+IIC A4 (SDA), A5 
+(SCA) 
+Used for TWI communication. 
+AREF AREF To provide a reference voltage for input 
+voltage. 
+ Arduino Nano Technical Specifications 
+Microcontroller ATmega328P – 8-bit AVR family microcontroller 
+Operating Voltage 5V 
+Recommended Input Voltage for 
+Vin pin 
+7-12V 
+Analog Input Pins 6 (A0 – A5) 
+Digital I/O Pins 14 (Out of which 6 provide PWM output) 
+DC Current on I/O Pins 40 mA 
+DC Current on 3.3V Pin 50 mA 
+Flash Memory 32 KB (2 KB is used for Bootloader) 
+SRAM 2 KB 
+
+--- PAGE 7 ---
+Thiết kế mạch Arduino Nano 2 PAGE 7  OF 58 
+ 
+EEPROM 1 KB 
+Frequency (Clock Speed) 16 MHz 
+Communication IIC, SPI, USART 
+ 
+ 
+2 Vẽ sơ đồ nguyên lý Arduino Nano 2 
+ 
+2.1 Khởi động Al tium Designer 
+ 
+ Chọn Start – Altium Designer để khởi động phần mềm Altium Designer 
+ 
+ 
+ 
+ 
+ 
+ Giao diện phần mềm Altium Designer 
+ 
+
+
+--- PAGE 8 ---
+Thiết kế mạch Arduino Nano 2 PAGE 8  OF 58 
+ 
+ 
+ 
+2.2 Tạo Project mới 
+ 
+ Từ cửa sổ chính Altium Designer chọn  File – New – Project… Cửa sổ tạo 
+Project mới sẽ xuất hiện.  
+ 
+ 
+ 
+ 
+ Chọn Project Type là PCB. 
+ Gõ tên Project trong vùng Project Name. 
+
+
+--- PAGE 9 ---
+Thiết kế mạch Arduino Nano 2 PAGE 9  OF 58 
+ 
+ Trong vùng Folder, chọn nút …, sau đó chọn thư mục mà bạn sẽ lưu Project 
+trong đó. 
+ 
+ 
+ 
+ Nhấn nút Create để tạo Project. Một Project mới sẽ được tạo, và sẽ chưa có 
+PCB hay schematic nào được thêm vào Project. 
+ 
+ 
+ 
+ Ghi chú:  Bạn có thể mở một Project có sẵn bằng cách chọn File – Open – 
+Project… Chọn đến thư mục mà bạn lưu Project để mở file Project đã lưu.  File 
+Project sẽ có đuôi là .PrjPcb. 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 10 ---
+Thiết kế mạch Arduino Nano 2 PAGE 10  OF 58 
+ 
+2.3 Thư viện linh kiện 
+2.3.1 Tạo thư viện linh kiện schematic 
+ 
+ Từ cửa sổ chính Altium Designer chọn  F i l e  –  N e w  –  L i b r a r y  –  S c h e m a t i c  
+Library. Một thư viện mới sẽ được thêm vào Project với tên Schlib1.Schlib. 
+ 
+ 
+ 
+ Hoặc nhấn chuột phải từ Project, chọn  A d d  N e w  t o  P r o j e c t  –  S c h e m a t i c  
+Library. Một thư viện mới sẽ được thêm vào Project với tên Schlib1.Schlib. 
+ 
+ 
+
+
+--- PAGE 11 ---
+Thiết kế mạch Arduino Nano 2 PAGE 11  OF 58 
+ 
+ Bạn có thể nhấn chuột phải vào tên này và chọn Save As… từ pop-up menu 
+để đổi tên và chọn thư mục lưu trữ cho thư viện. Hoặc khi bạn c họn Save 
+Project thì cũng sẽ được yêu cầu đổi tên cho thư viện mới này. Trong b ài học 
+này bạn sẽ đổi tên thư viện  thành Arduino_Nano_2_V03_Schlib. Schlib. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Ghi chú: Dấu * phía sau tên của Project, library … cho chúng ta biết đã có thay đổi 
+trong các file này và cần được Save lại. 
+ 
+ 
+
+
+--- PAGE 12 ---
+Thiết kế mạch Arduino Nano 2 PAGE 12  OF 58 
+ 
+2.3.2 Tạo linh kiện cho thư viện schematic 
+ 
+ Việc tạo ra linh kiện mới trong Altium rất quan trọng, các lin h kiện điện tử đều 
+được sản xuất theo một số tiêu chuẩn nhất định. Một số linh kiệ n bạn có thể lấy 
+từ thư viện có sẵn của Altium, nhưng sẽ có nhiều linh kiện khôn g có sẵn và bạn 
+cần tạo mới. Đôi khi một số li nh kiện có sẵn nhưng bạn vẫn phải  sửa đổi cho 
+phù hợp với các quy chuẩn thiết kế của công ty và phù hợp với t hiết kế sơ đồ 
+nguyên lý của bạn. 
+ 
+ Chúng ta có thể tạo mới một linh kiện cho thư viện hoặc sao ch ép từ các thư 
+viện có sẵn của các thiết kế trước đó. 
+ 
+ Các bước tạo mới một linh kiện: 
+ 
+ Bước 1: Tìm datasheet 
+Trong phần này tôi sẽ hướng dẫn các bạn tạo một IC nguồn của hã ng 
+Texas Instrument (TI), số hiệu linh kiện (part number) là UA78M05CDCY. 
+Bạn có thể tìm trực tiếp từ trang của TI (www.ti.com) hoặc từ các trang web 
+bán linh kiện như www.digikey.com, www.mouser.com, … 
+ 
+ Bước 2: Xác định đúng linh kiện cần tạo và tiến hành tạo linh kiện 
+ 
+- Trong datasheet của TI sẽ có nhiều part number, bạn phải xác định 
+đúng được part number cần tạo. Ở đây chúng ta sẽ chọn part numb er 
+là UA78M05CDCY, tương ứng với kiểu đóng gói IC là SOT-223. Việc 
+xác định đúng part number và kiểu đóng gói IC là rất quan trọng , nếu 
+không thì linh kiện mua về sẽ không thể lắp được lên bo mạch. 
+ 
+ 
+ 
+- Sau khi đã chọn đúng loại linh kiện, chúng ta sẽ tiến hành tạ o linh kiện 
+mới. Chúng ta chuyển sang Tab SCH Library. Nhấn chọn vào nút Add 
+để tạo linh kiện mới. Một cửa sổ thêm linh kiện sẽ xuất hiên, g õ vào ô 
+Design Item ID  t ê n  UA78M05CDCY, nhấn nút OK để thêm linh kiện 
+mới 
+ 
+
+
+--- PAGE 13 ---
+Thiết kế mạch Arduino Nano 2 PAGE 13  OF 58 
+ 
+ 
+ 
+Linh kiện mới đã được thêm vào thư viện. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 14 ---
+Thiết kế mạch Arduino Nano 2 PAGE 14  OF 58 
+ 
+- Đây chỉ mới là một linh kiện trống, khi bạn nhấn chọn linh ki ện ta sẽ 
+thấy giao diện như hình, bên phải là trang bản vẽ của linh kiện: 
+ 
+ 
+ 
+- Trước khi tiến hành vẽ linh kiện, chúng ta có thể chọn Tools – 
+Documents Options…  để mở cửa sổ Properties và điều chỉnh các 
+tham số như đơn vị, điểm lưới (Grid)… như hình bên phải. 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 15 ---
+Thiết kế mạch Arduino Nano 2 PAGE 15  OF 58 
+ 
+- Sau khi thiết lập xong các tham số, chúng ta sẽ tiến hành vẽ linh kiện 
+UA78M05CDCY. Thông thường chúng ta sẽ dựa vào hình ảnh linh kiện 
+trong datasheet để vẽ. Trong từng trường hợp cụ thể, chúng ta s ẽ cần 
+điều chỉnh linh kiện để phù hợp với schematic mà chúng ta sẽ vẽ  để 
+giúp cho các đường mạch đi rõ ràng, không bị chéo dây… Chúng ta  sẽ 
+tiến hành vẽ linh kiện tương tự như trong datasheet. 
+ 
+ 
+ 
+- Chọn lệnh Place – Line để vẽ đường bao của linh kiện, nhấn phím Tab 
+để điều chỉnh các tham số cho đường bao này. Tiến hành vẽ đường  
+bao theo kích thước mong muốn. Tr ong quá trình vẽ, bạn có thể n hấn 
+phím Space để đổi chế độ vẽ như vuông góc, 45 độ, hay góc bất kỳ. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 16 ---
+Thiết kế mạch Arduino Nano 2 PAGE 16  OF 58 
+ 
+- Chọn lệnh Place – Pin  để đặt chân linh kiện, nhấn phím Tab để điều 
+chỉnh các thuộc tính của chân linh kiện. Tiến hành đặt các chân  linh 
+kiện như trong datasheet. 
+ 
+ 
+ 
+ Bước 3: Thêm các thuộc tính cho linh kiện 
+ 
+- Chọn Tab Properties để thêm các thuộc tính Manufacturer, Part 
+Number … cho linh kiện vừa tạo 
+ 
+
+
+--- PAGE 17 ---
+Thiết kế mạch Arduino Nano 2 PAGE 17  OF 58 
+ 
+- Thêm Footprint cho linh kiện vừa tạo: từ Tab Properties, chọn nút 
+Add… - Footpint , tìm và chọn đúng loại Footprint cho linh kiên này, 
+nhấn nút Ok để xác nhận. 
+ 
+ 
+ 
+ 
+ Lưu ý:  Bạn có thể vẽ đường bao cho linh kiện với hình dạng bất kì 
+bằng công cụ khác như Line, Ellipse, Arc … 
+ 
+- Sau khi hoàn thành việc vẽ li nh kiện, từ cửa sổ thiết kế bạn có thể vào 
+nhấn vào biểu tượng  hoặc chọn File – Save để lưu lại linh kiện 
+vừa tạo.  
+ 
+ Lưu ý:  Chúng ta có thể tạo linh kiện nh iều chân bằng cách tạo file 
+Excel các chân linh kiện và sử dụng Tools – Symbol Wizard… 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 18 ---
+Thiết kế mạch Arduino Nano 2 PAGE 18  OF 58 
+ 
+2.3.3 Tạo thư viện PCB 
+ 
+ Từ cửa sổ chính Altium Designer chọn  File – New – Library – PCB Library . 
+Một thư viện mới sẽ được thêm vào Project với tên PCBlib1.Pcblib. 
+  
+ 
+ 
+ Bạn có thể nhấn chuột phải vào tên này và chọn Save As… từ pop-up menu 
+để đổi tên và chọn thư mục lưu trữ cho thư viện. Hoặc khi bạn c họn Save 
+Project thì cũng sẽ được yêu cầu đổi tên cho thư viện mới này. Trong b ài học 
+này bạn sẽ đổi tên thư viện  thành Arduino_Nano_2_V03_Pcblib. Pcblib. 
+
+
+--- PAGE 19 ---
+Thiết kế mạch Arduino Nano 2 PAGE 19  OF 58 
+ 
+ 
+ 
+ 
+ 
+ Bạn có thể nhấn chuột phải vào tên này và chọn Save As… từ pop-up menu 
+để đổi tên và chọn thư mục lưu trữ cho thư viện. Hoặc khi bạn c họn Save 
+Project thì cũng sẽ được yêu cầu đổi tên cho thư viện mới này. Trong b ài học 
+này bạn sẽ đổi tên thư viện  thành Arduino_Nano_2_V03_Pcblib. Pcblib. 
+ 
+2.3.4 Tạo linh kiện cho thư viện PCB (Footprint) 
+ 
+ Trong phần này chúng ta sẽ tạo F ootprint cho linh kiện schemat ic đã tạo ở trên 
+và đặt tên là SOT223.  
+ Chúng ta có thể tạo mới một linh kiện cho thư viện hoặc sao ch ép từ các thư 
+viện có sẵn của các thiết kế trước đó. 
+ Thông tin linh kiện trên datasheet. Đây là kích thước thật của  linh kiện, chúng ta 
+cần tính toán để có kích thước chân hàn linh kiện phù hợp (pads tack). Tham 
+khảo cách tính padstack trong tài liệu “PCB_Footprint_CONV.pdf” , IPC_7351, 
+HADCO… hoặc theo các thông tin trong datasheet (nếu có). 
+
+
+--- PAGE 20 ---
+Thiết kế mạch Arduino Nano 2 PAGE 20  OF 58 
+ 
+ 
+ 
+ Kích thước theo layout: 
+ 
+ 
+
+
+--- PAGE 21 ---
+Thiết kế mạch Arduino Nano 2 PAGE 21  OF 58 
+ 
+ Các bước tạo mới một linh kiện: 
+ 
+ Bước 1: Đọc datasheet, tính toán kích thước cho các padstack. Footprin t 
+chúng ta sẽ tạo có 2 loại padsta ck: 3,25mm X 2,15mm (128mil X 8 5mil) và 
+0,95mm X 2,15mm (38mil X 85mil). 
+ 
+ Bước 2: Tạo padstack và đặt các chân theo thứ tự như trong datasheet. 
+ 
+- Chúng ta chuyển sang Tab PCB Library. Nhấn chọn vào nút Add 
+để tạo footprint mới. Một f ootprint với tên mặc định 
+“PCBComponent_1” sẽ được thêm vào thư viện. Nhấn double click 
+vào tên này, cửa sổ PCB Library Footprint sẽ được mở, gõ vào ô 
+Name tên SOT223, Description, chọn Type là Standard,… nhấn nút 
+OK để hoàn thành.  
+ 
+ 
+ 
+- Tạo padstack đặt các chân linh kiện theo thứ tự và vị trí the o 
+datasheet. 
+ 
+ 
+
+
+--- PAGE 22 ---
+Thiết kế mạch Arduino Nano 2 PAGE 22  OF 58 
+ 
+ 
+- Vẽ hình dạng cho linh kiện (Overlay) theo kích thước trong 
+datasheet. Thêm text đánh dấu chân linh kiện để tiện cho việc h àn 
+linh kiện hoặc đo kiểm, sửa chữa mạch. Đo kích thước nếu cần. 
+ 
+ 
+ 
+- Vẽ hình dạng 3D trên lớp Mechan ical (ví dụ: Top_3D_Body) và thêm 
+chiều cao cho linh kiện, chiều cao Max của linh kiện là 1,8mm 
+(71mil).  
+ 
+ 
+- Nếu chúng ta có file 3D của linh kiện, chúng ta có thể thêm t rực tiếp 
+vào footprint. Trong trường hợp này chúng ta không cần vẽ hình 
+dạng 3D trên lớp Mechanical. 
+ 
+ 
+ 
+ Lưu ý: Chúng ta có thể tạo nhanh các f ootprint chuẩn như QFP, SOP, 
+DIP, BGA… sử dụng Tools – Footprint Wizard… 
+ 
+
+
+--- PAGE 23 ---
+Thiết kế mạch Arduino Nano 2 PAGE 23  OF 58 
+ 
+2.4 Sơ đồ nguyên lý 
+ 
+2.4.1 Vẽ sơ đồ nguyên lý 
+ 
+ Sau khi tạo xong các linh kiện cho thư viện, bạn sẽ tiến hành đặt linh kiện vào 
+trang thiết kế, tiến hành nối dây cho các chân linh kiện để hoà n tất một thiết kế 
+sơ đồ nguyên lý. Lưu ý thiết lập đường dẫn đúng cho library để đảm bảo lấy 
+đúng linh kiện cần dùng. 
+ Một số từ khóa được sử dụng nhiều: 
+ 
+R                          Điện trở 
+RESISTOR VAR  Biến trở 
+CAP                     Tụ điện 
+CAP NP               Tụ không phân cực 
+RELAY                 Rơ le 
+LED                      Đèn led 
+FUSE                   Cầu chì 
+DIODE                  Đi ốt 
+DIODE ZENER     Đi ốt ổn áp 
+NPN                     Transistor NPN 
+PNP                     Transistor PNP 
+CRYSTAL            Thạch anh 
+BRIDGE               Cầu diode 
+SW                       Nút nhấn 
+HEADER              Chân cắm 
+CONNECTOR       Đầu cắm 
+…v.v… 
+ 
+ Các bước vẽ sơ đồ nguyên lý: 
+ 
+ Bước 1: Mở trang thiết kế - Tạo thêm trang thiết kế mới 
+ 
+- Từ cửa sổ chính Altium Designer chọn  File – New – Schematic. Một 
+Schematic mới sẽ được thêm vào Project với tên Sheet1.Schdoc. 
+ 
+ 
+
+
+--- PAGE 24 ---
+Thiết kế mạch Arduino Nano 2 PAGE 24  OF 58 
+ 
+- Bạn có thể nhấn chuột phải vào tên này và chọn Save As… từ pop-up 
+menu để đổi tên và chọn thư mục lưu trữ schematic. Trong bài học nà y 
+bạn sẽ đổi tên schematic  thành Arduino_Nano_2_V03_Sch.Schdoc 
+ 
+- Chọn Tab Properties, điều chỉnh các tham số như đơn vị, điểm lưới 
+(Grid), kích thước trang thiết kế… 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 25 ---
+Thiết kế mạch Arduino Nano 2 PAGE 25  OF 58 
+ 
+ Bước 2: Tìm và đặt linh kiện 
+ 
+- Dùng lệnh Place – Part…  từ menu chính, xem Tab Components đ ể  
+tìm chọn linh kiện và đặt linh kiện vào trang thiết kế.  
+ 
+ 
+ 
+- Chọn ATMEGA168-20AU, double click để chọn và đặt linh kiện nà y ra 
+trang thiết kế. Tên mặc định của linh kiện sẽ là U?. Chúng ta c ó thể 
+double click vào linh kiện và thay đổi tên cho từng linh kiện, ví dụ đổi U? 
+thành U1 trong cửa sổ Properties.  
+ 
+ 
+
+
+--- PAGE 26 ---
+Thiết kế mạch Arduino Nano 2 PAGE 26  OF 58 
+ 
+- Chọn các linh kiện cần cho thiết kế và đặt ra trang thiết kế,  bố trí cho 
+phù hợp. Chúng ta sẽ sửa tên của linh kiện theo bản vẽ có sẵn. (Chúng 
+ta có thể để dấu ? cho các linh kiện đặt vào và sẽ chạy tự động để đánh 
+số cho các linh kiện này, tuy nhiên việc này có thể làm cho việ c đặt tên 
+không đúng như bản vẽ có sẵn). 
+ 
+ 
+ 
+- Đặt nguồn và GND cho thiết kế. 
+ 
+ 
+
+
+--- PAGE 27 ---
+Thiết kế mạch Arduino Nano 2 PAGE 27  OF 58 
+ 
+ Bước 3: Nối dây và đặt nhãn cho các tín hiệu 
+ 
+- Dùng lệnh Place – Wire  để thực hiện nối dây, nối các chân linh kiện 
+theo yêu cầu thiết kế. 
+- Đặt các điểm nối  hoặc các chân no connect  nếu cần 
+- Để dễ dàng quản lý các tín hiệu trong quá trình thiết kế, đặc  biệt là các 
+tín hiệu nguồn, GND, clock, diffe rential pair… bạn cần phải đặt  nhãn 
+cho các tín hiệu này, sử dụng lệnh Place – Net Label  
+ 
+ 
+ 
+ Bước 4: Thêm text, ghi chú … 
+ 
+- Bạn có thể dùng lệnh Place – Text String, hoặc Place – Drawing 
+Tools (Arc, Line, Rectangle, …) để thêm các ghi chú cho thiết kế. 
+ 
+ Bước 5: Chạy chương trình kiểm tra lỗi 
+ 
+- Sau khi hoàn tất việc vẽ sơ đồ nguyên lý, bạn cần chạy chương  trình 
+kiểm tra và sửa lỗi. Chọn Project – Validate PCB Project … 
+ 
+ 
+
+
+--- PAGE 28 ---
+Thiết kế mạch Arduino Nano 2 PAGE 28  OF 58 
+ 
+- Từ Panels, chọn Messages để hiển thị cửa sổ thông báo lỗi, xem và 
+sửa hết các lỗi từ cửa sổ thông bào này trước khi tiến hành Imp ort 
+Netlist vào PCB. 
+ 
+ 
+ 
+ Lưu ý: Chúng ta có thể vào Project – Project Options…  để bật các 
+mục cần kiểm tra lỗi. 
+ 
+ 
+ 
+2.4.2 Xuất BOM (Bill of Materials) 
+ 
+ Sau khi hoàn tất vẽ sơ đồ nguyên lý và sửa tất cả các lỗi khi chạy chương trình 
+kiểm tra lỗi, chúng ta sẽ tiến hành xuất BOM (Bill of Materials) phục vụ cho việc 
+mua linh kiện và tạo footprint cho PCB layout 
+ Chọn Reports – Bill of Materials …  từ menu chính. Cửa sổ Bill of Materials sẽ 
+hiện ra. 
+ Chúng ta sẽ chọn các tùy chọn theo yêu cầu, nhấn chọn nút Export… để xuất 
+BOM. 
+
+
+--- PAGE 29 ---
+Thiết kế mạch Arduino Nano 2 PAGE 29  OF 58 
+ 
+ 
+ 
+ BOM file được tạo có dạng như sau: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 30 ---
+Thiết kế mạch Arduino Nano 2 PAGE 30  OF 58 
+ 
+2.5 Thiết kế PCB Layout 
+ 
+2.5.1 Tạo thiết kế PCB layout 
+ 
+ Từ cửa sổ chính Altium Designer chọn  File – New – PCB . Một thiết kế PCB 
+mới sẽ được thêm vào Project với tên PCB1.Pcbdoc. 
+ 
+ 
+ 
+ Nhấn chuột phải, chọn Save as…  lưu tên file thành   
+Arduino_Nano_2_V03.Pcbdoc. 
+ 
+ 
+ 
+2.5.2 Import DXF, tạo board outline 
+ 
+ Chúng ta có thể vẽ board outli ne bằng cách sử dụng các lệnh vẽ Line, Arc…  
+ Hoặc có thể Import DXF và tạo board outline từ DXF, đây là cách hay dùng 
+trong thực tế thiết kế bo mạch. 
+ 
+- Thực hiện lệnh File – Import – DXF/DWG 
+
+
+--- PAGE 31 ---
+Thiết kế mạch Arduino Nano 2 PAGE 31  OF 58 
+ 
+- Tìm và chọn file DXF  cần import, nhấn vào nút Open để tiến hành 
+import 
+ 
+ 
+ 
+- Thiết lập các tham số cần thiết, nhấn chọn OK để hoàn thành quá trình 
+import. 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 32 ---
+Thiết kế mạch Arduino Nano 2 PAGE 32  OF 58 
+ 
+- DXF đã được import. Kiểm tra để đảm bảo DXF đã được import vào 
+đầy đủ và đúng kích thước. 
+ 
+ 
+ 
+- DXF mà chúng ta vừa import v ào sẽ có trên nhiều lớp. Chúng ta có thể 
+chuyển hết vào một lớp để dễ kiểm soát. Ở đây chúng ta sẽ chuyển hết 
+vào lớp Mechanicl 6 và đổi tên lớp thành DXF. 
+ 
+ 
+
+
+--- PAGE 33 ---
+Thiết kế mạch Arduino Nano 2 PAGE 33  OF 58 
+ 
+- Từ Panels, chọn View Configuration để mở cửa sổ View 
+Configuration, double click vào lớp Mechanical 6 để thực hiện đổi tên. 
+ 
+ 
+ 
+- Chúng ta đã hoàn tất bước import DXF vào PCB 
+ 
+ 
+ 
+
+
+--- PAGE 34 ---
+Thiết kế mạch Arduino Nano 2 PAGE 34  OF 58 
+ 
+- Tiếp theo, chúng ta sẽ tạo board outline từ DXF vừa mới import vào. Từ 
+dữ liệu DXF vừa import, chọn các đường vẽ cho hình dạng của board 
+mạch (nhấn Shift + nhấn nút chuột trái để chọn nhiều đối tượng). Sau 
+khi chọn xong, từ menu chính chọn Design – Board Shape – Define 
+Board Shape from Selected Objects, board outline sẽ được tạo theo 
+các đường đã chọn. 
+ 
+ 
+ 
+- Đặt lại tọa độ gốc cho thiết kế: Chọn lệnh Edit – Origin – Set, sau đó 
+chọn lại tọa độ gốc như hình 
+ 
+ 
+
+
+--- PAGE 35 ---
+Thiết kế mạch Arduino Nano 2 PAGE 35  OF 58 
+ 
+2.5.3 Import Netlist, Placement  
+ 
+ Chọn Design – Import Changes From Arduino_Nano_2_V03.PriPcb để thực 
+hiện import netlist vào PCB 
+ 
+ 
+ 
+ C ử a  s ổ  Engineering Change Order xuất hiện. Nhấn chọn nút Validate 
+Changes để kiểm tra lỗi; nhấn nút Report Changes để xem chi tiết lỗi và xuất 
+ra file để kiểm tra, báo cáo; nhấn nút Execute Changes để tiến hành import 
+netlist vào PCB 
+ 
+ 
+ 
+
+
+--- PAGE 36 ---
+Thiết kế mạch Arduino Nano 2 PAGE 36  OF 58 
+ 
+ Trạng thái sau khi thực hiện Execute Changes 
+ 
+ 
+ 
+ Board đã import netlist thành công , các linh kiện đã được đặt ra board 
+ 
+ 
+ 
+ Bước tiếp theo, chúng ta sẽ ti ến hành đặt linh kiện vào bên trong board outline: 
+đặt các linh kiện theo các vị trí cơ khí trước, tiếp theo là các linh kiện chính (IC), 
+đặt các linh kiện theo các yêu cầu đặt biệt như LED, Sensor, Crystal … sau đó 
+là các linh kiện khác dựa theo schematic 
+ 
+ 
+
+
+--- PAGE 37 ---
+Thiết kế mạch Arduino Nano 2 PAGE 37  OF 58 
+ 
+ Chúng ta cũng có thể đặt thêm 4 m ounting hole ở 4 góc board để giúp cố định 
+board trong quá trình sản xuất, bring up, test, làm việc … 
+ Đặt thêm Fiducial ở 3 góc trên mỗ i mặt bo, giúp cho việc lắp ráp linh kiện SMT. 
+ 
+ 
+ 
+2.5.4 Thiết lập các quy tắc thiết kế cho bo mạch 
+ 
+ 
+2.5.4.1 Thiết lập Layer stackup và Via Type 
+ 
+ Từ menu chính, chọn Design – Layer Stack Manager… cửa sổ Layer stackup 
+sẽ được mở. Điều chỉnh độ dày cho các lớp. 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 38 ---
+Thiết kế mạch Arduino Nano 2 PAGE 38  OF 58 
+ 
+ Chọn qua Tab Via Types, chọn nút Add để thêm via hoặc chọn nút Remove để 
+xóa via khỏi Layer stackup. 
+ 
+ 
+ 
+2.5.4.2 Tạo Net class 
+ 
+ Tạo các các nhóm net ( Net class) có chung thuộc tính để dễ dàng hơn trong 
+quá trình quản lý, kiểm soát. Ở đây chúng ta sẽ tạo một net class cho các net 
+nguồn, đặt tên là POWER. 
+ Từ menu chính, chọn Design – Classes… cửa sổ Object Class Explorer xuất 
+hiện. Nhấn chuột phải vào Net Classes và chọn Add Class, một New class sẽ 
+được tạo, nhấn chọn New class và đổi tên thành POWER. 
+ 
+ 
+
+
+--- PAGE 39 ---
+Thiết kế mạch Arduino Nano 2 PAGE 39  OF 58 
+ 
+ Nhấn chọn POWER, double click vào tên net để thêm net vào POWER class. 
+Chúng ta sẽ thêm 5 net: 3V3, +5V, VIN, VUSB, COM vào trong POWER class. 
+Nhấn OK để hoàn thành việc tạo Net class. 
+ 
+ 
+ 
+2.5.4.3 Thiết lập các giá trị cho Design Rules 
+ 
+ Thiết lập kích thước via sẽ s ử dụng trong bo mạch: Từ menu chính, chọn 
+Design – Rules… Từ cửa sổ PCB Rules and Constraints Editor, chọn 
+Routing – Routing Via Stype, đặt tên cho via và thiết lập các giá trị kích thước 
+cho via, nhấn Apply để lưu những thay đổi hoặc nhấn OK để lưu những thay 
+đổi và đóng cửa sổ PCB rules. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 40 ---
+Thiết kế mạch Arduino Nano 2 PAGE 40  OF 58 
+ 
+ Thiết lập độ rộng đường mạch s ẽ sử dụng trong bo mạch: Từ cửa sổ PCB 
+Rules and Constraints Editor, chọn Routing – Width, đặt tên cho Rule và 
+thiết lập các giá trị độ rộng cho đường mạch. Chúng ta sẽ thiết lập cho 
+DEFAULT và POWER. 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 41 ---
+Thiết kế mạch Arduino Nano 2 PAGE 41  OF 58 
+ 
+ Thiết lập giá trị khoảng cách g iữa các đối tượng trong bo mạch: Từ cửa sổ PCB 
+Rules and Constraints Editor, chọn Electrical – Clearance, đặt tên cho Rule 
+và thiết lập các giá trị khoảng cách giữa các đối tượng. 
+ 
+ 
+ 
+2.5.5 Routing & Planes 
+ 
+ Sau khi thiết lập các quy tắc  thiết kế cho bo mạch, chúng ta sẽ tiến hành kết nối 
+dây cho các net 
+ 
+ 
+
+
+--- PAGE 42 ---
+Thiết kế mạch Arduino Nano 2 PAGE 42  OF 58 
+ 
+ Cắt shape ( Copper pour) cho net COM trêm TOP và BOTTOM. 
+ 
+ 
+ 
+2.5.6 Silkscreen 
+ 
+ Sắp xếp silkscreen cho bo mạch 
+ 
+ 
+
+
+--- PAGE 43 ---
+Thiết kế mạch Arduino Nano 2 PAGE 43  OF 58 
+ 
+2.5.7 Thực hiện kiểm tra lỗi 
+ 
+ Thực hiện Report – Board Information, đánh dấu chọn vào Routing 
+Information, nhấn Report để kiểm tra xem board đã được kết nối hết hay chưa 
+(100%). 
+ 
+ 
+ 
+ Thực hiện Tools – Design Rule Check…, nhấn chọn Run Design Rule 
+Check… để thực hiện báo cáo các lỗi xuất hiện trên bo mạch. 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 44 ---
+Thiết kế mạch Arduino Nano 2 PAGE 44  OF 58 
+ 
+ 
+ Kết quả Run Design Rule Check…  
+ 
+ 
+ 
+ Xem kết quả chi tiết từ Report. Chúng ta có thể double click vào bất kì lỗi nào 
+trong report để nhảy đến lỗi trên bo mạch, xem và sửa lỗi. 
+ 
+ 
+
+
+--- PAGE 45 ---
+Thiết kế mạch Arduino Nano 2 PAGE 45  OF 58 
+ 
+ 
+ Đối với một số lỗi, chúng  ta có thể bỏ qua bằng cách Waive Violation như sau 
+ 
+ 
+ 
+ Chúng ta có thể Unwaive Violation bằng cách chọn Panels – PCB Rules and 
+Violations, nhấn chuột phải vào DRC,  chọn Unwaive Selected Violations để 
+khôi phục lại lỗi này trên bo mạch. 
+ 
+
+
+--- PAGE 46 ---
+Thiết kế mạch Arduino Nano 2 PAGE 46  OF 58 
+ 
+ 
+2.5.8 Chuẩn bị dữ liệu cho sản xuất 
+ 
+2.5.8.1 Thêm FAB NOTES, stackup, dimension,… 
+ 
+ Đo kích thước bo mạch, thêm FAB_NOTES vào bo mạch: tạo thêm lớp 
+FAB_NOTES và thêm các thông tin về fab notes vào lớp này. 
+ 
+
+
+--- PAGE 47 ---
+Thiết kế mạch Arduino Nano 2 PAGE 47  OF 58 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 48 ---
+Thiết kế mạch Arduino Nano 2 PAGE 48  OF 58 
+ 
+ Thêm Layer stackup vào bo mạch, đặt trên cùng lớp FAB_NOTES. Sử dụng 
+lệnh Place – Layer Stack Table , trong cửa sổ Properties, tắt dấu chọn Show 
+Board Map, bật Show Total Board Thickness 
+ 
+ 
+ 
+ Thêm Drill Drawing vào bo mạch, sử dụng lệnh Place – Drill Table 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 49 ---
+Thiết kế mạch Arduino Nano 2 PAGE 49  OF 58 
+ 
+ Thêm khung bản vẽ vào bo mạch 
+ 
+ 
+ 
+2.5.8.2 Xuất gerbers 
+ 
+ Từ menu chính chọn File – New – Output Job File để tạo một một Output Job 
+File mới, lưu lại với tên Arduino_Nano_2_V03.OutJob 
+ 
+ 
+ 
+ 
+ 
+
+
+--- PAGE 50 ---
+Thiết kế mạch Arduino Nano 2 PAGE 50  OF 58 
+ 
+ Thiết lập các tham số để x uất gerbers và in ra PDF 
+ 
+ 
+ 
+ Xuất dữ liệu gerbers: chọn File – Fabrication Outputs để xuất ra các dữ liệu 
+như Drill Drawings, Gerber Files, IPC-2581, NC Drill Files, ODB++ Files, 
+Test Point Report. Tất cả các file được tạo ra sẽ nằm trong folder Project 
+Outputs. 
+ 
+ 
+
+
+--- PAGE 51 ---
+Thiết kế mạch Arduino Nano 2 PAGE 51  OF 58 
+ 
+ 
+ Xuất dữ liệu Assembly: chọn File – Assembly Output để xuất ra các dữ liệu 
+như Assembly Drawings, Generates Pick and Place Files, Test Point 
+Report. Tất cả các file được tạo ra sẽ nằm trong folder Project Outputs. 
+ 
+ 
+ 
+2.5.8.3 Kiểm tra gerbers, kiểm tra short/open… 
+ 
+ Sau khi đã xuất xong gerbers, c húng ta cần phải kiểm tra để đảm bảo dữ liệu 
+xuất ra đúng, đầy đủ và không có lỗi. Có thể sử phần mềm Camstatic của Altium 
+hoặc các phần mềm kiểm tra gerbers khác như CAM350, Gerbtool, Valor… 
+ 
+ 
+ 
+
+
+--- PAGE 52 ---
+Thiết kế mạch Arduino Nano 2 PAGE 52  OF 58 
+ 
+3 Tài liệu tham khảo 
+ 
+1./ Altium Designer Documentation | Altium Designer 21 User Manual | 
+Documentation 
+ 
+2./ Printed Circuits Handbook - Sixth Editor 
+ 
+3./ HADCO_PCB_Design_For_Manufacturability 
+ 
+4./ Các tài liệu IPC 
+ 
+4 Một số phím tắt trong Altium 
+ 
+4.1 Phím tắt phần thiết kế mạch nguyên lý (SCHEMATIC) 
+ 
+Phím tắt Chức năng 
+X Quay linh kiện theo trục X (Đối xứng qua trục X). 
+Y Quay linh kiện theo trục Y (Đối xứng qua trục Y). 
+Space Xoay linh kiện 90 độ. 
+ALT + Click 
+(chọn Net) 
+Highlight những Net có cùng tên (Làm mờ toàn bộ các phần còn lạ i 
+của bản vẽ SCH) 
+Shift + Ctrl + C Clear mọi áp dụng trên SCH 
+Ctrl + Click và 
+kéo Di chuyển linh kiện đi cùng với dây (Giống như trong Proteus) 
+Shift + Space Xoay linh kiện 45 độ. 
+Shift + Left Click Copy linh kiện. 
+Shift + Click và 
+kéo Kéo linh kiện ra. 
+
+--- PAGE 53 ---
+Thiết kế mạch Arduino Nano 2 PAGE 53  OF 58 
+ 
+Ctrl+Shift+L 
+(hoặc A L) Căn chỉnh các linh kiện thẳng hàng dọc. 
+Ctrl+Shift+T 
+(hoặc A T) Căn chỉnh các linh kiện thẳng hàng ngang. 
+Ctrl+Shift+H 
+(hoặc A H) Căn chỉnh các linh kiện cách đều nhau theo hàng ngang. 
+Ctrl+Shift+V 
+(hoặc A V) Căn chỉnh các linh kiện cách đều nhau theo hàng dọc. 
+Ctrl + M Đo khoảng cách. 
+C C Biên dịch Project – Kiểm tra các lỗi kết nối, port. 
+D B Lấy linh kiện trong thư viện. 
+D O Thay đổi thông số bản vẽ. 
+D U Update nguyên lý sang mạch in. 
+J C Nhảy đến linh kiện. 
+P B Vẽ đường bus. 
+P N Đặt tên cho đường dây. 
+P O Lấy GND. 
+P T Thêm Text. 
+P W Để đi dây nối chân linh kiện. 
+P V N Đánh dấu chân không dùng. 
+
+--- PAGE 54 ---
+Thiết kế mạch Arduino Nano 2 PAGE 54  OF 58 
+ 
+T A Mở cửa sổ quản lý đặt tên cho linh kiện. 
+T N Đặt tên tự động cho linh kiện. 
+T S 
+Tìm linh kiện bên mạch in (Bạn chọn khối bạn cần đi dây bên mạc h 
+nguyên lý rồi ấn T-S, nó sẽ tự động tìm khối đấy bên mạch in ch o 
+bạn). 
+T W Tạo linh kiện mới 
+TAB Thay đổi các thông số của mạch. 
+V D Đưa bản vẽ vừa trong khung màn hình. 
+4.2 Phím tắt phần thiết kế mạch in( Layout) 
+ 
+Phím tắt Chức năng 
+2 Xem mạch in ở dạng 2D. 
+3 Xem mạch in ở dạng 3D. 
+Q Chuyển đổi đơn vị mil --> mm và ngược lại. 
+P T (Place > Interactive Routing) Chế độ đi dây bằng tay. 
+P L Định dạng lại kích thước mạch in nhấn rồi vào lớp keep out laye rvẽ đường viền sau đó bôi đen toàn mạch rồi nhấn D S D. 
+P M (Altium 16) U 
+M (Altium 17) 
+Kéo nhiều dây 1 lúc (MultiRoute) (bằng cách: nhấn Shift đ ể chọn
+nhiều Pad, sau đó nhấn [P M] / [U M] rồi đi dây như bình thường .
+Trong khi MultiRoute, bạn có th ể nhấn Tab đ ể điều chỉnh khoảng
+cách tương đối giữa các dây với nhau) 
+P G Phủ đồng. 
+P V Lấy lỗ Via. 
+
+--- PAGE 55 ---
+Thiết kế mạch Arduino Nano 2 PAGE 55  OF 58 
+ 
+P R Vẽ đường mạch to, khoảng cách giữa các đường mạch nhỏ. 
+P D D Hiển thị thông tin kích thước PCB (giống như trong Cad có dạng<– 80mm -->) 
+A A Đi dây tự động. 
+T U A Xóa bỏ tất cả các đường mạch đã chạy. 
+T U N Xóa các đường dây cùng tên. 
+T D R Kiểm tra xem đã nối hết dây chưa sau khi hoàn thành đi dây bằngtay. 
+T E Bo tròn đường dây gần chân linh kiện (Tea Drop – hình giọt nướccho đường mạch gần chân linh kiện). 
+T M Xóa lỗi hiển thị trên màn hình. 
+D K Chọn lớp vẽ. (Stack Manager) 
+D R 
+Để chỉnh các thông số trong mạch như độ rộng của đường dây
+(Width), khoảng cách 2 – dây (Clearance),cho phép ngắn mạch
+(Shortcircuit)… 
+D O Chỉnh thông số mạch, nếu bạn k hông muốn các ô vuông làm ảnhhưởng đến viện vẽ mạch thì chuyển line thành dots. 
+D T A Hiển thị tất cả các lớp. 
+D T S Chỉ hiển thị lớp TOP + BOTTOM + MULTI… 
+C K Mở cửa sổ chỉnh sửa đường dẫn linh kiện. 
+R B Hiển thị thông tin mạch (kích thước, số lượng linh kiện…) 
+
+--- PAGE 56 ---
+Thiết kế mạch Arduino Nano 2 PAGE 56  OF 58 
+ 
+O D (Hoặc Ctrl + 
+D) 
+Hiện thị cửa sổ Configurations (Điều chỉnh ẩn hiện các thành
+phần) 
+V B Xoay bản vẽ 180 độ. 
+V F Hiển thị toàn bộ bản vẽ. 
+L Khi đang di chuyển linh kiện lật linh kiện giữa lớp Top và Bott om(Bottom và Top) 
+L hoặc Ctrl+L Mở View Configuration để điều chỉnh hiển thị các lớp. 
+TAB Hiện cửa sổ thay đổi thông tin khi đang thao tác. 
+Fliped Board Lật ngược mạch in. 
+Ctrl G hoặc G Cài đặt chế độ lưới. 
+Ctrl M Thước đo kích thước mạch. 
+Shift M Kính lúp hình vuông. 
+Shift R Thay đổi các chế độ đi dây (Cắt – Không cho cắt – Đẩy dây). 
+Shift S Chỉ cho phép hiện 1 lớp đang chọn (các lớp còn lại được ẩn). 
+Shift+Space Thay đổi các chế độ đường dây (Tự do – Theo luật – Vuông 90độ – Cong) 
+Ctrl+Shift+L (hoặc 
+A L) Căn chỉnh các linh kiện thẳng hàng dọc. 
+Ctrl+Shift+T (hoặc 
+A T) Căn chỉnh các linh kiện thẳng hàng ngang. 
+
+--- PAGE 57 ---
+Thiết kế mạch Arduino Nano 2 PAGE 57  OF 58 
+ 
+Ctrl+Shift+H (hoặc 
+A H) Căn chỉnh các linh kiện cách đều nhau theo hàng ngang. 
+Ctrl+Shift+V (hoặc 
+A V) Căn chỉnh các linh kiện cách đều nhau theo hàng dọc. 
+Ctrl+Shift+Cuộn 
+chuột Chuyển qua lại giữa các lớp. 
+4.3 Phím tắt phần 3D MODE (3D VISUALIZATION) 
+ 
+Phím tắt Chức năng 
+0 Xoay board mạch về hướng nhìn gốc 
+9 Xoay board 90 độ 
+2 Chuyển sang chế độ 2D khi trong chế độ 3D View 
+3 Chuyển sang View 3D khi trong chế độ 2D 
+SHIFT Đồng thời nhần Shift và Click chuột phải, di chuy ển chuột đ ể x o a y  boad mạch theo các trục X Y Z 
+V F Điều chỉnh board mạch vừa khít màn hình 
+V B Lật boad mạch 
+Cuộn chuột Kéo lên – Kéo xuống 
+SHIFT + Cuộn 
+chuột Sang trái – Sang phải 
+CTRL + Cuộn 
+chuột Phóng to – Thu nhỏ 
+
+--- PAGE 58 ---
+Thiết kế mạch Arduino Nano 2 PAGE 58  OF 58 
+ 
+CTRL + Di 
+chuyển chuột Phóng to – Thu nhỏ  
+CTRL + C Chụp ảnh góc nhìn hiện tại của board mạch 3D vào Clipboard, để lưu thành file ảnh bạn cần sử dụng tool như Paint chẳng hạn. 
+T P Mở cửa sổ Preferences 
+L Mở cửa sổ Configurations – Điều chỉnh các thuộc tính hiển thị 
+ 
+ 
+ 
+ 
