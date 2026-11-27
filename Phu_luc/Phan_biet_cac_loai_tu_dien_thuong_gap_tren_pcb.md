@@ -206,6 +206,11 @@ Ghép tín hiệu, lọc, định thời và mạch dập xung. Tụ nối trự
 | Dải nhiệt độ | Khoảng nhiệt độ được phép vận hành | Điện áp, tuổi thọ và đặc tính còn phụ thuộc điều kiện hãng quy định |
 | Kiểu vỏ | Hình dáng, kích thước và cách lắp | THT hàn xuyên lỗ; SMD hàn trên bề mặt PCB |
 
+# 9. Giải thích bổ sung cho thiết kế PCB Node
+
+- **Điện phân rắn và điện phân lỏng:** Tụ tantalum và tụ hóa nhôm đều là tụ hóa có cấu tạo gồm: *kim loại cực dương | lớp oxit cách điện | chất điện phân dẫn điện*. Tụ hóa nhôm thông thường dùng dung dịch điện phân lỏng thấm trong giấy ngăn; theo thời gian và nhiệt độ, dung dịch có thể hao hụt làm giảm điện dung và tăng ESR. Ngược lại, tụ tantalum rắn (như dòng MnO₂ dùng cho C1, C2) sử dụng chất rắn dẫn điện nên không bị khô dung dịch.
+- **Lý do chọn tụ 100 nF (104) lọc nhiễu nguồn (Decoupling):** Với tụ lý tưởng, dung kháng là $|Z_C| = \frac{1}{2\pi f C}$. Tại tần số nhiễu $1\,\mathrm{MHz}$, tụ `100 nF` có dung kháng chỉ khoảng **$1{,}59\,\Omega$**, tạo đường trở kháng thấp thoát nhiễu cao tần về `GND` ngay sát chân nguồn IC (đặt cách chân nguồn $\le 2\,\mathrm{mm}$ theo khuyến nghị của Microchip cho MCP6002 và ST cho STM32).
+
 # Tài liệu tham khảo
 
 [1] Vishay, [293D Solid Tantalum Chip Capacitors](https://www.vishay.com/en/product/40002/) và KYOCERA AVX, [Technical Summary and Application Guidelines](https://www.kyocera-avx.com/docs/techinfo/TechSumAppGuide.pdf).

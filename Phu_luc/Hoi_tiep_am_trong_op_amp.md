@@ -43,6 +43,12 @@ Bộ đệm **giữ điện áp đầu ra gần bằng đầu vào**. Do op-amp 
 
 Xem thêm: [Điện áp BIAS](Dien_ap_BIAS.md).
 
+# 3. Bản chất dòng quang và phân cực Photodiode BPW34 trong mạch TIA
+
+- **Chiều dòng quang:** Ánh sáng hấp thụ tạo ra cặp electron–lỗ trống; điện trường vùng tiếp giáp phân tách hạt mang điện tạo dòng quang $I_{\mathrm{ph}}$ có chiều quy ước từ **cathode (K) sang anode (A)**.
+- **Điều kiện phân cực:** Mạch đo giữ photodiode ở trạng thái không phân cực ($V_K = V_A$) hoặc phân cực ngược ($V_K > V_A$) để tránh dòng dẫn thuận lấn át dòng quang vốn rất nhỏ (mức $\mu\mathrm{A}$). Trong mạch TIA U4A, $V_K \approx 1{,}65\,\mathrm{V}$ và $V_A = 0\,\mathrm{V}$ nên BPW34 luôn phân cực ngược.
+- **Điện dung tiếp giáp:** Cấu trúc bán dẫn PIN của BPW34 có điện dung tiếp giáp điển hình **70 pF** khi không phân cực và **25 pF** khi phân cực ngược 3 V (tại 1 MHz), kết hợp với điện dung ký sinh tạo trễ pha trong vòng hồi tiếp — là lý do cần mắc tụ bù pha C15 = `100 pF` song song R6 = `10 kΩ`.
+
 # Tài liệu tham khảo
 
 [1] Analog Devices, [MT-032: Ideal Voltage Feedback Op Amp](https://www.analog.com/media/en/training-seminars/tutorials/MT-032.pdf). Nguyên lý op-amp và hồi tiếp âm.

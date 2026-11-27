@@ -32,6 +32,8 @@ Bản hiện tại trên đĩa là cơ sở chỉnh sửa. Quy tắc này áp d�
 
 # Trình bày tài liệu module
 
+- **Không dùng dấu backtick (\`...\`) để bọc giá trị linh kiện, đơn vị, tên IC, tên chân hoặc nhãn tín hiệu trong văn bản báo cáo.** Viết bình thường (ví dụ: 10 kΩ, STM32F103C8T6, GND, 3,3 V); chỉ dùng backtick khi viết mã nguồn hoặc lệnh máy tính thực sự.
+
 - Công thức toán phải dùng LaTeX trong Markdown: `$...$` cho công thức trong dòng, `$$` trên các dòng riêng để bao công thức đứng riêng; chừa dòng trống trước và sau khối công thức. Không đặt công thức trong khối mã hoặc dấu backtick. Viết đúng cú pháp chỉ số, phân số và đơn vị; không escape dấu `_` bên trong công thức thành `\_`.
 - Viết tiếng Việt ngắn, dễ hiểu; mỗi bước một thao tác.
 - Giải thích trực tiếp bằng câu khẳng định: đại lượng biểu thị gì, linh kiện có tác dụng gì và kết quả dẫn đến quyết định nào. Bỏ câu phủ định thừa như “không phải thời gian reset cố định” khi chỉ cần nói rõ ý nghĩa đúng của đại lượng; chỉ dùng phủ định khi cần nêu giới hạn kỹ thuật hoặc ngăn hiểu sai cụ thể.
