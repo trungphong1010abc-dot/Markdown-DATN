@@ -24,17 +24,17 @@ Bên cạnh đó, 1S23 còn có cơ chế tự kiểm tra để hạn chế tác
 
 #### 2.1.1.3. Thông số chính
 
-| Đặc tính | Giá trị mô tả |
-|---|---|
-| Cảm biến kết nối | Một hoặc hai cảm biến quang điểm 1S30 |
-| Vùng giám sát | Một vùng |
-| Thời gian tác động | Dưới 2 ms |
-| Xung đầu ra tác động | 110 ms ± 10 ms |
-| Ngõ ra | Đầu ra tác động và đầu ra giám sát riêng, dạng bán dẫn |
-| Chỉ thị | LED xanh báo trạng thái hoạt động, LED đỏ báo sự cố hồ quang |
-| Nguồn phụ trợ | Các mức danh định 24, 32, 48, 110, 125, 220, 240 và 250 VDC, tùy phiên bản |
-| Lắp đặt | Thanh DIN 35 mm |
-| Nhiệt độ hoạt động | −10 đến +55 °C |
+| Đặc tính             | Giá trị mô tả                                                              |
+| -------------------- | -------------------------------------------------------------------------- |
+| Cảm biến kết nối     | Một hoặc hai cảm biến quang điểm 1S30                                      |
+| Vùng giám sát        | Một vùng                                                                   |
+| Thời gian tác động   | Dưới 2 ms                                                                  |
+| Xung đầu ra tác động | 110 ms ± 10 ms                                                             |
+| Ngõ ra               | Đầu ra tác động và đầu ra giám sát riêng, dạng bán dẫn                     |
+| Chỉ thị              | LED xanh báo trạng thái hoạt động, LED đỏ báo sự cố hồ quang               |
+| Nguồn phụ trợ        | Các mức danh định 24, 32, 48, 110, 125, 220, 240 và 250 VDC, tùy phiên bản |
+| Lắp đặt              | Thanh DIN 35 mm                                                            |
+| Nhiệt độ hoạt động   | −10 đến +55 °C                                                             |
 
 *Bảng 2.1. Thông số 1S23 được mô tả trong tài liệu sản phẩm KMET đã lưu. [37]*
 
@@ -44,49 +44,45 @@ Các thông số vận hành của mô-đun 1S23 đóng vai trò là cơ sở th
 
 Trong các hệ thống bảo vệ tủ điện, bên cạnh tín hiệu quang từ cảm biến hồ quang, rơ-le bảo vệ luôn cần tín hiệu dòng điện từ các biến dòng (Current Transformer - CT) để thực hiện bảo vệ quá dòng hoặc phối hợp tín hiệu quang và dòng điện để bảo vệ hồ quang.
 
-#### 2.1.2.1. Khái niệm và vai trò
+#### 2.1.2.1. Khái niệm
 
 Biến dòng điện là thiết bị điện từ biến đổi dòng điện xoay chiều có cường độ lớn trong mạch động lực thành dòng điện thứ cấp có cường độ nhỏ hơn. Trong công nghiệp, dòng điện thứ cấp định mức thường là 5 A hoặc 1 A. Biến dòng cách ly điện giữa mạch động lực và mạch đo lường, bảo vệ, đồng thời cung cấp tín hiệu dòng điện thứ cấp cho rơ-le hoặc đồng hồ đo. [41]
-
-![Biến dòng công nghiệp Schneider Electric METSECT5CC010](hinh_minh_hoa/METSECT5CC010.png)
-
-*Hình 2.2. Biến dòng công nghiệp Schneider Electric METSECT5CC010 (100/5 A). Nguồn ảnh: người dùng cung cấp.*
 
 #### 2.1.2.2. Phân loại biến dòng
 
 Biến dòng được phân loại theo chức năng và cấu tạo, giúp chọn thiết bị phù hợp với nhiệm vụ đo hoặc bảo vệ và điều kiện lắp đặt trong tủ điện. [41]
 
 - **Theo chức năng:**
-  - *Biến dòng đo lường* giúp ampe kế, công tơ hoặc bộ điều khiển tụ bù xác định dòng điện trong mạch khi thiết bị vận hành bình thường. Vì phục vụ đo lường, loại này ưu tiên độ chính xác trong dải dòng làm việc, với các cấp thường gặp như 0,2 và 0,5.
+  - *Biến dòng đo lường*: giúp ampe kế, công tơ hoặc bộ điều khiển tụ bù xác định dòng điện trong mạch khi thiết bị vận hành bình thường. Vì phục vụ đo lường, loại này ưu tiên độ chính xác trong dải dòng làm việc, với các cấp thường gặp như 0,2 và 0,5.
 
     ![Biến dòng đo lường AcuCT S125](hinh_minh_hoa/ct_do_luong_s125.png)
 
-    *Hình 2.2a. Biến dòng đo lường AcuCT S125, cấp chính xác 0,2.* [Accuenergy](https://www.accuenergy.com/products/acuct-s125-solid-core-current-transformer/)
+    *Hình 2.2. Biến dòng đo lường AcuCT S125, cấp chính xác 0,2.* [Accuenergy](https://www.accuenergy.com/products/acuct-s125-solid-core-current-transformer/)
 
-  - *Biến dòng bảo vệ* cấp tín hiệu dòng điện cho rơ-le bảo vệ. Khi xảy ra sự cố như ngắn mạch, dòng điện có thể tăng cao hơn nhiều so với lúc vận hành bình thường. Biến dòng bảo vệ được thiết kế để duy trì sai số trong giới hạn quy định ở dải dòng sự cố, giúp rơ-le phát hiện quá dòng và phát lệnh cắt khi đủ điều kiện tác động.
+  - *Biến dòng bảo vệ*: cấp tín hiệu dòng điện cho rơ-le bảo vệ. Khi xảy ra sự cố như ngắn mạch, dòng điện có thể tăng cao hơn nhiều so với lúc vận hành bình thường. Biến dòng bảo vệ được thiết kế để duy trì sai số trong giới hạn quy định ở dải dòng sự cố, giúp rơ-le phát hiện quá dòng và phát lệnh cắt khi đủ điều kiện tác động.
 
     ![Biến dòng bảo vệ Circutor TRP80](hinh_minh_hoa/ct_bao_ve_trp80.png)
 
-    *Hình 2.2b. Biến dòng bảo vệ TRP80, tỷ số 1200/5 A, cấp 5P20.* [Circutor](https://circutor.com/en/products/protection-and-control/product/P50238/)
+    *Hình 2.3. Biến dòng bảo vệ TRP80, tỷ số 1200/5 A, cấp 5P20.* [Circutor](https://circutor.com/en/products/protection-and-control/product/P50238/)
 
-  - *Biến dòng thứ tự không* phát hiện dòng chạm đất bằng cách đo tổng tức thời của dòng điện qua các dây dẫn luồn chung trong lõi. Với hệ ba pha ba dây, cả ba dây pha cùng đi qua lõi và tổng dòng qua lõi gần bằng không khi hệ thống làm việc bình thường. Khi một phần dòng điện trở về qua đất, tổng dòng qua lõi khác không. Biến dòng gửi tín hiệu này đến rơ-le bảo vệ chạm đất.
+  - *Biến dòng thứ tự không*: phát hiện dòng chạm đất bằng cách đo tổng tức thời của dòng điện qua các dây dẫn luồn chung trong lõi. Với hệ ba pha ba dây, cả ba dây pha cùng đi qua lõi và tổng dòng qua lõi gần bằng không khi hệ thống làm việc bình thường. Khi một phần dòng điện trở về qua đất, tổng dòng qua lõi khác không. Biến dòng gửi tín hiệu này đến rơ-le bảo vệ chạm đất.
 
     ![Biến dòng thứ tự không Schneider Electric dòng CSH](hinh_minh_hoa/ct_thu_tu_khong_csh.png)
 
-    *Hình 2.2c. Hai kích cỡ biến dòng thứ tự không dòng CSH.* [Schneider Electric, Hình 23-1](https://download.se.com/files?p_Doc_Ref=PowerLogic_P1F_EN_M&p_File_Name=PowerLogic_P1F_EN_M_2_3.pdf&p_enDocType=User+guide#page=57)
+    *Hình 2.4. Hai kích cỡ biến dòng thứ tự không dòng CSH.* [Schneider Electric, Hình 23-1](https://download.se.com/files?p_Doc_Ref=PowerLogic_P1F_EN_M&p_File_Name=PowerLogic_P1F_EN_M_2_3.pdf&p_enDocType=User+guide#page=57)
 
 - **Theo cấu tạo:**
   - *Biến dòng lõi kín*: có lõi liền. Dây dẫn hoặc thanh cái được luồn qua cửa sổ của biến dòng khi lắp đặt.
 
     ![Biến dòng lõi kín Schneider Electric PowerLogic kiểu C](hinh_minh_hoa/ct_loi_kin_metsect.png)
 
-    *Hình 2.2d. Biến dòng lõi kín PowerLogic kiểu C với cửa sổ luồn cáp.* [Schneider Electric](https://www.se.com/nl/en/product/METSECT5CC010/current-transformer-tropicalised-din-mount-100-5-for-cables-d-21/)
+    *Hình 2.5. Biến dòng lõi kín PowerLogic kiểu C với cửa sổ luồn cáp.* [Schneider Electric](https://www.se.com/nl/en/product/METSECT5CC010/current-transformer-tropicalised-din-mount-100-5-for-cables-d-21/)
 
   - *Biến dòng lõi tách*: có lõi mở được để lắp quanh dây dẫn có sẵn. Cấu tạo này thuận tiện khi cải tạo tủ điện vì không cần tháo đầu dây để luồn qua lõi. [41]
 
     ![Biến dòng lõi tách có bản lề](hinh_minh_hoa/ct_loi_tach.png)
 
-    *Hình 2.2e. Biến dòng lõi tách với bản lề mở ở cạnh bên. Ảnh do người dùng cung cấp.*
+    *Hình 2.6. Biến dòng lõi tách với bản lề mở ở cạnh bên. Ảnh do người dùng cung cấp.*
 
 #### 2.1.2.3. Thông số và an toàn sử dụng
 
@@ -100,34 +96,35 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 **Ký hiệu dùng chung trong các sơ đồ:**
 
-| Ký hiệu | Ý nghĩa |
-|---|---|
-| Đường đen ngang và dọc | Thanh cái và đường điện chính các ngăn lộ |
-| Hình vuông trên đường điện chính | Máy cắt (CB), ngắt mạch theo lệnh rơ-le |
-| Nét cong ôm đường điện chính | Biến dòng (CT), đo dòng đưa về rơ-le |
-| Vòng tròn đỏ (1S30) | Cảm biến quang đặt tại khoang giám sát |
-| Khối 1S23 | Mô-đun xử lý tín hiệu quang và phát lệnh tác động |
-| Overcurrent Relay | Rơ-le bảo vệ quá dòng, nhận tín hiệu và ra lệnh cắt CB |
-| Đường xanh | Kết nối từ cảm biến 1S30 về mô-đun 1S23 |
-| Đường đỏ | Đường tín hiệu từ 1S23 đến rơ-le và lệnh cắt (Trip) đến CB |
+| Ký hiệu                            | Ý nghĩa                                                    |
+| ---------------------------------- | ---------------------------------------------------------- |
+| Đường đen ngang và dọc             | Thanh cái và đường điện chính các ngăn lộ                  |
+| Hình vuông trên đường điện chính   | Máy cắt (CB), ngắt mạch theo lệnh rơ-le                    |
+| Nét cong ôm đường điện chính       | Biến dòng (CT), đo dòng đưa về rơ-le                       |
+| Tam giác đen trên đường điện chính | Đầu cáp lực, điểm nối giữa mạch chính của tủ và cáp đi ra. |
+| Vòng tròn đỏ (1S30)                | Cảm biến quang đặt tại khoang giám sát                     |
+| Khối 1S23                          | Mô-đun xử lý tín hiệu quang và phát lệnh tác động          |
+| Overcurrent Relay                  | Rơ-le bảo vệ quá dòng, nhận tín hiệu và ra lệnh cắt CB     |
+| Đường xanh                         | Kết nối từ cảm biến 1S30 về mô-đun 1S23                    |
+| Đường đỏ                           | Đường tín hiệu từ 1S23 đến rơ-le và lệnh cắt (Trip) đến CB |
 
 #### 2.1.3.1. Khoang đầu cáp và biến dòng
 
 ![Bố trí 1S23 bảo vệ khoang đầu cáp và biến dòng](hinh_minh_hoa/17a_khoang_cap_va_ct.png)
 
-*Hình 2.3. Bố trí cảm biến tại khoang đầu cáp và biến dòng. Trích từ tài liệu RMS, trang 4. [39]*
+*Hình 2.7. Bố trí cảm biến tại khoang đầu cáp và biến dòng. Trích từ tài liệu RMS, trang 4. [39]*
 
 - **Bố trí thiết bị:** Hai cảm biến quang 1S30 được lắp tại hai vị trí dễ phát sinh sự cố của nhánh đầu ra là khoang CT và khoang đầu cáp, cùng nối về một mô-đun 1S23.
 - **Luồng hoạt động khi có sự cố:**
   1. Khi xảy ra chớp hồ quang tại khoang CT hoặc khoang đầu cáp, cảm biến 1S30 tại vị trí đó thu ánh sáng và truyền tín hiệu về mô-đun 1S23.
   2. Mô-đun 1S23 xử lý tín hiệu và gửi xung tác động tới rơ-le bảo vệ (rơ-le này đồng thời nhận tín hiệu dòng từ CT để phối hợp bảo vệ).
-  3. Rơ-le ra lệnh mở máy cắt (CB) đặt phía trên nhánh, ngắt nguồn điện từ thanh cái xuống khoang CT và đầu cáp để cô lập hoàn toàn nhánh bị sự cố. [39]
+  3. Rơ-le ra lệnh mở máy cắt (CB) đặt phía trên nhánh, ngắt nguồn điện từ thanh cái xuống khoang CT và đầu cáp để cô lập nhánh bị sự cố. [39]
 
 #### 2.1.3.2. Khoang máy cắt và thanh cái
 
 ![Bố trí 1S23 bảo vệ khoang máy cắt và thanh cái](hinh_minh_hoa/17b_khoang_may_cat_va_thanh_cai.png)
 
-*Hình 2.4. Bố trí cảm biến tại khoang máy cắt và thanh cái. Trích từ tài liệu RMS, trang 4. [39]*
+*Hình 2.8. Bố trí cảm biến tại khoang máy cắt và thanh cái. Trích từ tài liệu RMS, trang 4. [39]*
 
 - **Bố trí thiết bị:** Sơ đồ gồm một nhánh đầu vào cấp nguồn cho thanh cái và hai nhánh đầu ra. Vùng thanh cái – máy cắt được giám sát bởi 4 cảm biến 1S30, chia thành 2 cặp nối về 2 mô-đun 1S23; cả hai mô-đun này đều đưa tín hiệu về rơ-le đầu vào. Hai nhánh đầu ra có hai rơ-le riêng nhận tín hiệu từ CT để bảo vệ quá dòng.
 - **Luồng hoạt động khi có sự cố:**
@@ -138,7 +135,7 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 ![Bố trí phối hợp 1S23 giám sát nhiều khoang tủ điện](hinh_minh_hoa/17c_phoi_hop_nhieu_khoang.png)
 
-*Hình 2.5. Phối hợp giám sát khoang thanh cái, máy cắt, biến dòng và đầu cáp. Trích từ tài liệu RMS, trang 4. [39]*
+*Hình 2.9. Phối hợp giám sát khoang thanh cái, máy cắt, biến dòng và đầu cáp. Trích từ tài liệu RMS, trang 4. [39]*
 
 - **Bố trí thiết bị:** Sơ đồ kết hợp cả hai cấu hình trên với tổng cộng 8 cảm biến 1S30 và 4 mô-đun 1S23, chia thành hai tầng bảo vệ độc lập:
   - **Tầng nguồn chung (thanh cái – máy cắt):** 4 cảm biến nối qua 2 mô-đun 1S23 về rơ-le đầu vào.
@@ -147,7 +144,7 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
   - **Hồ quang ở vùng thanh cái – máy cắt:** Rơ-le đầu vào nhận tín hiệu từ 1S23 và mở CB nguồn chung để cô lập toàn tủ.
   - **Hồ quang ở khoang CT – đầu cáp của nhánh nào:** Mô-đun 1S23 của nhánh đó báo về rơ-le nhánh tương ứng để mở CB nhánh đó, giúp các nhánh còn lại vẫn duy trì cấp điện bình thường. [39]
 
-## 2.2. Cơ sở chọn linh kiện
+## 2.2. Lựa chọn linh kiện
 
 ### 2.2.1. Cảm biến dòng DL-CT08CL6
 
@@ -163,85 +160,126 @@ Cấu tạo của cảm biến DL-CT08CL6-1000/1 gồm:
 
 ![Biến dòng DL-CT08CL6-1000/1](hinh_minh_hoa/01_ct_thuc_te.png)
 
-*Hình 2.6. Biến dòng DL-CT08CL6-1000/1. Nguồn ảnh: người dùng cung cấp. [20]*
+*Hình 2.10. Biến dòng DL-CT08CL6-1000/1. Nguồn ảnh: người dùng cung cấp. [20]*
 
 #### 2.2.1.2. Nguyên lý cảm ứng điện từ
 
 ![Nguyên lý hoạt động của biến dòng kiểu luồn dây](hinh_minh_hoa/working-principle-of-current-transformer.png)
 
-*Hình 2.7. Sơ đồ nguyên lý biến dòng kiểu luồn dây. Nguồn ảnh: người dùng cung cấp.*
+*Hình 2.11. Sơ đồ nguyên lý biến dòng kiểu luồn dây. Nguồn ảnh: người dùng cung cấp.*
 
-Cảm biến hoạt động theo nguyên lý cảm ứng điện từ:
-- Khi dòng điện xoay chiều sơ cấp $i_1(t)$ chạy qua dây dẫn luồn tâm, nó sinh ra từ trường biến thiên trong lõi từ.
-- Từ thông biến thiên cảm ứng lên cuộn thứ cấp một sức điện động xoay chiều $e_2(t) = -N_2 \frac{d\Phi(t)}{dt}$.
-- Khi hai đầu thứ cấp được khép kín qua tải, xuất hiện dòng điện cảm ứng $i_2(t)$. Dòng điện này tạo từ trường cân bằng sức từ động trong lõi từ ($N_1 I_1 \approx N_2 I_2$).
+Trong Hình 2.11, dòng điện xoay chiều sơ cấp $i_1(t)$, ký hiệu $I_P$ trên hình, chạy qua dây màu vàng luồn một lượt qua tâm lõi. Dòng điện này tạo ra từ thông biến thiên trong lõi từ. Đường đi của từ thông được thể hiện bằng các mũi tên xanh. Cuộn thứ cấp được thể hiện bằng các vòng dây màu cam quấn quanh lõi.
 
-Với $N_1 = 1$ vòng và $N_2 = 1000$ vòng, tỷ số biến đổi dòng điện lý tưởng là:
+Từ thông biến thiên qua các vòng dây màu cam làm xuất hiện sức điện động cảm ứng trong cuộn thứ cấp:
 
 $$
-\frac{I_1}{I_2} \approx \frac{N_2}{N_1} = 1000 \implies I_2 = \frac{I_1}{1000}
+e_2(t)=-N_2\frac{d\Phi(t)}{dt}
 $$
 
-Dòng điện thứ cấp $I_2$ nhỏ hơn 1000 lần so với dòng tải sơ cấp $I_1$ và giữ nguyên dạng sóng xoay chiều.
+Trong đó:
 
-#### 2.2.1.3. Phương pháp chuyển đổi tín hiệu cho ADC vi điều khiển
+- $e_2(t)$ là sức điện động cảm ứng xuất hiện ở cuộn thứ cấp (V).
+- $N_2$ là số vòng dây thứ cấp.
+- $\Phi(t)$ là từ thông trong lõi (Wb).
+- $d\Phi(t)/dt$ là tốc độ biến thiên từ thông theo thời gian.
 
-Bộ chuyển đổi tương tự - số (ADC) của vi điều khiển chỉ tiếp nhận tín hiệu điện áp trong dải dương từ 0 V đến điện áp tham chiếu ($V_{\mathrm{ref}} = 3{,}3\,\mathrm{V}$). Để đọc được dòng điện $I_2$, mạch đo thực hiện hai bước xử lý:
+Dấu trừ thể hiện định luật Lenz: sức điện động cảm ứng luôn có chiều chống lại sự biến thiên từ thông gây ra nó. Công thức cho thấy từ thông thay đổi càng nhanh thì độ lớn của sức điện động cảm ứng $\lvert e_2(t)\rvert$ càng lớn. Khi cuộn thứ cấp nối kín qua ampe kế A (hình bên trái), sức điện động này tạo dòng cảm ứng $I_S$ chạy qua mạch. Đây chính là dòng thứ cấp chạy qua tải mắc vào cuộn thứ cấp.
 
-1. **Chuyển dòng thành áp qua điện trở gánh (Burden Resistor - $R_L$):**
-   Mắc điện trở $R_L$ song song hai đầu thứ cấp. Theo định luật Ohm, điện áp rơi trên điện trở là:
+Trong mô hình lý tưởng, độ lớn sức từ động của hai phía gần bằng nhau, $N_1I_1 \approx N_2I_2$. Với biến dòng DL-CT08CL6-1000/1 đã chọn, khi dây sơ cấp luồn qua lõi một lượt, tỷ số dòng điện danh định là 1000:1. Do đó, dòng thứ cấp danh định được tính theo:
+
+$$
+I_2=\frac{I_1}{1000}
+$$
+
+Ví dụ, dòng sơ cấp 10 A tương ứng với dòng thứ cấp danh định 10 mA.
+
+ #### 2.2.1.3. Phương pháp chuyển đổi tín hiệu cho ADC vi điều khiển
+
+ADC của vi điều khiển chỉ đo được điện áp dương, trong dải 0 V đến $V_{\mathrm{ref}} = 3{,}3\,\mathrm{V}$. Trong khi đó, tín hiệu ra từ biến dòng là dòng xoay chiều — nếu chuyển thành áp thì sẽ dao động cả phía dương lẫn phía âm quanh 0 V. Phần âm nằm ngoài dải đo nên ADC không đọc được. Để giải quyết, mạch thực hiện hai bước:
+
+1. **Chuyển dòng thành áp bằng điện trở gánh ($R_L$):**
+   Mắc $R_L$ ở hai đầu cuộn thứ cấp. Dòng $i_2(t)$ chạy qua tạo ra điện áp xoay chiều trên $R_L$ theo định luật Ohm:
 
    $$
-   V_{\mathrm{out(RMS)}} = I_{2\mathrm{(RMS)}} \times R_L = \frac{I_{1\mathrm{(RMS)}}}{1000} \times R_L
+   v_{R_L}(t) = i_2(t) \times R_L
    $$
 
-   Biên độ đỉnh của điện áp xoay chiều hình sin là $V_{\mathrm{peak}} = V_{\mathrm{out(RMS)}} \times \sqrt{2}$.
+   Lúc này tín hiệu vẫn dao động quanh 0 V (có cả phần âm), ADC chưa đọc được.
 
-2. **Nâng áp nền một chiều (DC Bias):**
-   Vì tín hiệu xoay chiều có cả nửa chu kỳ âm (không thể đưa trực tiếp vào chân ADC vi điều khiển), mạch phần cứng cần nâng điểm làm việc của tín hiệu lên mức điện áp nền $V_{\mathrm{BIAS}} = V_{\mathrm{ref}} / 2 \approx 1{,}65\,\mathrm{V}$. Nhờ đó, toàn bộ dạng sóng dao động quanh mức $1{,}65\,\mathrm{V}$ và luôn nằm trong dải điện áp đo an toàn của ADC (0 đến 3,3 V).
+2. **Nâng toàn bộ tín hiệu lên vùng dương bằng DC Bias:**
+   Mạch tạo mức điện áp nền $V_{\mathrm{BIAS}} = V_{\mathrm{ref}}/2 \approx 1{,}65\,\mathrm{V}$ rồi cộng vào tín hiệu xoay chiều. Điện áp mà ADC đọc được là:
 
-Sau khi lấy mẫu tín hiệu ADC, chương trình vi điều khiển thực hiện trừ bỏ mức DC Bias và tính toán giá trị dòng điện hiệu dụng thực (True-RMS) của tải sơ cấp.
+   $$
+   v_{\mathrm{ADC}}(t) = V_{\mathrm{BIAS}} + v_{R_L}(t)
+   $$
+
+Toàn bộ dạng sóng được đẩy lên cao thêm 1,65 V. Phần trước đây dao động quanh 0 V giờ dao động quanh 1,65 V — nằm giữa dải đo. Nửa chu kỳ âm (trước đây dưới 0 V) giờ thành điện áp dương, ADC đọc được cả hai nửa chu kỳ. Tín hiệu hợp lệ khi đỉnh trên ($1{,}65 + V_{\mathrm{peak}}$) không vượt 3,3 V và đỉnh dưới ($1{,}65 - V_{\mathrm{peak}}$) không xuống dưới 0 V.
+
+Trong đó:
+
+- $V_{\mathrm{peak}}$ là biên độ đỉnh của tín hiệu xoay chiều.
 
 ### 2.2.2. Cảm biến quang BPW 34 S
 
 #### 2.2.2.1. Cấu tạo
 
-Để phát hiện tức thời bức xạ ánh sáng khi xảy ra sự cố chớp hồ quang trong tủ điện, đề tài sử dụng cảm biến quang **BPW 34 S-Z** (hãng ams OSRAM). Linh kiện là photodiode bán dẫn cấu trúc PIN chế tạo từ silicon (gồm vùng P và N ở hai phía, ở giữa là lớp I gần như không pha tạp), có hai điện cực anode (A) và cathode (K). Vỏ linh kiện dạng DIL SMT bằng nhựa epoxy trong suốt, bề mặt phẳng với diện tích nhạy sáng hiệu dụng 7,02 mm², tối ưu cho việc hàn dán trực tiếp lên bo mạch PCB của node giám sát. [5], [6]
+Đề tài dùng photodiode silicon cấu trúc PIN **BPW 34 S-Z** của ams OSRAM để thu ánh sáng phát ra khi xảy ra hồ quang trong tủ điện. Chip được bọc trong vỏ nhựa epoxy trong suốt để ánh sáng đi tới vùng nhạy sáng. Hai chân anode (A) và cathode (K) nằm ở hai phía đối diện của vỏ và được hàn trực tiếp lên bề mặt PCB. Vùng nhạy sáng có diện tích hiệu dụng 7,02 mm². [6]
 
 ![Photodiode BPW 34 S](hinh_minh_hoa/02_bpw34s_thuc_te.png)
 
-*Hình 2.8. Photodiode BPW 34 S. Nguồn ảnh: Ashlea Components. [21]*
+*Hình 2.12. Photodiode BPW 34 S. Nguồn ảnh: Ashlea Components. [21]*
+
+Trong **photodiode silicon PIN**, chữ **PIN** chỉ ba vùng bán dẫn bên trong linh kiện:
+
+- **P** là vùng silicon loại P, nối với anode (A).
+- **I** là vùng silicon gần như không pha tạp (*intrinsic*), nằm giữa P và N.
+- **N** là vùng silicon loại N, nối với cathode (K).
+
+Trên Hình 2.12a, dấu ⁺ trong **P⁺** và **N⁺** chỉ hai vùng pha tạp mạnh. Lớp **I** màu cam nằm giữa hai vùng này. Các mũi tên xanh chỉ hướng ánh sáng đi vào chip. Phần màu xanh lam có nhãn *Depletion layer* là **vùng nghèo**, nơi có rất ít electron và lỗ trống tự do.
+
+Khi cathode (K) có điện thế cao hơn anode (A), photodiode được **phân cực ngược**. Lúc đó, vùng nghèo mở rộng vào lớp I. Khi một photon đủ năng lượng được hấp thụ trong vùng này, nó có thể giải phóng một electron khỏi liên kết và để lại một vị trí thiếu electron gọi là **lỗ trống**. Điện trường đưa electron về vùng N ở phía cathode và lỗ trống về vùng P ở phía anode.
+
+Electron mang điện âm nên phần dòng điện quy ước do electron tạo ra ngược chiều chuyển động của nó. Lỗ trống mang điện tích dương hiệu dụng nên phần dòng điện quy ước do lỗ trống tạo ra cùng chiều chuyển động của nó. Vì vậy, cả hai đều góp vào **dòng quang điện theo chiều từ cathode (K) sang anode (A)** bên trong photodiode. Khi mạch kín, dòng quang điện là phần dòng ngược tăng thêm do ánh sáng, còn dòng nhỏ có thể tồn tại khi không có ánh sáng gọi là **dòng tối**. [5]
+
+![Mặt cắt photodiode PIN với lớp I nằm giữa hai vùng P và N](hinh_minh_hoa/photodiode_pin_hinh_4.png)
+
+*Hình 2.12a. Mặt cắt minh họa cấu tạo chung của photodiode PIN và ký hiệu mạch.* [Nguồn ảnh: Applied Sciences, Hình 4](https://www.mdpi.com/2076-3417/14/8/3410#fig_body_display_applsci-14-03410-f004)
 
 #### 2.2.2.2. Nguyên lý quang – điện
 
-Khi ánh sáng hồ quang chiếu tới bề mặt vùng quang tích cực, các photon ánh sáng được hấp thụ và sinh ra các cặp electron – lỗ trống. Điện trường bên trong vùng tiếp giáp nghèo phân tách các hạt mang điện tự do và hình thành dòng quang điện $I_{\mathrm{ph}}$ chạy theo chiều quy ước từ cathode sang anode. [5]
-
-Trong điều kiện chiếu xạ tuyến tính, cường độ dòng quang tỷ lệ thuận với công suất bức xạ ánh sáng tới bề mặt cảm biến:
+Khi ánh sáng hồ quang chiếu vào vùng nhạy sáng của photodiode, linh kiện chuyển tín hiệu ánh sáng thành dòng quang điện $I_{\mathrm{ph}}$. Với ánh sáng có bước sóng $\lambda$ và photodiode làm việc trong vùng đáp ứng tuyến tính, độ lớn của dòng quang điện được tính theo [5]:
 
 $$
 I_{\mathrm{ph}} = S_\lambda P_{\mathrm{opt}}
 $$
 
-Trong đó: $P_{\mathrm{opt}}$ là công suất quang học chiếu tới vùng nhạy sáng (W); $S_\lambda$ là độ đáp ứng quang học của linh kiện tại bước sóng $\lambda$ (đơn vị A/W).
+Trong đó:
+
+- $P_{\mathrm{opt}}$ là công suất ánh sáng tới vùng nhạy sáng (W).
+- $S_\lambda$ là độ đáp ứng quang tại bước sóng $\lambda$ (A/W), cho biết mỗi watt ánh sáng tới tạo ra bao nhiêu ampe dòng quang điện.
+
+Ở cùng bước sóng, công suất ánh sáng tới càng lớn thì dòng quang điện càng lớn.
 
 #### 2.2.2.3. Đặc tính kỹ thuật
 
 Các thông số kỹ thuật cốt lõi của BPW 34 S-Z phục vụ bài toán phát hiện hồ quang được tổng hợp trong Bảng 2.2. [6]
 
-| Đặc tính kỹ thuật | Giá trị danh định | Điều kiện thử nghiệm |
-|---|---|---|
-| Diện tích nhạy sáng hiệu dụng | 7,02 mm² | Kích thước bề mặt tiếp nhận quang |
-| Bước sóng nhạy cực đại ($\lambda_p$) | 920 nm | Vùng cận hồng ngoại (Near-IR) |
-| Dải phổ nhạy sáng (tại 10% đỉnh) | 420–1120 nm | Bao trùm dải ánh sáng khả kiến và cận hồng ngoại |
-| Dòng quang danh định ($I_{\mathrm{ph}}$) | 80 µA | Độ rọi $E_v = 1000\text{ lx}$, nguồn chuẩn A, $V_R = 5\text{ V}$ |
-| Thời gian đáp ứng xung kích ($t_r, t_f$) | 20 ns | $V_R = 5\text{ V}$, tải $R_L = 50\,\Omega$, bước sóng $\lambda = 850\text{ nm}$ |
-| Điện dung tiếp giáp nội ($C_j$) | 72 pF | Phân cực $V_R = 0\text{ V}$, tần số $f = 1\text{ MHz}$, trong tối |
+| Đặc tính kỹ thuật                                          | Giá trị điển hình | Điều kiện thử nghiệm                                                    | Ý nghĩa                                                                                                                                                                                                        |
+| ---------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Diện tích nhạy sáng ($A$)                                  | 7,02 mm²          |                                                                         | Diện tích vùng nhạy sáng trên chip.                                                                                                                                                                            |
+| Bước sóng có độ nhạy cực đại ($\lambda_{\mathrm{S\,max}}$) | 920 nm            |                                                                         | Bước sóng tại đó cảm biến có độ đáp ứng quang cao nhất.                                                                                                                                                        |
+| Dải bước sóng ở mức 10% độ nhạy cực đại ($\lambda_{10\%}$) | 420–1120 nm       |                                                                         | Hai đầu dải là các bước sóng mà độ đáp ứng quang bằng khoảng 10% mức cực đại.                                                                                                                                  |
+| Dòng quang ($I_P$)                                         | 80 µA             | $E_v = 1000\,\mathrm{lx}$, nguồn sáng chuẩn A, $V_R = 5\,\mathrm{V}$    | Dòng điện do ánh sáng tạo ra. Hãng chiếu nguồn sáng chuẩn A ở độ rọi 1000 lx và đặt điện áp phân cực ngược 5 V. Độ rọi cho biết lượng ánh sáng chiếu tới trên mỗi đơn vị diện tích bề mặt, tính bằng lux (lx). |
+| Thời gian lên và thời gian xuống ($t_r$, $t_f$)            | 20 ns mỗi giá trị | $V_R = 5\,\mathrm{V}$, $R_L = 50\,\Omega$, $\lambda = 850\,\mathrm{nm}$ | Thời gian tín hiệu tăng và giảm khi nhận xung ánh sáng. Hãng dùng ánh sáng 850 nm, điện áp phân cực ngược 5 V và điện trở tải 50 Ω.                                                                            |
+| Điện dung ($C_0$)                                          | 72 pF             | $V_R = 0\,\mathrm{V}$, $f = 1\,\mathrm{MHz}$, trong tối                 | Điện dung giữa hai chân photodiode. Hãng đo trong tối, với điện áp một chiều giữa hai chân bằng 0 V và tín hiệu đo có tần số 1 MHz.                                                                            |
 
 *Bảng 2.2. Đặc tính kỹ thuật của photodiode BPW 34 S-Z tại nhiệt độ 25 °C. [6]*
 
-Hai đặc tính quyết định đến việc lựa chọn BPW 34 S-Z cho đề tài:
-- **Dải phổ nhạy sáng rộng (420–1120 nm):** Phù hợp hoàn hảo với bức xạ nhiệt phát ra từ chớp hồ quang điện (bức xạ hồ quang phân bố mạnh ở dải khả kiến và cận hồng ngoại), giúp cảm biến bắt trọn xung năng lượng phát ra từ tia lửa điện.
-- **Thời gian đáp ứng siêu nhanh (20 ns):** Tốc độ phản ứng ở mức nano-giây đảm bảo linh kiện chuyển đổi tức thời xung chớp sáng thành tín hiệu điện mà không gây trễ quán tính, đáp ứng trọn vẹn chỉ tiêu phát hiện dưới 2 ms của hệ thống bảo vệ. [5], [6]
+BPW 34 S-Z được chọn làm cảm biến thu ánh sáng hồ quang dựa trên ba thông số sau:
+
+- **Dải phổ nhạy sáng 420–1120 nm:** Hồ quang điện phát bức xạ ở cả vùng khả kiến lẫn cận hồng ngoại. [43] Dải 420–1120 nm của BPW 34 S-Z phủ được hai vùng này, đảm bảo thu được ánh sáng hồ quang và chuyển thành dòng quang điện. [6]
+- **Độ đáp ứng quang 0,62 A/W tại 850 nm:** Giá trị này cho biết cứ mỗi watt công suất quang chiếu vào ở bước sóng 850 nm, photodiode tạo ra 0,62 A dòng quang. Đây là căn cứ để tính dòng tín hiệu đưa vào mạch khuếch đại phía sau. [6]
+- **Thời gian đáp ứng 20 ns:** Khi nhận xung ánh sáng, photodiode có thời gian lên và xuống điển hình 20 ns trong điều kiện thử của hãng, giúp tạo tín hiệu điện nhanh ở đầu chuỗi đo. [6] Tốc độ phát hiện thực tế của toàn hệ thống còn phụ thuộc vào mạch khuếch đại, bộ lọc và khâu xử lý tín hiệu.
 
 ### 2.2.3. Op-amp MCP6002
 
@@ -251,7 +289,7 @@ Dòng quang $I_{\mathrm{ph}}$ sinh ra từ photodiode rất nhỏ (thường ở
 
 ![MCP6002 dạng PDIP và sơ đồ chân](hinh_minh_hoa/03_mcp6002_thuc_te.png)
 
-*Hình 2.9. MCP6002 dạng PDIP và sơ đồ chân. Nguồn ảnh: tư liệu do chủ đề tài cung cấp; sơ đồ chân đối chiếu với [7].*
+*Hình 2.13. MCP6002 dạng PDIP và sơ đồ chân. Nguồn ảnh: tư liệu do chủ đề tài cung cấp; sơ đồ chân đối chiếu với [7].*
 
 | Đặc tính | Giá trị danh định | Ghi chú kỹ thuật |
 |---|---|---|
@@ -309,7 +347,7 @@ Trung tâm điều khiển và xử lý thuật toán phát hiện hồ quang t�
 
 ![Vi điều khiển STM32F103C8T6 dạng LQFP48](hinh_minh_hoa/04_stm32f103c8t6_thuc_te.png)
 
-*Hình 2.10. STM32F103C8T6 dạng LQFP48. Nguồn ảnh: Udelchips. [22]*
+*Hình 2.14. STM32F103C8T6 dạng LQFP48. Nguồn ảnh: Udelchips. [22]*
 
 | Thông số phần cứng | Giá trị kỹ thuật | Ý nghĩa ứng dụng trong node |
 |---|---|---|
@@ -348,7 +386,7 @@ Trong môi trường trạm điện và tủ phân phối hạ/trung thế, nhi�
 
 ![IC thu phát MAX3485ESA](hinh_minh_hoa/05_max3485_thuc_te.png)
 
-*Hình 2.11. IC MAX3485ESA dạng SOIC-8. Nguồn ảnh: IC Đây Rồi. [23]*
+*Hình 2.15. IC MAX3485ESA dạng SOIC-8. Nguồn ảnh: IC Đây Rồi. [23]*
 
 Tín hiệu truyền được biểu diễn bằng điện áp vi sai giữa hai dây dẫn xoắn $V_{AB} = V_A - V_B$. Khi có sóng nhiễu điện từ tác động đồng thời lên cả hai dây, chênh lệch điện áp $V_{AB}$ vẫn giữ nguyên, giúp bản tin dữ liệu không bị sai lệch bit. [14]
 
@@ -374,14 +412,14 @@ Hai chân điều khiển /RE và DE được nối chung và điều khiển b�
 
    ![Bo ESP32 DevKit V1 dùng cổng USB Type-C](hinh_minh_hoa/06_esp32_devkit_v1_thuc_te.png)
 
-   *Hình 2.12. ESP32 DevKit V1 với cổng USB Type-C. Nguồn ảnh: RobuKits. [24]*
+   *Hình 2.16. ESP32 DevKit V1 với cổng USB Type-C. Nguồn ảnh: RobuKits. [24]*
 
 2. **Module chuyển đổi MAX3485 phía Gateway:**
    Phía gateway sử dụng một module MAX3485 tiêu chuẩn kết nối với cổng UART của ESP32. Module này đã tích hợp sẵn mạch bảo vệ và các điện trở định thiên/kết thúc đường truyền cơ bản, thuận tiện cho việc đấu nối nhanh với cáp truyền thông trục chính RS-485 đi từ các node. [13], [25]
 
    ![Module chuyển đổi UART sang RS485 MAX3485](hinh_minh_hoa/07_module_max3485_thuc_te.png)
 
-   *Hình 2.13. Module MAX3485. Nguồn ảnh: MakerBazar. [25]*
+   *Hình 2.17. Module MAX3485. Nguồn ảnh: MakerBazar. [25]*
 
 ### 2.2.6. Linh kiện phụ trợ
 
@@ -393,7 +431,7 @@ Node nhận nguồn điện 5 VDC từ adapter bên ngoài qua jack cắm chuẩ
 
 ![IC ổn áp LD1117S33TR dạng SOT-223](hinh_minh_hoa/11_ld1117s33tr.png)
 
-*Hình 2.14. IC ổn áp LD1117S33TR. Nguồn ảnh: RS. [30]*
+*Hình 2.18. IC ổn áp LD1117S33TR. Nguồn ảnh: RS. [30]*
 
 Hệ thống tụ điện phụ trợ khối nguồn gồm:
 - **Tụ Tantalum:** Gồm tụ đầu vào $C_1 = 10\,\mathrm{\mu F}$ (vỏ 3528) và tụ đầu ra $C_2 = 22\,\mathrm{\mu F}$ (vỏ 6032) điện áp định mức 16 V. Tụ tantalum rắn có nội trở ESR thấp và đặc tính điện dung không bị suy giảm theo điện áp DC, giúp hấp thụ các đột biến dòng điện và duy trì ổn định tuyệt đối cho ngõ ra 3,3 V của LDO. [19], [20]
@@ -401,15 +439,15 @@ Hệ thống tụ điện phụ trợ khối nguồn gồm:
 
 ![Tụ tantalum dạng SMD](hinh_minh_hoa/10_tu_tantalum_smd.png)
 
-*Hình 2.15. Tụ tantalum SMD. Nguồn ảnh: Vishay. [28]*
+*Hình 2.19. Tụ tantalum SMD. Nguồn ảnh: Vishay. [28]*
 
 ![Tụ gốm SMD nhiều lớp](hinh_minh_hoa/09_tu_gom_smd.png)
 
-*Hình 2.16. Tụ gốm SMD nhiều lớp. Nguồn ảnh: Vishay. [26]*
+*Hình 2.20. Tụ gốm SMD nhiều lớp. Nguồn ảnh: Vishay. [26]*
 
 ![Jack DC gắn PCB kích thước 5,5 x 2,1 mm](hinh_minh_hoa/13_jack_nguon_dc.png)
 
-*Hình 2.17. Jack DC 5,5 × 2,1 mm. Nguồn ảnh: Ozzie Brand Electronics. [32]*
+*Hình 2.21. Jack DC 5,5 × 2,1 mm. Nguồn ảnh: Ozzie Brand Electronics. [32]*
 
 #### 2.2.6.2. Mạch dao động và reset
 
@@ -419,15 +457,15 @@ Hệ thống tụ điện phụ trợ khối nguồn gồm:
 
 ![Thạch anh SMD dòng ABM3B](hinh_minh_hoa/12_thach_anh_abm3b.png)
 
-*Hình 2.18. Thạch anh SMD ABM3B. Nguồn ảnh: Abracon. [31]*
+*Hình 2.22. Thạch anh SMD ABM3B. Nguồn ảnh: Abracon. [31]*
 
 ![Nút nhấn hai chân SMD](hinh_minh_hoa/15_nut_nhan_smd.png)
 
-*Hình 2.19. Nút nhấn SMD hai chân. Nguồn ảnh: Điện tử Nguyễn Hiền. [34]*
+*Hình 2.23. Nút nhấn SMD hai chân. Nguồn ảnh: Điện tử Nguyễn Hiền. [34]*
 
 ![Header đực một hàng năm chân](hinh_minh_hoa/16_header_1x5.png)
 
-*Hình 2.20. Header 1×5, bước 2,54 mm. Nguồn ảnh: Adam Tech qua DigiKey. [35]*
+*Hình 2.24. Header 1×5, bước 2,54 mm. Nguồn ảnh: Adam Tech qua DigiKey. [35]*
 
 #### 2.2.6.3. Cọc đấu nối và điện trở
 
@@ -436,11 +474,11 @@ Hệ thống tụ điện phụ trợ khối nguồn gồm:
 
 ![Cầu đấu PCB TE 282837-2](hinh_minh_hoa/14_cau_dau_pcb.png)
 
-*Hình 2.21. Cầu đấu TE 282837-2. Nguồn ảnh: TE Connectivity. [33]*
+*Hình 2.25. Cầu đấu TE 282837-2. Nguồn ảnh: TE Connectivity. [33]*
 
 ![Điện trở dán SMD](hinh_minh_hoa/08_dien_tro_smd.png)
 
-*Hình 2.22. Điện trở SMD 0805 trên băng linh kiện. Nguồn ảnh: [36].*
+*Hình 2.26. Điện trở SMD 0805 trên băng linh kiện. Nguồn ảnh: [36].*
 
 ### 2.2.7. Kết luận chương 2
 
@@ -881,6 +919,10 @@ Các bước nạp chương trình, kiểm tra lấy mẫu ADC và truyền thô
 [41] Schneider Electric, [MV Technical Guide](https://download.se.com/doc/SE11879/MV%20technical%20guide.pdf), mục “Current transformer”; [Difference among Rogowski coils, LVCTs and conventional CTs](https://www.se.com/be/nl/faqs/FAQ000239163/), các mức dòng thứ cấp phổ biến.
 
 [42] Schneider Electric, [Current transformer shorting blocks and open-secondary hazards](https://www.se.com/us/en/faqs/FA125574/).
+
+[43] [Comparative Analysis of Optical Radiation Emitted by Electric Arc Generated at AC and DC Voltage](https://doi.org/10.3390/en13195137), *Energies*, 2020.
+
+[44] [Multi-spectral Characteristics of Arc Discharge in Switch Cabinet](https://doi.org/10.1088/1742-6596/2359/1/012005), *Journal of Physics: Conference Series*.
 
 
 ### Tài liệu tham khảo Chương 3
