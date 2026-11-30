@@ -30,7 +30,7 @@ Bên cạnh đó, 1S23 còn có cơ chế tự kiểm tra để hạn chế tác
 | Vùng giám sát        | Một vùng                                                                   |
 | Thời gian tác động   | Dưới 2 ms                                                                  |
 | Xung đầu ra tác động | 110 ms ± 10 ms                                                             |
-| Ngõ ra               | Đầu ra tác động và đầu ra giám sát riêng, dạng bán dẫn                     |
+| Đầu ra               | Đầu ra tác động và đầu ra giám sát riêng, dạng bán dẫn                     |
 | Chỉ thị              | LED xanh báo trạng thái hoạt động, LED đỏ báo sự cố hồ quang               |
 | Nguồn phụ trợ        | Các mức danh định 24, 32, 48, 110, 125, 220, 240 và 250 VDC, tùy phiên bản |
 | Lắp đặt              | Thanh DIN 35 mm                                                            |
@@ -150,7 +150,7 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 #### 2.2.1.1. Cấu tạo
 
-Trong hệ thống nhúng của đề tài, việc thu thập tín hiệu dòng điện là điều kiện phối hợp quan trọng nhằm xác định sự cố chớp hồ quang (kết hợp tiêu chí quang và quá dòng). Các biến dòng công nghiệp ngõ ra 5 A/1 A ở trên có kích thước cồng kềnh và dòng thứ cấp quá lớn so với vi điều khiển. Do đó, đề tài lựa chọn cảm biến dòng điện **DL-CT08CL6-1000/1**, là loại biến dòng mini dạng xỏ dây chuyên dụng cho bo mạch điện tử với ngõ ra mức miliampe. [20], [40]
+Trong hệ thống nhúng của đề tài, việc thu thập tín hiệu dòng điện là điều kiện phối hợp quan trọng nhằm xác định sự cố chớp hồ quang (kết hợp tiêu chí quang và quá dòng). Các biến dòng công nghiệp đầu ra 5 A/1 A ở trên có kích thước cồng kềnh và dòng thứ cấp quá lớn so với vi điều khiển. Do đó, đề tài lựa chọn cảm biến dòng điện **DL-CT08CL6-1000/1**, là loại biến dòng mini dạng xỏ dây chuyên dụng cho bo mạch điện tử với đầu ra mức miliampe. [20], [40]
 
 Cấu tạo của cảm biến DL-CT08CL6-1000/1 gồm:
 - **Lõi từ:** Dạng vòng xuyến (toroidal) vật liệu từ tính cao, dẫn từ thông móc vòng giữa hai cuộn dây.
@@ -281,63 +281,92 @@ BPW 34 S-Z được chọn làm cảm biến thu ánh sáng hồ quang dựa tr�
 - **Độ đáp ứng quang 0,62 A/W tại 850 nm:** Giá trị này cho biết cứ mỗi watt công suất quang chiếu vào ở bước sóng 850 nm, photodiode tạo ra 0,62 A dòng quang. Đây là căn cứ để tính dòng tín hiệu đưa vào mạch khuếch đại phía sau. [6]
 - **Thời gian đáp ứng 20 ns:** Khi nhận xung ánh sáng, photodiode có thời gian lên và xuống điển hình 20 ns trong điều kiện thử của hãng, giúp tạo tín hiệu điện nhanh ở đầu chuỗi đo. [6] Tốc độ phát hiện thực tế của toàn hệ thống còn phụ thuộc vào mạch khuếch đại, bộ lọc và khâu xử lý tín hiệu.
 
-### 2.2.3. Op-amp MCP6002
+### 2.2.3. IC MCP6002
 
 #### 2.2.3.1. Đặc tính kỹ thuật
 
-Dòng quang $I_{\mathrm{ph}}$ sinh ra từ photodiode rất nhỏ (thường ở mức microampe), đồng thời tín hiệu điện áp xoay chiều từ biến dòng CT cần được đệm cách ly để không làm sụt áp mạch đo. Đề tài sử dụng IC khuếch đại thuật toán 2 kênh **MCP6002-I/SN** (Microchip) để giải quyết hai nhiệm vụ này. [7]
+**MCP6002** là IC khuếch đại thuật toán kép công suất thấp của Microchip, tích hợp hai op-amp trong cùng một vỏ 8 chân. Hai op-amp dùng chung nguồn cấp và có thể thực hiện hai chức năng riêng. IC làm việc với nguồn đơn từ 1,8 đến 6,0 V và có đầu vào, đầu ra kiểu rail-to-rail, tức là với nguồn đơn 3,3 V, đầu vào có thể nhận tín hiệu gần cả 0 V (GND) và 3,3 V. Điện áp đầu ra cũng có thể tiến gần hai mức này, với khoảng cách đến mỗi mức nguồn phụ thuộc vào tải. [7]
+
+Trong mạch, MCP6002 được dùng để xử lý tín hiệu trước khi đưa vào ADC. Ở kênh quang, op-amp chuyển dòng quang điện từ BPW 34 S-Z thành điện áp. Ở kênh dòng, các op-amp đệm mức nền và điện áp đo từ biến dòng.
 
 ![MCP6002 dạng PDIP và sơ đồ chân](hinh_minh_hoa/03_mcp6002_thuc_te.png)
 
 *Hình 2.13. MCP6002 dạng PDIP và sơ đồ chân. Nguồn ảnh: tư liệu do chủ đề tài cung cấp; sơ đồ chân đối chiếu với [7].*
 
-| Đặc tính | Giá trị danh định | Ghi chú kỹ thuật |
-|---|---|---|
-| Số kênh khuếch đại độc lập | 2 kênh (A và B) | Tích hợp trong cùng một vỏ IC SOIC-8 |
-| Dải điện áp nguồn nuôi đơn | 1,8–6,0 V | Tương thích trực tiếp nguồn 3,3 V của vi điều khiển |
-| Đặc tính điện áp ngõ vào/ra | Rail-to-Rail | Điện áp ngõ ra quét sát hai đường nguồn GND và 3,3 V |
-| Tích độ lợi – băng thông (GBWP) | 1 MHz | Đảm bảo băng thông cho các xung biến thiên nhanh |
-| Tốc độ tăng áp (Slew Rate) | 0,6 V/µs | Tốc độ đáp ứng cạnh xung điện áp đầu ra |
-| Dòng tiêu thụ tĩnh | 100 µA/kênh | Tiết kiệm năng lượng, tỏa nhiệt không đáng kể |
+| Đặc tính kỹ thuật                          | Giá trị hoặc đặc tính | Ý nghĩa                                                                                  |
+| ------------------------------------------ | --------------------- | ---------------------------------------------------------------------------------------- |
+| Số kênh khuếch đại                         | 2                     | Hai kênh có thể đảm nhiệm hai chức năng riêng trong cùng một IC.                         |
+| Dải điện áp nguồn làm việc                 | 1,8–6,0 V             | Bao gồm nguồn đơn 3,3 V của mạch.                                                        |
+| Dải điện áp đầu vào và đầu ra              | Rail-to-Rail          | Đầu vào và đầu ra làm việc gần hai mức nguồn. Biên độ đầu ra đạt được phụ thuộc vào tải. |
+| Tích độ lợi – băng thông (GBWP)            | 1 MHz điển hình       | Thông số dùng để đánh giá băng thông khi mắc hồi tiếp.                                   |
+| Tốc độ thay đổi điện áp đầu ra (Slew Rate) | 0,6 V/µs điển hình    | Cho biết tốc độ điện áp đầu ra có thể thay đổi khi tín hiệu biến thiên nhanh.            |
+| Dòng tiêu thụ tĩnh                         | 100 µA/kênh điển hình | Dòng nguồn của mỗi kênh ở trạng thái tĩnh.                                               |
 
-*Bảng 2.3. Các thông số làm việc chính của MCP6002 ở nhiệt độ 25 °C. [7]*
+*Bảng 2.3. Các thông số làm việc chính của MCP6002. [7]*
 
-Nhờ tính năng ngõ ra Rail-to-Rail và làm việc tin cậy ở nguồn đơn 3,3 V, MCP6002 cho phép khai thác tối đa dải đo tương tự từ 0 đến 3,3 V của bộ chuyển đổi ADC trên vi điều khiển STM32. [7]
+MCP6002 được chọn vì có thể dùng trực tiếp nguồn 3,3 V của mạch, làm việc với mức nền 1,65 V và đưa tín hiệu điện áp quanh mức nền này đến ADC. Hai kênh trong IC của khối dòng lần lượt đệm mức nền và đệm tín hiệu đo. Băng thông và tốc độ thay đổi điện áp của toàn kênh quang còn phụ thuộc vào mạng hồi tiếp TIA và bộ lọc phía sau. [7], [9], [10]
 
-#### 2.2.3.2. Mạch TIA và lọc quang
+Hai mục 2.2.3.2 và 2.2.3.3 trình bày lần lượt nguyên lý của mạch đệm điện áp và mạch TIA dùng MCP6002. Cách triển khai hai mạch này được trình bày trong phần thiết kế sơ đồ nguyên lý ở Chương 3.
 
-Để xử lý tín hiệu từ photodiode BPW 34 S, kênh khuếch đại thứ nhất của MCP6002 được cấu hình dưới dạng **mạch khuếch đại chuyển đổi dòng thành áp (Transimpedance Amplifier - TIA)**:
+#### 2.2.3.2. Mạch đệm điện áp
 
-1. **Chuyển đổi dòng quang sang điện áp:**
-   Cathode của photodiode nối vào ngõ vào đảo (−), anode nối GND, và ngõ vào không đảo (+) nhận điện áp nền $V_{\mathrm{BIAS}} \approx 1{,}65\,\mathrm{V}$. Nhờ hồi tiếp âm qua điện trở $R_6 = 10\,\mathrm{k}\Omega$, điện áp ngõ ra của TIA được xác định theo biểu thức: [8], [9]
+Mạch đệm điện áp là mạch lặp lại điện áp đầu vào ở đầu ra để giảm ảnh hưởng của tải lên nguồn tín hiệu. Đầu vào (+) của op-amp lấy rất ít dòng từ nguồn tín hiệu, còn đầu ra cấp dòng cho tải từ nguồn nuôi của op-amp. Do đó, khi tải lấy dòng, dòng này được cấp từ đầu ra op-amp, nên điện áp của nguồn tín hiệu ở đầu vào (+) ít bị sụt. 
 
-   $$
-   V_{\mathrm{out,TIA}} \approx V_{\mathrm{BIAS}} + I_{\mathrm{ph}} R_6 = 1{,}65\,\mathrm{V} + I_{\mathrm{ph}} \times 10\,\mathrm{k}\Omega
-   $$
+![Sơ đồ mạch đệm điện áp dùng op-amp](hinh_minh_hoa/mach_dem_dien_ap.png)
 
-   Khi có chớp sáng hồ quang, dòng quang $I_{\mathrm{ph}}$ tăng vọt kéo theo điện áp ngõ ra $V_{\mathrm{out,TIA}}$ tăng tuyến tính từ mức $1{,}65\,\mathrm{V}$ hướng lên sát nguồn $3{,}3\,\mathrm{V}$.
+*Hình 2.13b. Sơ đồ nguyên lý mạch đệm điện áp. Nguồn ảnh: người dùng cung cấp.*
 
-2. **Bù pha ổn định mạch TIA:**
-   Mắc song song với điện trở hồi tiếp $R_6$ một tụ gốm $C_{15} = 100\,\mathrm{pF}$. Tụ này tạo điểm cực bù pha trong vòng hồi tiếp, triệt tiêu hiện tượng dao động ký sinh (ringing) do điện dung tiếp giáp của photodiode gây ra, giữ hằng số thời gian mạch TIA ở mức cực nhỏ $\tau = R_6 C_{15} = 1\,\mathrm{\mu s}$ (tương ứng tần số cắt $159\,\mathrm{kHz}$), không làm suy hao xung chớp hồ quang ngắn hạn. [9], [10]
+Op-amp khuếch đại chênh lệch điện áp giữa đầu vào không đảo (+) và đầu vào đảo (−) để tạo ra điện áp đầu ra. Trong mô hình tuyến tính, quan hệ này được viết như sau:
 
-3. **Lọc nhiễu trước ADC:**
-   Sau tầng TIA, tín hiệu được dẫn qua bộ lọc thông thấp gồm hai tầng RC thụ động mắc nối tiếp ($R_{11} = R_{12} = 1\,\mathrm{k}\Omega$, $C_{17} = C_{18} = 10\,\mathrm{nF}$), có tần số cắt tương đương khoảng $5{,}96\,\mathrm{kHz}$. Bộ lọc hai tầng cố định này giúp triệt tiêu hoàn toàn các gai nhiễu cao tần trong môi trường tủ điện công nghiệp trước khi đưa vào chân ADC_LIGHT (PA1) của vi điều khiển. [17], [18]
+$$
+V_{\mathrm{out}} = A_{\mathrm{OL}}(V_+ - V_-)
+$$
 
-#### 2.2.3.3. Mạch đệm và BIAS dòng
+Trong đó:
 
-Kênh khuếch đại còn lại của MCP6002 được sử dụng cho kênh đo dòng điện CT với hai vai trò:
+- $V_{\mathrm{out}}$ là điện áp đầu ra (V).
+- $V_+$ và $V_-$ lần lượt là điện áp ở đầu vào không đảo (+) và đầu vào đảo (−) (V).
+- $A_{\mathrm{OL}}$ là hệ số khuếch đại vòng hở của op-amp (V/V). Hệ số này thường rất lớn. Ở DC, hệ số khuếch đại vòng hở của MCP6002 khoảng $4\times10^5$ V/V. [7]
 
-1. **Bộ đệm điện áp nền 1,65 V (Buffer BIAS):**
-   Cầu chia điện trở ($10\,\mathrm{k}\Omega / 10\,\mathrm{k}\Omega$) chia nguồn 3,3 V để tạo mức điện áp giữa $1{,}65\,\mathrm{V}$. Do trở kháng tương đương của cầu chia là $5\,\mathrm{k}\Omega$, nếu nối trực tiếp vào tải sẽ gây sụt áp chuẩn. Do đó, điện áp $1{,}65\,\mathrm{V}$ được đưa qua mạch lặp điện áp (bộ đệm với độ lợi bằng 1) của Op-amp: [8]
+Trong Hình 2.13b, tín hiệu $V_{\mathrm{in}}$ được đưa vào chân (+), nên $V_+ = V_{\mathrm{in}}$. Do chân (−) nối trực tiếp với đầu ra để tạo hồi tiếp âm, hai điểm này cùng một nút mạch nên $V_- = V_{\mathrm{out}}$. [7], [8]
 
-   $$
-   \frac{V_{\mathrm{BIAS}}}{V_+} = \frac{A_{\mathrm{OL}}}{1 + A_{\mathrm{OL}}} \approx 1 \implies V_{\mathrm{BIAS}} = 1{,}65\,\mathrm{V}
-   $$
+Thay $V_+ = V_{\mathrm{in}}$ và $V_- = V_{\mathrm{out}}$ vào mô hình tuyến tính của op-amp:
 
-   Ngõ ra bộ đệm cung cấp điểm tựa $1{,}65\,\mathrm{V}$ với nội trở cực thấp, giữ mức nền cố định cho toàn bộ mạch đo.
+$$
+V_{\mathrm{out}} = A_{\mathrm{OL}}(V_{\mathrm{in}} - V_{\mathrm{out}})
+\quad\Rightarrow\quad
+V_{\mathrm{out}} = \frac{A_{\mathrm{OL}}}{1 + A_{\mathrm{OL}}}V_{\mathrm{in}}
+$$
 
-2. **Đệm tín hiệu biến dòng:**
-   Tín hiệu xoay chiều từ cuộn thứ cấp CT sau khi nâng áp nền $1{,}65\,\mathrm{V}$ được đưa qua bộ đệm Op-amp trước khi vào mạch lọc RC ($1\,\mathrm{k}\Omega / 100\,\mathrm{nF}$, tần số cắt $1{,}59\,\mathrm{kHz}$) về chân ADC_CURRENT (PA0). Nhờ trở kháng vào rất lớn của Op-amp, mạch đo ngăn chặn triệt để hiện tượng suy hao tín hiệu đo dòng do trở kháng của bộ lọc và bộ chuyển đổi ADC gây ra. [7], [8]
+Vì $A_{\mathrm{OL}}$ rất lớn nên hệ số $\frac{A_{\mathrm{OL}}}{1 + A_{\mathrm{OL}}}$ gần bằng 1. Do đó, $V_{\mathrm{out}} \approx V_{\mathrm{in}}$ trong vùng làm việc tuyến tính và $V_{\mathrm{out}} = V_{\mathrm{in}}$ trong mô hình op-amp lý tưởng.
+
+#### 2.2.3.3. Mạng hồi tiếp TIA
+
+![Mạch TIA với điện trở và tụ hồi tiếp mắc song song](hinh_minh_hoa/tia_hoi_tiep_rc.png)
+
+*Hình 2.13a. Sơ đồ nguyên lý mạch TIA với mạng hồi tiếp điện trở–tụ điện.* [Nguồn ảnh: CircuitDigest](https://circuitdigest.com/tutorial/transimpedance-amplifier-design-working-and-applications)
+
+**Mạng hồi tiếp TIA** (thường là một điện trở hoặc mạng linh kiện hồi tiếp trong **Bộ khuếch đại chuyển đổi trở kháng** - *Transimpedance Amplifier - TIA*) là phần mạch nối từ đầu ra trở về đầu vào của bộ khuếch đại nhằm thực hiện chức năng chuyển đổi dòng điện đầu vào (thường từ cảm biến quang, photodiode) thành tín hiệu điện áp ở đầu ra.
+
+Trong Hình 2.13a, đầu vào (+) nối GND nên hồi tiếp âm giữ nút đảo (−) gần 0 V khi op-amp làm việc trong vùng tuyến tính. Do đầu vào op-amp có trở kháng cao, ở tần số thấp dòng $I_s$ chủ yếu đi từ nút đảo qua điện trở hồi tiếp $R_{\mathrm{f}}$ về đầu ra. Theo định luật Ohm, $V_- - V_{\mathrm{out}} \approx I_sR_{\mathrm{f}}$. Vì $V_- \approx 0$, ta có $V_{\mathrm{out}} \approx -I_sR_{\mathrm{f}}$. Với chiều dòng trên hình, $I_s$ càng tăng thì điện áp đầu ra càng giảm. [8], [9]
+
+Dòng đi qua điện trở hay tụ phụ thuộc vào dung kháng của tụ hồi tiếp:
+
+$$
+X_{C_{\mathrm{f}}} = \frac{1}{2\pi f C_{\mathrm{f}}}
+$$
+
+Trong đó:
+
+- $X_{C_{\mathrm{f}}}$ là dung kháng của tụ hồi tiếp (Ω).
+- $f$ là tần số tín hiệu (Hz).
+- $C_{\mathrm{f}}$ là điện dung của tụ hồi tiếp (F).
+
+- **Ở tần số thấp:** Dung kháng của tụ lớn hơn nhiều so với $R_{\mathrm{f}}$, nên dòng chủ yếu đi qua điện trở. Điện trở quyết định mức điện áp đầu ra thay đổi khi dòng vào thay đổi.
+- **Ở tần số cao:** Dung kháng của tụ giảm. Khi dung kháng nhỏ hơn nhiều so với $R_{\mathrm{f}}$, dòng chủ yếu đi qua tụ. Trở kháng của cả nhánh hồi tiếp giảm, nên với cùng biên độ dòng vào, op-amp chỉ cần thay đổi điện áp đầu ra ít hơn để tạo đủ dòng hồi tiếp.
+
+Nhánh hồi tiếp RC tạo **đáp ứng thông thấp cho quá trình chuyển dòng thành điện áp của TIA**. Với cùng biên độ dòng vào, dòng biến thiên nhanh tạo ra biên độ điện áp đầu ra nhỏ hơn dòng biến thiên chậm. 
+Tóm lại, điện trở hồi tiếp xác định mức chuyển đổi từ dòng vào thành điện áp đầu ra ở tần số thấp. Còn tụ hồi tiếp giúp ổn định mạch và hạn chế dao động ở tần số cao.
 
 ### 2.2.4. Vi điều khiển STM32F103C8T6
 
@@ -345,7 +374,7 @@ Kênh khuếch đại còn lại của MCP6002 được sử dụng cho kênh đ
 
 Trung tâm điều khiển và xử lý thuật toán phát hiện hồ quang tại mỗi node đo lường là vi điều khiển **STM32F103C8T6** thuộc họ vi điều khiển 32-bit của STMicroelectronics, đóng gói vỏ vuông LQFP-48. [11]
 
-![Vi điều khiển STM32F103C8T6 dạng LQFP48](hinh_minh_hoa/04_stm32f103c8t6_thuc_te.png)
+![Vi điều khiển STM32F103C8T6 dạng LQFP48|700](hinh_minh_hoa/04_stm32f103c8t6_thuc_te.png)
 
 *Hình 2.14. STM32F103C8T6 dạng LQFP48. Nguồn ảnh: Udelchips. [22]*
 
@@ -364,16 +393,16 @@ Trung tâm điều khiển và xử lý thuật toán phát hiện hồ quang t�
 
 #### 2.2.4.2. Ngoại vi ADC, DMA, Timer
 
-Để đáp ứng yêu cầu phát hiện sự cố hồ quang tức thời trong thời gian dưới 2 ms, vi điều khiển khai thác sự phối hợp giữa 3 khối ngoại vi:
+ADC, Timer và DMA phối hợp để lấy mẫu tín hiệu dòng và tín hiệu quang theo chu kỳ:
 
 1. **Bộ chuyển đổi ADC 12-bit:**
-   Với điện áp tham chiếu $V_{\mathrm{ref}} = 3{,}3\,\mathrm{V}$, một bước lượng tử lý tưởng của ADC là: [11]
+   Một bước lượng tử lý tưởng của ADC 12-bit bằng dải điện áp tham chiếu chia cho số mức mã hóa [11]:
 
    $$
-   q = \frac{V_{\mathrm{ref}}}{2^{12}} = \frac{3{,}3\,\mathrm{V}}{4096} \approx 0{,}806\,\mathrm{mV}
+   q = \frac{V_{\mathrm{ref}}}{2^{12}}
    $$
 
-   Độ phân giải $0{,}806\,\mathrm{mV}$ cho phép vi điều khiển phân biệt rõ các biến động nhỏ của dòng điện tải cũng như bắt kịp sự gia tăng quang thông của chớp hồ quang ngay từ giai đoạn ban đầu.
+   Giá trị $q$ cho biết độ chênh điện áp tương ứng với một bước mã ADC lý tưởng.
 
 2. **Định thời lấy mẫu bằng Timer và DMA:**
    Một bộ Timer định thời điều khiển tốc độ kích hoạt lấy mẫu ADC đều đặn. Kênh DMA tự động di chuyển kết quả chuyển đổi từ thanh ghi dữ liệu ADC vào mảng đệm trong SRAM mà không cần CPU can thiệp. Nhờ đó, CPU dành toàn bộ thời gian để thực thi thuật toán phát hiện kép: kiểm tra tức thời ngưỡng xung quang kết hợp tính toán giá trị dòng điện hiệu dụng True-RMS nhằm xác định chính xác sự cố hồ quang điện. [11], [12]
@@ -392,16 +421,16 @@ Tín hiệu truyền được biểu diễn bằng điện áp vi sai giữa hai
 
 | Chân | Tên tín hiệu | Chức năng hoạt động |
 |---|---|---|
-| 1 | RO (Receiver Output) | Ngõ ra dữ liệu số nhận được, kết nối chân UART_RX của vi điều khiển |
+| 1 | RO (Receiver Output) | Đầu ra dữ liệu số nhận được, kết nối chân UART_RX của vi điều khiển |
 | 2 | /RE (Receiver Enable) | Kích hoạt bộ thu ở mức logic thấp (0) |
 | 3 | DE (Driver Enable) | Kích hoạt bộ phát ở mức logic cao (1) |
-| 4 | DI (Driver Input) | Ngõ vào dữ liệu số cần phát, nhận từ chân UART_TX của vi điều khiển |
+| 4 | DI (Driver Input) | Đầu vào dữ liệu số cần phát, nhận từ chân UART_TX của vi điều khiển |
 | 5, 8 | GND, VCC | Chân nối đất tham chiếu và chân cấp nguồn nuôi 3,3 V |
 | 6, 7 | A, B | Hai đường dây truyền tín hiệu vi sai trên bus RS-485 |
 
 *Bảng 2.5. Chức năng các chân của IC thu phát MAX3485. [13]*
 
-Hai chân điều khiển /RE và DE được nối chung và điều khiển bởi chân GPIO (PB0 - RS485_DIR) của STM32, cho phép node vận hành linh hoạt ở chế độ truyền bán song công (Half-duplex): mặc định ở mức thấp để lắng nghe lệnh từ gateway và nâng lên mức cao khi gửi bản tin trạng thái cảnh báo sự cố. [4], [13]
+Hai chân điều khiển /RE và DE có thể nối chung để chọn chiều truyền bán song công. Mức thấp bật bộ thu và tắt bộ phát. Mức cao tắt bộ thu và bật bộ phát. [13]
 
 #### 2.2.5.2. Bo Gateway ESP32
 
@@ -427,15 +456,15 @@ Nhằm đảm bảo bo mạch PCB của node đo lường hoạt động ổn đ
 
 #### 2.2.6.1. Khối nguồn và ổn áp
 
-Node nhận nguồn điện 5 VDC từ adapter bên ngoài qua jack cắm chuẩn DC 5,5 × 2,1 mm. Bộ ổn áp tuyến tính sụt áp thấp **LD1117S33TR** (vỏ SOT-223) hạ áp từ 5 V xuống mức cố định 3,3 V để cấp nguồn cho toàn bộ vi điều khiển, mạch khuếch đại analog và IC truyền thông. [1], [30]
+Bộ ổn áp tuyến tính sụt áp thấp (LDO) tạo điện áp cấp ổn định cho vi điều khiển và các khối mạch. LD1117S33TR là phiên bản có điện áp đầu ra cố định 3,3 V. [30]
 
 ![IC ổn áp LD1117S33TR dạng SOT-223](hinh_minh_hoa/11_ld1117s33tr.png)
 
 *Hình 2.18. IC ổn áp LD1117S33TR. Nguồn ảnh: RS. [30]*
 
 Hệ thống tụ điện phụ trợ khối nguồn gồm:
-- **Tụ Tantalum:** Gồm tụ đầu vào $C_1 = 10\,\mathrm{\mu F}$ (vỏ 3528) và tụ đầu ra $C_2 = 22\,\mathrm{\mu F}$ (vỏ 6032) điện áp định mức 16 V. Tụ tantalum rắn có nội trở ESR thấp và đặc tính điện dung không bị suy giảm theo điện áp DC, giúp hấp thụ các đột biến dòng điện và duy trì ổn định tuyệt đối cho ngõ ra 3,3 V của LDO. [19], [20]
-- **Tụ gốm khử nhiễu cao tần (Decoupling Capacitor):** Các tụ gốm nhiều lớp MLCC $100\,\mathrm{nF}$ (vỏ 0805) được bố trí áp sát chân nguồn của từng IC (U1, U2, U3, U4, U5) để dẫn các xung nhiễu tần số cao xuống đất, ngăn ngừa nhiễu xuyên kênh giữa khối số và khối analog. [2], [3], [26]
+- **Tụ tantalum:** Tụ ở đầu vào và đầu ra giúp giảm dao động điện áp nguồn khi dòng tải thay đổi. [19], [20]
+- **Tụ gốm khử nhiễu cao tần (Decoupling Capacitor):** Tụ đặt gần chân nguồn IC tạo đường dẫn trở kháng thấp cho nhiễu cao tần về GND và cấp dòng tức thời cho IC. [2], [3], [26]
 
 ![Tụ tantalum dạng SMD](hinh_minh_hoa/10_tu_tantalum_smd.png)
 
@@ -451,9 +480,9 @@ Hệ thống tụ điện phụ trợ khối nguồn gồm:
 
 #### 2.2.6.2. Mạch dao động và reset
 
-- **Thạch anh ngoài 8 MHz (YXC YSX531SL — 8 MHz, 20 pF):** Thạch anh dán SMD 4 chân vỏ 5032 (5,0 × 3,2 mm). Khi kết hợp cùng hai tụ tải $C_8 = C_{11} = 27\,\mathrm{pF}$, thạch anh tạo xung nhịp chuẩn 8 MHz cho bộ nhân tần PLL nội của STM32 hoạt động ở tốc độ tối đa 72 MHz, đảm bảo tính chuẩn xác cho tốc độ baud UART và chu kỳ lấy mẫu ADC. [6]
-- **Mạch nút nhấn Reset (BT1 và C7):** Nút nhấn nhả loại dán SMD (3 × 6 × 2,5 mm) kết hợp cùng tụ lọc chống dội $C_7 = 100\,\mathrm{nF}$ trên chân NRST của STM32, giúp thực hiện thao tác khởi động lại hệ thống bằng tay an toàn mà không bị kích hoạt nhầm bởi nhiễu môi trường. [2], [34]
-- **Header nạp SWD (H1):** Sử dụng hàng rào cắm đực 1×5 chân, bước 2,54 mm kết nối các đường tín hiệu SWDIO, SWCLK, NRST, 3V3 và GND phục vụ công tác nạp phần mềm và gỡ lỗi trực tiếp bằng mạch nạp ST-Link V2. [35]
+- **Thạch anh ngoài:** Thạch anh và các tụ tải tạo mạch dao động cung cấp xung nhịp tham chiếu cho vi điều khiển. Xung nhịp này là cơ sở định thời lấy mẫu và truyền dữ liệu. [11]
+- **Mạch nút nhấn Reset:** Nút nhấn cho phép kích hoạt chân reset để khởi động lại vi điều khiển. Tụ trên đường reset giúp suy giảm xung nhiễu ngắn. [2], [34]
+- **Header nạp SWD:** Đầu nối đưa các tín hiệu giao tiếp SWD ra ngoài để nạp chương trình và gỡ lỗi vi điều khiển. [35]
 
 ![Thạch anh SMD dòng ABM3B](hinh_minh_hoa/12_thach_anh_abm3b.png)
 
@@ -469,8 +498,8 @@ Hệ thống tụ điện phụ trợ khối nguồn gồm:
 
 #### 2.2.6.3. Cọc đấu nối và điện trở
 
-- **Cầu đấu kẹp vít PCB (Terminal Block):** Sử dụng cầu đấu chất lượng cao của TE Connectivity gồm cọc 2 cực bước 5,08 mm (TE 282837-2) để tiếp nhận dây tín hiệu từ cảm biến biến dòng CT, và cọc 3 cực bước 5 mm (TE 282836-3) phục vụ kết nối 3 đường truyền RS-485 (A, B và GND tham chiếu). Kiểu cọc vặn vít chịu rung lắc tốt, đảm bảo tiếp xúc điện chắc chắn trong môi trường tủ điện. [33]
-- **Điện trở dán SMD (vỏ 0805 và 1206):** Các điện trở màng dày độ chính xác 1% được sử dụng trong mạch chia áp BIAS ($10\,\mathrm{k}\Omega$), mạng điện trở lọc RC ($1\,\mathrm{k}\Omega$), điện trở phân cực bus RS-485 ($330\,\Omega$), điện trở gánh CT ($150\,\Omega$) và điện trở kết thúc đường truyền $120\,\Omega$ (vỏ 1206 công suất 0,25 W). [17], [36]
+- **Cầu đấu kẹp vít PCB (Terminal Block):** Dùng để nối dây tín hiệu từ biến dòng và bus RS-485 vào bo mạch. [33]
+- **Điện trở dán SMD:** Dùng để tạo mức nền, lọc tín hiệu, chuyển dòng thứ cấp của biến dòng thành điện áp, phân cực bus và kết thúc đường truyền RS-485. [17], [36]
 
 ![Cầu đấu PCB TE 282837-2](hinh_minh_hoa/14_cau_dau_pcb.png)
 
