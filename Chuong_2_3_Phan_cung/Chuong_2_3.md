@@ -10,7 +10,7 @@ Nhằm xây dựng giải pháp phát hiện chớp hồ quang bằng quang họ
 
 ![Mô-đun 1S23 và cảm biến quang 1S30](hinh_chuong_2/2_01_module_1s23.png)
 
-*Hình 2.1. Mô-đun 1S23 và cảm biến quang 1S30. Nguồn ảnh: KMET, trích từ trang sản phẩm đã lưu trong tài liệu tham khảo. [37]*
+*Hình 2.1. Mô-đun 1S23 và cảm biến quang 1S30.*
 
 #### 2.1.1.2. Nguyên lý hoạt động
 
@@ -114,7 +114,7 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 ![Bố trí 1S23 bảo vệ khoang đầu cáp và biến dòng](hinh_chuong_2/2_07_khoang_cap_va_ct.png)
 
-*Hình 2.7. Bố trí cảm biến tại khoang đầu cáp và biến dòng. Trích từ tài liệu RMS, trang 4. [39]*
+*Hình 2.7. Bố trí cảm biến tại khoang đầu cáp và biến dòng.*
 
 - **Bố trí thiết bị:** Hai cảm biến quang 1S30 được lắp tại hai vị trí dễ phát sinh sự cố của nhánh đầu ra là khoang CT và khoang đầu cáp, cùng nối về một mô-đun 1S23.
 - **Luồng hoạt động khi có sự cố:**
@@ -126,7 +126,7 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 ![Bố trí 1S23 bảo vệ khoang máy cắt và thanh cái](hinh_chuong_2/2_08_khoang_may_cat_va_thanh_cai.png)
 
-*Hình 2.8. Bố trí cảm biến tại khoang máy cắt và thanh cái. Trích từ tài liệu RMS, trang 4. [39]*
+*Hình 2.8. Bố trí cảm biến tại khoang máy cắt và thanh cái.*
 
 - **Bố trí thiết bị:** Sơ đồ gồm một nhánh đầu vào cấp nguồn cho thanh cái và hai nhánh đầu ra. Vùng thanh cái – máy cắt được giám sát bởi 4 cảm biến 1S30, chia thành 2 cặp nối về 2 mô-đun 1S23; cả hai mô-đun này đều đưa tín hiệu về rơ-le đầu vào. Hai nhánh đầu ra có hai rơ-le riêng nhận tín hiệu từ CT để bảo vệ quá dòng.
 - **Luồng hoạt động khi có sự cố:**
@@ -137,7 +137,7 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 ![Bố trí phối hợp 1S23 giám sát nhiều khoang tủ điện](hinh_chuong_2/2_09_phoi_hop_nhieu_khoang.png)
 
-*Hình 2.9. Phối hợp giám sát khoang thanh cái, máy cắt, biến dòng và đầu cáp. Trích từ tài liệu RMS, trang 4. [39]*
+*Hình 2.9. Phối hợp giám sát khoang thanh cái, máy cắt, biến dòng và đầu cáp.*
 
 - **Bố trí thiết bị:** Sơ đồ kết hợp cả hai cấu hình trên với tổng cộng 8 cảm biến 1S30 và 4 mô-đun 1S23, chia thành hai tầng bảo vệ độc lập:
   - **Tầng nguồn chung (thanh cái – máy cắt):** 4 cảm biến nối qua 2 mô-đun 1S23 về rơ-le đầu vào.
@@ -162,13 +162,13 @@ Cấu tạo của cảm biến DL-CT08CL6-1000/1 gồm:
 
 ![Biến dòng DL-CT08CL6-1000/1](hinh_chuong_2/2_10_ct_thuc_te.png)
 
-*Hình 2.10. Biến dòng DL-CT08CL6-1000/1. Nguồn ảnh: người dùng cung cấp. [20]*
+*Hình 2.10. Biến dòng DL-CT08CL6-1000/1.*
 
 #### 2.2.1.2. Nguyên lý cảm ứng điện từ
 
 ![Nguyên lý hoạt động của biến dòng kiểu luồn dây](hinh_chuong_2/2_11_working_principle_of_current_transformer.png)
 
-*Hình 2.11. Sơ đồ nguyên lý biến dòng kiểu luồn dây. Nguồn ảnh: người dùng cung cấp.*
+*Hình 2.11. Sơ đồ nguyên lý biến dòng kiểu luồn dây.*
 
 Trong Hình 2.11, dòng điện xoay chiều sơ cấp $i_1(t)$, ký hiệu $I_P$ trên hình, chạy qua dây màu vàng luồn một lượt qua tâm lõi. Dòng điện này tạo ra từ thông biến thiên trong lõi từ. Đường đi của từ thông được thể hiện bằng các mũi tên xanh. Cuộn thứ cấp được thể hiện bằng các vòng dây màu cam quấn quanh lõi.
 
@@ -229,7 +229,7 @@ Trong đó:
 
 ![Photodiode BPW 34 S](hinh_chuong_2/2_12_bpw34s_thuc_te.png)
 
-*Hình 2.12. Photodiode BPW 34 S. Nguồn ảnh: Ashlea Components. [21]*
+*Hình 2.12. Photodiode BPW 34 S.*
 
 Trong **photodiode silicon PIN**, chữ **PIN** chỉ ba vùng bán dẫn bên trong linh kiện:
 
@@ -245,7 +245,7 @@ Electron mang điện âm nên phần dòng điện quy ước do electron tạo
 
 ![Mặt cắt photodiode PIN với lớp I nằm giữa hai vùng P và N](hinh_chuong_2/2_13_photodiode_pin_hinh_4.png)
 
-*Hình 2.13. Mặt cắt minh họa cấu tạo chung của photodiode PIN và ký hiệu mạch.* [Nguồn ảnh: Applied Sciences, Hình 4](https://www.mdpi.com/2076-3417/14/8/3410#fig_body_display_applsci-14-03410-f004)
+*Hình 2.13. Mặt cắt minh họa cấu tạo chung của photodiode PIN và ký hiệu mạch.*
 
 #### 2.2.2.2. Nguyên lý quang – điện
 
@@ -293,7 +293,7 @@ Trong mạch, MCP6002 được dùng để xử lý tín hiệu trước khi đ�
 
 ![MCP6002 dạng PDIP và sơ đồ chân](hinh_chuong_2/2_14_mcp6002_thuc_te.png)
 
-*Hình 2.14. MCP6002 dạng PDIP và sơ đồ chân. Nguồn ảnh: tư liệu do chủ đề tài cung cấp; sơ đồ chân đối chiếu với [7].*
+*Hình 2.14. MCP6002 dạng PDIP và sơ đồ chân.*
 
 | Đặc tính kỹ thuật                          | Giá trị hoặc đặc tính | Ý nghĩa                                                                                  |
 | ------------------------------------------ | --------------------- | ---------------------------------------------------------------------------------------- |
@@ -316,7 +316,7 @@ Mạch đệm điện áp là mạch lặp lại điện áp đầu vào ở đ�
 
 ![Sơ đồ mạch đệm điện áp dùng op-amp](hinh_chuong_2/2_15_mach_dem_dien_ap.png)
 
-*Hình 2.15. Sơ đồ nguyên lý mạch đệm điện áp. Nguồn ảnh: người dùng cung cấp.*
+*Hình 2.15. Sơ đồ nguyên lý mạch đệm điện áp.*
 
 Op-amp khuếch đại chênh lệch điện áp giữa đầu vào không đảo (+) và đầu vào đảo (−) để tạo ra điện áp đầu ra. Trong mô hình tuyến tính, quan hệ này được viết như sau:
 
@@ -346,7 +346,7 @@ Vì $A_{\mathrm{OL}}$ rất lớn nên hệ số $\frac{A_{\mathrm{OL}}}{1 + A_{
 
 ![Mạch TIA với điện trở và tụ hồi tiếp mắc song song](hinh_chuong_2/2_16_tia_hoi_tiep_rc.png)
 
-*Hình 2.16. Sơ đồ nguyên lý mạch TIA với mạng hồi tiếp điện trở–tụ điện.* [Nguồn ảnh: CircuitDigest](https://circuitdigest.com/tutorial/transimpedance-amplifier-design-working-and-applications)
+*Hình 2.16. Sơ đồ nguyên lý mạch TIA với mạng hồi tiếp điện trở–tụ điện.*
 
 **Mạng hồi tiếp TIA** (thường là một điện trở hoặc mạng linh kiện hồi tiếp trong **Bộ khuếch đại chuyển đổi trở kháng** - *Transimpedance Amplifier - TIA*) là phần mạch nối từ đầu ra trở về đầu vào của bộ khuếch đại nhằm thực hiện chức năng chuyển đổi dòng điện đầu vào (thường từ cảm biến quang, photodiode) thành tín hiệu điện áp ở đầu ra.
 
@@ -376,7 +376,7 @@ Tóm lại, điện trở hồi tiếp xác định mức chuyển đổi từ d
 
 ![Vi điều khiển STM32F103C8T6 dạng LQFP-48|700](hinh_chuong_2/2_17_stm32f103c8t6_thuc_te.png)
 
-*Hình 2.17. STM32F103C8T6 dạng LQFP-48. Nguồn ảnh: Udelchips. [22]*
+*Hình 2.17. STM32F103C8T6 dạng LQFP-48.*
 
 | Đặc tính kỹ thuật               | Giá trị hoặc đặc tính               | Vai trò tại node                                                            |
 | ------------------------------- | ----------------------------------- | --------------------------------------------------------------------------- |
@@ -408,7 +408,7 @@ MAX3485 là IC thu phát RS-485 bán song công (dùng chung cặp dây A/B, lu�
 
 ![IC thu phát MAX3485ESA](hinh_chuong_2/2_18_max3485esa_sop8.png)
 
-*Hình 2.18. IC MAX3485ESA dạng SOIC-8. Nguồn ảnh: người thực hiện cung cấp.*
+*Hình 2.18. IC MAX3485ESA dạng SOIC-8.*
 
 **Ngưỡng phân biệt bit:** Bộ thu xác định mức logic tại chân RO dựa trên hiệu điện áp $V_{\mathrm{AB}} = V_{\mathrm{A}} - V_{\mathrm{B}}$: [13]
 
@@ -439,7 +439,7 @@ Module MAX3485 là bo chuyển đổi UART–RS-485 dùng để kết nối cổ
 
 ![Hai mặt của module MAX3485](hinh_chuong_2/2_19_module_max3485_rs485_v205_mat_ic_tren.png)
 
-*Hình 2.19. Hai mặt của module MAX3485. Nguồn ảnh: người thực hiện cung cấp.*
+*Hình 2.19. Hai mặt của module MAX3485.*
 
 | Chân module | Chân tương ứng trên IC MAX3485 | Chức năng                              |
 | ----------- | ------------------------------ | -------------------------------------------------- |
@@ -459,7 +459,7 @@ ESP32 DevKit V1 là bo phát triển sử dụng vi điều khiển ESP32, đả
 
 ![Bo ESP32 DevKit V1 dùng cổng USB Type-C](hinh_chuong_2/2_20_esp32_devkit_v1_thuc_te.png)
 
-*Hình 2.20. ESP32 DevKit V1 với cổng USB Type-C. Nguồn ảnh: RobuKits. [24]*
+*Hình 2.20. ESP32 DevKit V1 với cổng USB Type-C.*
 
 | Đặc tính kỹ thuật | Giá trị / Đặc tính | Vai trò tại bên nhận (Gateway) |
 | --- | --- | --- |
@@ -477,7 +477,7 @@ ESP32 DevKit V1 là bo phát triển sử dụng vi điều khiển ESP32, đả
 ### 2.2.7. IC ổn áp LD1117S33TR
 
 ![IC ổn áp LD1117S33TR dạng SOT-223](hinh_chuong_2/2_21_ld1117s33tr.png)
-*Hình 2.21. IC ổn áp LD1117S33TR. Nguồn ảnh: RS. [30]*
+*Hình 2.21. IC ổn áp LD1117S33TR.*
 
 LD1117S33TR là IC ổn áp tuyến tính sụt áp thấp (LDO) của STMicroelectronics. Với đầu vào 5 V, IC hạ điện áp xuống 3,3 V và giữ đầu ra ổn định khi dòng tải thay đổi.
 
@@ -520,7 +520,7 @@ Theo datasheet của STMicroelectronics, cần mắc tụ tối thiểu 10 µF g
 
 ![Mạch ứng dụng LD1117](hinh_chuong_2/2_22_mach_ung_dung_ld1117.png)
 
-*Hình 2.22. Mạch ứng dụng LD1117 phiên bản điện áp đầu ra cố định. Nguồn: STMicroelectronics, datasheet LD1117, Hình 4.*
+*Hình 2.22. Mạch ứng dụng LD1117 phiên bản điện áp đầu ra cố định.*
 
 ### 2.2.8. Linh kiện phụ trợ
 
@@ -569,7 +569,6 @@ Thạch anh YXC YSX531SL 8 MHz là linh kiện cộng hưởng thụ động. Ti
 
 *Hình 2.25. Thạch anh thụ động YXC YSX531SL 8 MHz.*
 
-
 #### 2.2.8.4. Nút nhấn 2 chân 3 × 6 × 2,5 mm
 
 Nút nhấn là công tắc cơ khí thường hở, chỉ đóng tiếp điểm khi có lực nhấn. Trong đồ án, nút nhấn 2 chân kích thước nhỏ gọn **3 × 6 × 2,5 mm** được dùng cho mạch **Reset** của STM32F103C8T6 (kéo chân NRST xuống mức thấp để khởi động lại vi điều khiển khi cần), đồng thời có thể mở rộng làm nút thao tác người dùng hoặc kích hoạt chế độ kiểm thử. [2], [34]
@@ -578,43 +577,97 @@ Nút nhấn là công tắc cơ khí thường hở, chỉ đóng tiếp điểm
 
 *Hình 2.26. Nút nhấn 2 chân 3 × 6 × 2,5 mm.*
 
-#### 2.2.8.5. Header
+#### 2.2.8.5. Adapter 5 V DC, 2 A
+
+Adapter AC–DC là bộ nguồn chuyển điện xoay chiều thành điện một chiều. Đồ án dùng adapter 5 V DC, 2 A để cấp nguồn cho PCB Node qua jack DC 5,5 × 2,1 mm.
+
+![Adapter 5 V DC, 2 A](hinh_chuong_2/2_27_adapter_5v_2a.png)
+
+*Hình 2.27. Adapter 5 V DC, 2 A.*
+
+#### 2.2.8.6. Jack DC cái 5,5 × 2,1 mm
+
+Jack DC cái là đầu nối tiếp nhận phích nguồn DC. Kích thước 5,5 × 2,1 mm tương ứng với đường kính ngoài và đường kính lỗ tâm của phích tương thích.
+
+- **PCB Node** dùng jack DC cái ba chân hàn trực tiếp lên bo để nhận nguồn 5 V DC từ adapter.
+- **Bộ tải thử** dùng jack DC cái có cầu đấu Domino hai cực để nối đầu ra 12 V AC của biến áp với dây mạch tải.
+
+![Jack DC cái ba chân gắn PCB](hinh_chuong_2/2_28_jack_dc_55x21.png)
+
+*Hình 2.28a. Jack DC cái ba chân dùng trên PCB Node.*
+
+![Jack DC cái có đầu nối Domino hai cực](hinh_chuong_2/2_28b_jack_dc_domino.png)
+
+*Hình 2.28b. Jack DC cái có cầu đấu Domino dùng cho bộ tải thử.*
+
+#### 2.2.8.7. Header
 
 Header là đầu nối dạng hàng chân tiêu chuẩn (2,54 mm) dùng để kết nối bo mạch với cáp hoặc thiết bị ngoại vi bên ngoài. Trong đồ án, header được dùng làm **cổng nạp và gỡ lỗi SWD** (đưa các chân SWDIO, SWCLK, GND, 3V3 ra ngoài để kết nối với mạch nạp ST-Link V2) và dự phòng mở rộng giao tiếp khi thử nghiệm. [35]
 
 ![Header SWD](hinh_chuong_2/2_27_header_swd.png)
 
-*Hình 2.27. Đầu nối hàng chân header 2,54 mm.*
+*Hình 2.29. Đầu nối hàng chân header 2,54 mm.*
 
+#### 2.2.8.8. Cầu đấu
 
+Cầu đấu (terminal block) là đầu nối kẹp vít giúp cố định dây dẫn chắc chắn và dễ tháo lắp trên bo mạch. Đồ án sử dụng dòng **cầu đấu KF128**, gồm **loại 2 cực** để đấu hai dây thứ cấp của biến dòng CT và **loại 3 cực** để đấu các dây A, B, GND của đường truyền RS-485. [33]
 
-#### 2.2.8.6. ST-Link V2
+![Cầu đấu KF128](hinh_chuong_2/2_29_cau_dau_kf128.png)
+
+*Hình 2.30. Cầu đấu dây KF128 (terminal block).*
+
+#### 2.2.8.9. ST-Link V2
 
 ST-Link V2 (ST-LINK/V2) là thiết bị nạp chương trình và gỡ lỗi cho vi điều khiển STM32. Thiết bị kết nối với máy tính qua USB và giao tiếp với STM32 qua SWD (Serial Wire Debug). SWD dùng hai đường tín hiệu chính là SWDIO để trao đổi dữ liệu hai chiều và SWCLK để đồng bộ quá trình truyền.
 
 Khi nạp, ST-Link V2 chuyển chương trình từ máy tính vào bộ nhớ Flash của vi điều khiển. Khi gỡ lỗi, thiết bị cho phép dừng chương trình tại điểm đặt trước, chạy từng bước và kiểm tra giá trị thanh ghi hoặc bộ nhớ.
 ![Thiết bị nạp và gỡ lỗi ST-Link V2](hinh_chuong_2/2_28_st_link_v2.png)
 
-*Hình 2.28. Thiết bị nạp và gỡ lỗi ST-Link V2.*
+*Hình 2.31. Thiết bị nạp và gỡ lỗi ST-Link V2.*
 
-#### 2.2.8.7. Cầu đấu
+#### 2.2.8.10. Bộ chuyển đổi USB–RS-485 CH340
 
-Cầu đấu (terminal block) là đầu nối kẹp vít giúp cố định dây dẫn chắc chắn và dễ tháo lắp trên bo mạch. Đồ án sử dụng dòng **cầu đấu KF128**, gồm **loại 2 cực** để đấu hai dây thứ cấp của biến dòng CT và **loại 3 cực** để đấu các dây A, B, GND của đường truyền RS-485. [33]
+Bộ chuyển đổi USB–RS-485 cho phép máy tính gửi và nhận dữ liệu trên đường RS-485. CH340 chuyển đổi giữa USB và UART, còn mạch thu phát RS-485 chuyển đổi giữa UART và tín hiệu vi sai trên cặp dây A/B.
 
-![Cầu đấu KF128](hinh_chuong_2/2_29_cau_dau_kf128.png)
+Đồ án dùng bộ chuyển đổi này để nối laptop trực tiếp với cổng RS-485 của Node khi kiểm tra truyền thông.
 
-*Hình 2.29. Cầu đấu dây KF128 (terminal block).*
+![Bộ chuyển đổi USB–RS-485 CH340](hinh_chuong_2/2_32_usb_rs485_ch340.png)
+
+*Hình 2.32. Bộ chuyển đổi USB–RS-485 CH340.*
+
+#### 2.2.8.11. Adapter AC–AC Jameco ReliaPro 12VAC15A
+
+Adapter AC–AC là bộ nguồn dùng biến áp để hạ điện áp xoay chiều. Đồ án dùng adapter Jameco ReliaPro 12VAC15A để cấp nguồn cho bộ tải thử biến dòng CT. Đầu ra danh định ghi trên nhãn là 12 V AC, 1,5 A.
+
+![Adapter AC–AC Jameco ReliaPro 12VAC15A](hinh_chuong_2/2_33_jameco_12vac.png)
+
+*Hình 2.33. Adapter AC–AC Jameco ReliaPro 12VAC15A.*
+
+#### 2.2.8.12. Điện trở sứ 50 Ω, 25 W
+
+Điện trở sứ công suất chuyển điện năng thành nhiệt khi có dòng chạy qua. Đồ án dùng điện trở sứ 50 Ω, 25 W cho các nhánh tải để tạo các mức dòng AC khi kiểm thử biến dòng CT.
+
+![Điện trở sứ 50 Ω, 25 W](hinh_chuong_2/2_34_dien_tro_su_50ohm.png)
+
+*Hình 2.34. Điện trở sứ 50 Ω, 25 W.*
+
+#### 2.2.8.13. Dây điện bọc silicone
+
+Dây điện bọc silicone có lớp cách điện mềm, phù hợp khi cần đi dây gần nguồn nhiệt. AWG là thang cỡ dây dẫn. Số AWG càng nhỏ thì tiết diện lõi dẫn càng lớn.
+
+Đồ án dùng dây silicone 20 AWG để nối các nhánh điện trở trong bộ tải thử 12 V AC.
+
+![Dây điện bọc silicone](hinh_chuong_2/2_35_day_silicone_awg.png)
+
+*Hình 2.35. Dây điện bọc silicone.*
 
 ### 2.2.9. Kết luận chương 2
 
-Chương 2 đã hoàn thiện cơ sở lý thuyết và lựa chọn đầy đủ linh kiện phần cứng cho hệ thống phát hiện chớp hồ quang điện theo mô hình **Node – Gateway**:
+Chương 2 trình bày nguyên lý phát hiện chớp hồ quang trong tủ điện công nghiệp qua ví dụ hệ thống 1S23. Cảm biến quang và biến dòng cung cấp hai tín hiệu để nhận biết sự cố và phối hợp bảo vệ theo từng khoang tủ.
 
-1. **Giải pháp bảo vệ công nghiệp:** Phân tích nguyên lý hệ thống 1S23 kết hợp cảm biến điểm 1S30 và biến dòng CT, rút ra các yêu cầu cốt lõi về thời gian tác động nhanh (< 2 ms), duy trì xung kích, cơ chế tự giám sát chống báo giả và phối hợp bảo vệ chọn lọc.
-2. **Cơ sở lựa chọn phần cứng:**
-   - **Khối cảm biến và xử lý tín hiệu tương tự:** Biến dòng DL-CT08CL6 ($1000:1$), photodiode BPW 34 S, cùng mạch khuếch đại thuật toán MCP6002 (chuyển dòng–áp TIA và dịch mức DC Bias).
-   - **Khối xử lý và truyền thông:** Vi điều khiển STM32F103C8T6 tại node (lấy mẫu Timer–ADC 12 bit–DMA), truyền thông vi sai RS-485 qua IC/module MAX3485 về Gateway dùng ESP32 DevKit V1, nguồn ổn áp LDO LD1117S33TR (3,3 V) và các linh kiện phụ trợ (điện trở, tụ điện, thạch anh YXC YSX531SL 8 MHz, nút nhấn, header SWD, cầu đấu KF128).
+Phần lựa chọn linh kiện làm rõ cách biến dòng DL-CT08CL6, photodiode BPW 34 S và MCP6002 tạo tín hiệu phù hợp cho ADC của STM32F103C8T6. IC và module MAX3485 đảm nhiệm giao tiếp RS-485, còn bo ESP32 chuyển dữ liệu đo đến máy tính. Chương này cũng giới thiệu linh kiện cấp nguồn, đầu nối, thiết bị nạp chương trình và kiểm tra truyền thông, cùng các linh kiện của bộ tải thử biến dòng.
 
-Các thông số và nguyên lý đã phân tích trong Chương 2 là căn cứ trực tiếp để thiết kế sơ đồ nguyên lý, tính toán giá trị linh kiện và vẽ mạch in PCB ở Chương 3.
+Các nguyên lý và thông số trên là cơ sở để thiết kế sơ đồ nguyên lý, tính giá trị linh kiện và bố trí PCB ở Chương 3.
 
 
 ---
@@ -623,23 +676,40 @@ Các thông số và nguyên lý đã phân tích trong Chương 2 là căn cứ
 
 ## 3.1. Sơ đồ khối hệ thống
 
-Hệ thống gồm **Node**, **Gateway** và **laptop giám sát**. Hình 3.1 thể hiện đường đi của tín hiệu đo, đường truyền dữ liệu và cách cấp nguồn cho từng khối.
+Hệ thống được tổ chức theo mô hình Node–Gateway. Node thu thập tín hiệu dòng điện và ánh sáng, sau đó gửi dữ liệu đo đến Gateway qua RS-485. Gateway chuyển tiếp dữ liệu qua USB để laptop giám sát và lưu kết quả. Hình 3.1 thể hiện các khối chức năng và kết nối giữa các thiết bị.
 
 ![Sơ đồ khối hệ thống Node–Gateway](hinh_chuong_3/3_01_so_do_khoi_node_gateway.png)
 
 *Hình 3.1. Sơ đồ khối hệ thống Node–Gateway.*
 
-- **Node:** Biến dòng và photodiode đưa tín hiệu vào hai khối đo. Khối đo dòng tạo điện áp đưa vào PA0, còn khối đo quang tạo điện áp đưa vào PA1. STM32 lấy mẫu hai điện áp và trao đổi dữ liệu với Gateway qua bộ thu phát RS-485.
-- **Gateway và laptop:** Module RS-485 chuyển tín hiệu trên cáp sang UART để ESP32 nhận dữ liệu từ Node. ESP32 chuyển dữ liệu đến laptop qua USB để giám sát và lưu kết quả.
-- **Cấp nguồn và nạp chương trình:** Node nhận 5 V từ adapter và dùng bộ ổn áp để tạo nguồn 3,3 V. Laptop cấp nguồn 5 V cho bo ESP32 và ST-Link V2 qua USB. Trong Gateway, bo ESP32 cấp 3,3 V cho module RS-485. Khi cần nạp chương trình, ST-Link V2 kết nối với STM32 qua SWD.
+| Chặng                               | Tên        | Bản chất và vai trò trong hệ thống                                                                                                                                                                                    | Chế độ truyền                                                                                                                                                                            |
+| ----------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Khối đo → STM32                     | **Analog** | **Dạng tín hiệu tương tự.** Điện áp từ khối đo dòng vào PA0, còn điện áp từ khối đo quang vào PA1. ADC lấy mẫu và chuyển mỗi mức điện áp thành giá trị số để STM32 xử lý.                                             | **Đơn công (một chiều).** Tín hiệu đo đi từ các khối đo vào ADC của STM32.                                                                                                                          |
+| STM32 ↔ IC MAX3485 (U5) trong Node  | **UART**   | **Giao tiếp số nối tiếp không đồng bộ.** Khi phát, STM32 gửi dữ liệu từ PA9 (TX) vào DI của MAX3485. Khi thu, MAX3485 đưa dữ liệu từ RO về PA10 (RX) của STM32.                                                       | **Toàn song công.** TX và RX là hai đường riêng nên giao diện có thể phát và nhận đồng thời. Trong mạch này, MAX3485 được điều khiển để luân phiên phát và thu trên bus A/B. |
+| Node ↔ Gateway                      | **RS-485** | **Chuẩn điện ở lớp vật lý.** IC MAX3485 ở Node và module RS-485 ở Gateway truyền các bit qua cặp dây A/B. Bộ thu đọc bit dựa trên chênh lệch điện áp giữa hai dây. Nội dung và cấu trúc bản tin do phần mềm quy định. | **Bán song công.** Hai đầu dùng chung cặp A/B, nên mỗi thời điểm chỉ một đầu phát. Node và Gateway đổi lượt để gửi dữ liệu theo hai chiều.                                               |
+| Module RS-485 ↔ ESP32 trong Gateway | **UART**   | **Giao tiếp số nối tiếp không đồng bộ.** TX của mỗi bên nối với RX của bên kia. Hai bên truyền từng bit, dùng cùng tốc độ và định dạng khung.                                                                         | **Toàn song công.** TX và RX tách riêng. GPIO21 điều khiển module đổi lượt phát và thu trên bus RS-485 bán song công. |
+| Gateway → laptop                    | **USB**    | **Chuẩn giao tiếp số quy định cả tín hiệu điện và giao thức truyền dữ liệu.** Cầu USB–UART trên bo chuyển dữ liệu từ UART của ESP32 sang USB để laptop đọc qua cổng nối tiếp ảo.                                      | **Bán song công trên đường USB 2.0.** Laptop và Gateway luân phiên truyền trên cặp D+/D−. Riêng dữ liệu đo đi một chiều từ Gateway đến laptop.                                    |
 
-Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện ở mục 3.2 và sơ đồ nguyên lý ở mục 3.3. Mục 3.4 mô tả cách bố trí linh kiện và đi dây trên PCB. Mục 3.5 trình bày kết quả chế tạo PCB và lắp ráp phần cứng.
+*Bảng 3.1. Dạng tín hiệu, chuẩn giao tiếp và chế độ truyền trong hệ thống Node–Gateway.*
+
+- **Nguồn cấp:** Adapter cấp 5 V cho Node, bộ ổn áp tạo nguồn 3,3 V. Laptop cấp 5 V qua USB cho ESP32 và ST-Link V2. ESP32 cấp 3,3 V cho module RS-485 của Gateway.
+- **Nạp chương trình:** ST-Link V2 kết nối với STM32 qua SWD. SWD (Serial Wire Debug) là giao diện dùng để nạp chương trình và gỡ lỗi. SWDIO (PA13) truyền dữ liệu hai chiều, SWCLK (PA14) mang xung nhịp từ ST-Link và GND là mốc điện áp chung. Có thể dùng dây jumper để nối các chân tương ứng giữa ST-Link V2 và đầu nối SWD trên Node.
 
 ## 3.2. Bảng linh kiện
 
+Sơ đồ nguyên lý của Node được chia thành năm khối theo chức năng để dễ theo dõi khi thiết kế và kiểm tra từng phần.
+
+- **Khối nguồn** chuyển 5 V từ adapter thành 3,3 V để cấp cho mạch.
+- **Khối MCU** dùng STM32 để lấy mẫu và xử lý dữ liệu đo.
+- **Khối đo dòng** chuyển dòng thứ cấp của biến dòng thành điện áp phù hợp với ADC.
+- **Khối đo quang** chuyển dòng quang của photodiode thành điện áp và lọc tín hiệu trước khi đưa vào ADC.
+- **Khối truyền thông** dùng IC MAX3485 để chuyển đổi giữa UART của STM32 và đường truyền RS-485.
+
+Ở Gateway, bo ESP32 DevKit và module MAX3485 tích hợp sẵn các mạch cần thiết cho giao tiếp USB và RS-485, giúp đơn giản hóa việc lắp ráp. Module đưa dữ liệu từ đường RS-485 vào UART của ESP32, sau đó ESP32 chuyển dữ liệu đến laptop qua USB.
+
 ### 3.2.1. Bo mạch Node
 
-##### Khối nguồn
+#### 3.2.1.1. Khối nguồn
 
 | Mã  | Linh kiện                | Package |  SL | Ghi chú                 |
 | --- | ------------------------ | ------- | --: | ----------------------- |
@@ -649,9 +719,9 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 | C19 | Tụ gốm 100 nF (104), X7R, 50 V | 0805 | 1 | Lọc nhiễu tần số cao tại đầu vào U1 |
 | C2  | Tụ tantalum 22 µF, 16 V  | 6032    |   1 | Ổn định đầu ra 3,3 V của U1; có phân cực |
 
-*Bảng 3.1. Linh kiện khối nguồn của Node.*
+*Bảng 3.2. Linh kiện khối nguồn của Node.*
 
-##### Khối MCU
+#### 3.2.1.2. Khối MCU
 
 | Mã      | Linh kiện                          | Package            |  SL | Ghi chú                                                      |
 | ------- | ---------------------------------- | ------------------ | --: | ------------------------------------------------------------ |
@@ -667,9 +737,9 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 | BT1     | Nút RESET 2 chân, 3 × 6 × 2,5 mm   | SMD 3 × 6 × 2,5 mm |   1 | Nút nhấn reset, thường hở                                    |
 | H1      | Header SWD 1×5, 2,54 mm            | Header             |   1 | Kết nối ST-Link để nạp và gỡ lỗi chương trình                |
 
-*Bảng 3.2. Linh kiện khối vi điều khiển của Node.*
+*Bảng 3.3. Linh kiện khối vi điều khiển của Node.*
 
-##### Khối dòng
+#### 3.2.1.3. Khối dòng
 
 | Mã | Linh kiện | Package | SL | Ghi chú |
 |---|---|---|---:|---|
@@ -681,9 +751,9 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 | R3 | Điện trở 1 kΩ, 1%, 0,125 W | 0805 | 1 | Cùng C12 lọc nhiễu trước ADC dòng |
 | C12 | Tụ gốm 100 nF (104), X7R, 50 V | 0805 | 1 | Cùng R3 lọc nhiễu trước ADC dòng |
 
-*Bảng 3.3. Linh kiện khối đo dòng của Node.*
+*Bảng 3.4. Linh kiện khối đo dòng của Node.*
 
-##### Khối quang
+#### 3.2.1.4. Khối quang
 
 | Mã | Linh kiện | Package | SL | Ghi chú |
 |---|---|---|---:|---|
@@ -695,9 +765,9 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 | R11, R12 | Điện trở 1 kΩ, 1%, 0,125 W | 0805 | 2 | Cùng C17/C18 tạo hai tầng lọc nhiễu trước ADC quang |
 | C17, C18 | Tụ gốm 10 nF (103), ±10%, X7R, 50 V | 0805 | 2 | Cùng R11/R12 tạo hai tầng lọc quang lắp cố định |
 
-*Bảng 3.4. Linh kiện khối đo quang của Node.*
+*Bảng 3.5. Linh kiện khối đo quang của Node.*
 
-##### Khối truyền thông
+#### 3.2.1.5. Khối truyền thông
 
 | Mã | Linh kiện | Package | SL | Ghi chú |
 |---|---|---|---:|---|
@@ -708,7 +778,7 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 | R9 | Điện trở 120 Ω, 1%, 0,25 W | 1206 | 1 | Điện trở kết thúc đường truyền RS485 |
 | R8, R10 | Điện trở 330 Ω, 1%, 0,125 W | 0805 | 2 | Kéo A lên và B xuống để tạo mức chờ cho bus |
 
-*Bảng 3.5. Linh kiện khối truyền thông của Node.*
+*Bảng 3.6. Linh kiện khối truyền thông của Node.*
 
 ### 3.2.2. Bo mạch Gateway
 
@@ -718,37 +788,37 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 
 ### 3.2.3. Thiết bị ngoại vi và dụng cụ kiểm thử
 
-##### Biến dòng CT
+#### 3.2.3.1. Biến dòng CT
 
-| Linh kiện | Số lượng | Vị trí sử dụng | Ghi chú |
-|---|---|---|---|
-| CT DL-CT08CL6-1000/1 | 1 | Dây tải đi qua lỗ CT; hai dây thứ cấp nối P1 | Đo dòng tải, tỷ số biến dòng 1000:1 |
+| Linh kiện            | Số lượng | Vị trí sử dụng                               | Ghi chú                             |
+| -------------------- | -------- | -------------------------------------------- | ----------------------------------- |
+| CT DL-CT08CL6-1000/1 | 1        | Dây tải đi qua lỗ CT; hai dây thứ cấp nối P1 | Đo dòng tải, tỷ số biến dòng 1000:1 |
 
-*Bảng 3.6. Biến dòng CT của hệ thống.*
+*Bảng 3.7. Biến dòng CT của hệ thống.*
 
-##### Nguồn cấp ngoài, dây và đầu nối
+#### 3.2.3.2. Nguồn cấp ngoài, dây và đầu nối
 
-| Linh kiện | Số lượng | Vị trí sử dụng | Ghi chú |
-|---|---:|---|---|
-| Adapter cách ly 5 VDC–2 A, phích 5,5 × 2,1 mm | 1 | Jack J1 của node | Cấp nguồn 5 V riêng cho node |
-| Cáp USB Micro-B có dữ liệu | 1 | Giữa gateway và laptop | Cấp nguồn gateway và truyền dữ liệu |
-| Cáp RS485 RBTF 2P22L2, 4 lõi, dài khoảng 1 m | 1 | Giữa J2 của node và gateway | Trở kháng đặc trưng 120 Ω; truyền A/B và nối GND tham chiếu |
-| Bộ ST-Link V2 và dây SWD | 1 | Giữa laptop và đầu H1 của node | Nạp và gỡ lỗi chương trình; node nhận nguồn từ adapter |
-| USB–RS485 CH340 | 1 | Giữa laptop và cổng RS485 của node | Gửi, nhận bản tin để kiểm tra giao tiếp RS485 |
+| Linh kiện                                     | Số lượng | Vị trí sử dụng                     | Ghi chú                                                     |
+| --------------------------------------------- | -------: | ---------------------------------- | ----------------------------------------------------------- |
+| Adapter cách ly 5 VDC–2 A, phích 5,5 × 2,1 mm |        1 | Jack J1 của node                   | Cấp nguồn 5 V riêng cho node                                |
+| Cáp USB Micro-B có dữ liệu                    |        1 | Giữa gateway và laptop             | Cấp nguồn gateway và truyền dữ liệu                         |
+| Cáp RS485 RBTF 2P22L2, 4 lõi, dài khoảng 1 m  |        1 | Giữa J2 của node và gateway        | Trở kháng đặc trưng 120 Ω; truyền A/B và nối GND tham chiếu |
+| Bộ ST-Link V2 và dây SWD                      |        1 | Giữa laptop và đầu H1 của node     | Nạp và gỡ lỗi chương trình; node nhận nguồn từ adapter      |
+| USB–RS485 CH340                               |        1 | Giữa laptop và cổng RS485 của node | Gửi, nhận bản tin để kiểm tra giao tiếp RS485               |
 
-*Bảng 3.7. Nguồn cấp ngoài, dây và đầu nối.*
+*Bảng 3.8. Nguồn cấp ngoài, dây và đầu nối.*
 
-##### Bộ tải thử CT
+#### 3.2.3.3. Bộ tải thử CT
 
-| Linh kiện | Số lượng | Vị trí sử dụng | Ghi chú |
-|---|---|---|---|
-| Nguồn cách ly 12 VAC–1,5 A | 1 | Hai đầu mạch tải điện trở | Tạo dòng AC để kiểm thử CT |
-| Điện trở sứ 50 Ω–25 W | 3 | Các nhánh song song của mạch tải 12 VAC | Tạo ba mức dòng thử bằng 1, 2 hoặc 3 nhánh |
-| Bộ dây silicone 20 AWG, cọc vít và đế chịu nhiệt | 1 | Mạch tải 12 VAC bên ngoài node | Nối dây tải, cố định đầu nối và đỡ điện trở nóng |
+| Linh kiện                                        | Số lượng | Vị trí sử dụng                          | Ghi chú                                          |
+| ------------------------------------------------ | -------- | --------------------------------------- | ------------------------------------------------ |
+| Nguồn cách ly 12 VAC–1,5 A                       | 1        | Hai đầu mạch tải điện trở               | Tạo dòng AC để kiểm thử CT                       |
+| Điện trở sứ 50 Ω–25 W                            | 3        | Các nhánh song song của mạch tải 12 VAC | Tạo ba mức dòng thử bằng 1, 2 hoặc 3 nhánh       |
+| Bộ dây silicone 20 AWG, cọc vít và đế chịu nhiệt | 1        | Mạch tải 12 VAC bên ngoài node          | Nối dây tải, cố định đầu nối và đỡ điện trở nóng |
 
-*Bảng 3.8. Linh kiện của bộ tải thử biến dòng.*
+*Bảng 3.9. Linh kiện của bộ tải thử biến dòng.*
 
-##### Nguồn sáng và dụng cụ đo
+#### 3.2.3.4. Nguồn sáng và dụng cụ đo
 
 | Linh kiện                            | Số lượng | Vị trí sử dụng                                     | Ghi chú                                                 |
 | ------------------------------------ | -------: | -------------------------------------------------- | ------------------------------------------------------- |
@@ -761,10 +831,14 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 | Củ sạc USB 5 V dự phòng, kèm cáp USB |        1 | Cổng USB của ESP32 tạo xung LED                    | Cấp nguồn riêng cho bộ tạo chớp sáng                    |
 | Laptop, phần mềm nạp và Excel        |        1 | Kết nối ST-Link khi nạp và gateway khi thu dữ liệu | Nạp chương trình, xem và lưu dữ liệu bằng Excel         |
 
-*Bảng 3.9. Nguồn sáng và dụng cụ kiểm thử.*
+*Bảng 3.10. Nguồn sáng và dụng cụ kiểm thử.*
 
 
-### 3.2.4. Bảng nhãn tín hiệu chân vi điều khiển
+## 3.3. Thiết kế sơ đồ nguyên lý
+
+### 3.3.1. Thiết kế sơ đồ nguyên lý Node
+
+#### 3.3.1.1. Bảng nhãn tín hiệu chân vi điều khiển
 
 | Nhãn (chân MCU) | Ý nghĩa | Giải thích tên nhãn bằng tiếng Anh | Chân U5 MAX3485 liên quan |
 |---|---|---|---|
@@ -775,13 +849,9 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 | **RS485_DIR (PB0)** | Điều khiển DE và /RE để chọn phát hoặc nhận. | **RS = Recommended Standard:** tên gọi tiêu chuẩn; **485:** số hiệu tiêu chuẩn giao tiếp điện; **DIR = Direction:** chiều truyền dữ liệu. | **DE (Driver Enable):** cho phép truyền dữ liệu khi **chân DE ở mức HIGH (logic 1)**. **/RE (Receiver Enable):** cho phép nhận dữ liệu khi **chân /RE ở mức LOW (logic 0)**.  [4] |
 | **SWDIO (PA13), SWCLK (PA14)** | Dữ liệu và xung nhịp để nạp, gỡ lỗi bằng ST-Link. | **SWDIO = Serial Wire Debug Input/Output:** đường dữ liệu vào/ra của giao diện gỡ lỗi SWD; **SWCLK = Serial Wire Clock:** đường xung nhịp của giao diện này. | —  [2] |
 
-*Bảng 3.10. Nhãn tín hiệu và chức năng các chân của STM32.*
+*Bảng 3.11. Nhãn tín hiệu và chức năng các chân của STM32.*
 
-## 3.3. Thiết kế sơ đồ nguyên lý
-
-### 3.3.1. Thiết kế sơ đồ nguyên lý Node
-
-#### 3.3.1.1. Thiết kế khối nguồn
+#### 3.3.1.2. Thiết kế khối nguồn
 
 ![Khối nguồn PCB](hinh_chuong_3/3_02_khoi_nguon.png)
 
@@ -794,7 +864,7 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 - **Tụ lọc đầu vào C1 (10 µF, 16 V, tantalum 3528) và C19 (100 nF, 50 V, X7R 0805):** C1 mắc giữa +5V và GND sát chân IN của U1 để dự trữ điện tích (tham khảo mạch nguồn LD1117S33TR trên bo STEVAL-HILE1G4K1 của ST [21]). Điện áp định mức 16 V vượt mức tối thiểu gấp đôi điện áp làm việc ($2\times 5 = 10\,\mathrm{V}$), chỉ sử dụng $31{,}25\%$ định mức. [20] Chọn tụ tantalum điện phân rắn (vỏ 3528) vì điện dung ổn định theo áp DC hơn tụ gốm X5R/X7R, không bị khô dung dịch như tụ hóa nhôm lỏng và gọn hơn tụ màng. [19], [20], [23], [24], [26] Tụ C19 mắc song song C1 để lọc nhiễu cao tần.
 - **Tụ ổn định đầu ra C2 (22 µF, 16 V, tantalum 6032):** Mắc giữa +3V3 và GND sát chân OUT của U1 để cấp bù dòng tức thời và chống tự dao động cho LDO (LD1117 yêu cầu tối thiểu 10 µF [1]). Chọn 22 µF giúp giảm sụt áp theo $\Delta V = \Delta Q / C$; định mức 16 V chỉ làm việc ở $20{,}625\%$ ($3{,}3/16$). [20] Chọn vỏ 6032 thay vì 3528 (dòng AVX TAJ) vì có ESR tối đa thấp hơn ($1\,\Omega$ so với $2{,}3\,\Omega$) và chịu dòng gợn cao hơn ($332\,\mathrm{mA}$ so với $192\,\mathrm{mA}$ tại 100 kHz, 25°C), giúp giảm sụt áp và phát nóng trên đường 3,3 V. [19], [28]
 
-#### 3.3.1.2. Thiết kế khối MCU
+#### 3.3.1.3. Thiết kế khối MCU
 
 ![Khối MCU PCB](hinh_chuong_3/3_03_khoi_mcu.png)
 
@@ -806,7 +876,7 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 - **Thạch anh Y1 (YXC YSX531SL — 8 MHz, 20 pF) và tụ tải C8, C11 (27 pF):** Y1 tạo xung nhịp ngoài HSE 8 MHz (trong dải 4–16 MHz của STM32), qua bộ nhân PLL $\times 9$ đạt xung hệ thống tối đa $f_{\mathrm{sys}} = 8 \times 9 = 72\,\mathrm{MHz}$. [2] Linh kiện dùng vỏ SMD 5032 (5,0 × 3,2 mm), điện dung tải danh định $C_L = 20\,\mathrm{pF}$. Cặp tụ C8 = C11 = 27 pF tạo phần tải nối tiếp $27/2 = 13{,}5\,\mathrm{pF}$, kết hợp với điện dung ký sinh của chân MCU và mạch in PCB (khoảng $6{,}5\,\mathrm{pF}$) để đáp ứng tải cho thạch anh dao động ổn định. [6], [29], [30]
 - **Điện trở chọn chế độ khởi động R1 (10 kΩ) và đầu nạp H1:** R1 kéo BOOT0 xuống GND theo mạch chuẩn ST để khởi động từ Flash [29]; giá trị 10 kΩ giữ BOOT0 gần 0 V khi có dòng rò nhỏ ($1\,\mathrm{\mu A} \times 10\,\mathrm{k\Omega} = 0{,}01\,\mathrm{V}$) và hạn dòng ở mức 0,33 mA nếu kéo lên 3,3 V. H1 là header SWD 1×5 bước 2,54 mm kết nối ST-Link.
 
-#### 3.3.1.3. Thiết kế khối dòng
+#### 3.3.1.4. Thiết kế khối dòng
 
 ![Khối dòng và BIAS](hinh_chuong_3/3_04_khoi_dong.png)
 
@@ -822,7 +892,7 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 - **Mạch ghép tín hiệu R2 và bộ đệm U3A (MCP6002):** Đầu dưới R2 nối BIAS_1V65, nâng điện áp đầu trên R2 lên $V_{\text{đầu trên R2}} \approx 1{,}65\,\mathrm{V} + v_{\mathrm{R2}}(t)$. U3A nhận tín hiệu này qua chân 3 và cấu hình bộ đệm ($V_{\mathrm{outA}} \approx 1{,}65\,\mathrm{V} + v_{\mathrm{R2}}(t)$), cách ly mạch CT/R2 khỏi tải của bộ lọc và ADC phía sau. [3], [13]
 - **Bộ lọc thông thấp R3 (1 kΩ), C12 (100 nF) và tụ nguồn C13 (100 nF):** Mạch lọc RC trước chân PA0 (ADC_CURRENT) có tần số cắt $f_c = \frac{1}{2\pi R3 C12} \approx 1{,}59\,\mathrm{kHz}$, giữ nguyên thành phần 50/60 Hz và suy giảm nhiễu cao tần. [16] Tụ C13 100 nF đặt sát chân nguồn 3V3 của U3 (trong dải khuyến nghị 0,01–0,1 µF của Microchip [3]) tạo đường trở kháng thấp thoát nhiễu về GND. [16], [18]
 
-#### 3.3.1.4. Thiết kế khối quang
+#### 3.3.1.5. Thiết kế khối quang
 
 ![Khối quang với hai tầng RC](hinh_chuong_3/3_05_khoi_quang.png)
 
@@ -837,7 +907,7 @@ Các khối trong Hình 3.1 là cơ sở để trình bày bảng linh kiện �
 - **Bộ lọc thông thấp trước ADC (R11/C17 và R12/C18):** Hai tầng RC nối tiếp sau TIA, mỗi tầng dùng 1 kΩ và 10 nF, đưa tới PA1 (ADC_LIGHT) với tần số cắt tổng hợp khoảng **5,96 kHz**. Cấu hình hai tầng giúp suy giảm nhiễu cao tần mạnh hơn một tầng đơn nhưng vẫn giữ đáp ứng nhanh cho xung chớp hồ quang. [8], [17], [18]
 - **Mạch ổn định kênh U4B và tụ nguồn C14 (100 nF):** Kênh U4B không dùng để đo nhưng vẫn cấp nguồn nên được cấu hình bộ đệm (chân 5 nối BIAS 1,65 V, chân 7 nối về chân 6, không nối tải ngoài) để tránh nhiễu chéo sang U4A. [3], [13], [14] Tụ C14 100 nF đặt sát chân nguồn 3V3 của U4 để cấp dòng tức thời và lọc nhiễu cao tần. [3]
 
-#### 3.3.1.5. Thiết kế khối truyền thông
+#### 3.3.1.6. Thiết kế khối truyền thông
 
 ![Khối truyền thông PCB](hinh_chuong_3/3_06_khoi_truyen_thong.png)
 
@@ -931,7 +1001,7 @@ Lớp Top bố trí phần lớn linh kiện và đường tín hiệu; lớp Bo
 | Nguồn | J1–U1–tụ vào/ra gần nhau; dành đồng tản nhiệt tại tab U1 | Tab SOT-223 là VOUT nên vùng đồng tản nhiệt nối net 3,3 V. [16] |
 | RS485 | U5 gần J2, C16 sát nguồn; A/B đi cùng nhau, R9 có nhánh ngắn | Giảm stub và vòng ghép nhiễu. [14], [17] |
 
-*Bảng 3.11. Vị trí bố trí linh kiện trên PCB Node.*
+*Bảng 3.12. Vị trí bố trí linh kiện trên PCB Node.*
 
 - **Vùng đồng tản nhiệt U1:** Công suất tiêu tán trên U1 là $P_{\mathrm{U1}}\approx(5-3{,}3)I_{\mathrm{out}}=1{,}7I_{\mathrm{out}}$ (ví dụ 0,34 W tại 0,20 A), nhiệt độ mối nối $T_J\approx T_A+P\theta_{JA}$. Vì tab SOT-223 nối VOUT, vùng đồng tản nhiệt được nối net 3,3 V. [16]
 - **Thao tác trên Altium:** Đặt đầu nối và lỗ cơ khí trước, tiếp theo là cụm TIA, thạch anh, tụ nguồn và các khối còn lại; dùng Space để xoay và phím 2/3 để kiểm tra 2D/3D. [3], [4]
