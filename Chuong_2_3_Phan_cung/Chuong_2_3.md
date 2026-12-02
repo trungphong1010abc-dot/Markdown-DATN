@@ -857,12 +857,36 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 
 *Hình 3.2. Sơ đồ nguyên lý khối nguồn PCB.*
 
-- **Jack cấp nguồn J1:** Nhận nguồn 5 V từ adapter cấp cho bộ ổn áp U1. Chân 1 nối +5V; chân 2 và chân 3 nối chung GND (đã kiểm tra thông mạch trên jack thực tế).
-- **Bộ ổn áp U1 (LD1117S33TR):** IC ổn áp tuyến tính sụt áp thấp (LDO) đầu ra cố định 3,3 V, dòng tối đa 800 mA, tích hợp bảo vệ quá dòng và quá nhiệt. [1] Bên trong IC, bộ khuếch đại sai lệch so sánh điện áp ra với điện áp chuẩn để điều khiển transistor công suất NPN nối tiếp: khi áp ra giảm thì tăng dẫn, khi áp ra tăng thì giảm dẫn, giữ đầu ra ổn định ở 3,3 V. [1], [27], [28]
-  - *Điều kiện dropout:* LD1117 yêu cầu điện áp vào cao hơn đầu ra tối thiểu 1,2 V tại 800 mA (điển hình 1,1 V). Nguồn 5 V tạo chênh lệch $5 - 3{,}3 = 1{,}7\,\mathrm{V} > 1{,}2\,\mathrm{V}$, đáp ứng tốt điều kiện ổn áp. [1]
-  - *Công suất tỏa nhiệt:* Phần chênh áp chuyển thành nhiệt theo $P_{U1}\approx(V_{\mathrm{in}}-V_{\mathrm{out}})I_{\mathrm{out}}$. Tại dòng tải minh họa 0,2 A, $P_{U1}\approx(5-3{,}3)\times0{,}2=0{,}34\,\mathrm{W}$. Vùng đồng nối tab OUT trên PCB giúp tản nhiệt cho IC. [1]
-- **Tụ lọc đầu vào C1 (10 µF, 16 V, tantalum 3528) và C19 (100 nF, 50 V, X7R 0805):** C1 mắc giữa +5V và GND sát chân IN của U1 để dự trữ điện tích (tham khảo mạch nguồn LD1117S33TR trên bo STEVAL-HILE1G4K1 của ST [21]). Điện áp định mức 16 V vượt mức tối thiểu gấp đôi điện áp làm việc ($2\times 5 = 10\,\mathrm{V}$), chỉ sử dụng $31{,}25\%$ định mức. [20] Chọn tụ tantalum điện phân rắn (vỏ 3528) vì điện dung ổn định theo áp DC hơn tụ gốm X5R/X7R, không bị khô dung dịch như tụ hóa nhôm lỏng và gọn hơn tụ màng. [19], [20], [23], [24], [26] Tụ C19 mắc song song C1 để lọc nhiễu cao tần.
-- **Tụ ổn định đầu ra C2 (22 µF, 16 V, tantalum 6032):** Mắc giữa +3V3 và GND sát chân OUT của U1 để cấp bù dòng tức thời và chống tự dao động cho LDO (LD1117 yêu cầu tối thiểu 10 µF [1]). Chọn 22 µF giúp giảm sụt áp theo $\Delta V = \Delta Q / C$; định mức 16 V chỉ làm việc ở $20{,}625\%$ ($3{,}3/16$). [20] Chọn vỏ 6032 thay vì 3528 (dòng AVX TAJ) vì có ESR tối đa thấp hơn ($1\,\Omega$ so với $2{,}3\,\Omega$) và chịu dòng gợn cao hơn ($332\,\mathrm{mA}$ so với $192\,\mathrm{mA}$ tại 100 kHz, 25°C), giúp giảm sụt áp và phát nóng trên đường 3,3 V. [19], [28]
+- **Jack nguồn J1** nhận 5 V từ adapter.
+
+- **Tụ đầu vào C1 và C19:**
+  - C1 (10 µF, tantalum) giúp giảm sụt áp khi tải tăng.
+  - C19 (100 nF, X7R) lọc nhiễu cao tần.
+  - Cả hai giá trị lấy theo mạch nguồn STEVAL-HILE1G4K1 của ST. [21]
+
+- **IC ổn áp U1 (LD1117S33TR):**
+  - U1 hạ 5 V xuống 3,3 V để cấp cho Node.
+  - Dùng điện áp vào, điện áp ra và dòng tải đo cùng lúc để tính công suất tỏa nhiệt
+
+    $$
+    P_{\mathrm{U1}}\approx(V_{\mathrm{in}}-V_{\mathrm{out}})I_{\mathrm{out}}.
+    $$
+
+  - Công suất cho phép giảm khi môi trường nóng hơn hoặc PCB tản nhiệt kém hơn. [1, Bảng 1–2]
+
+- **Tụ đầu ra C2 (22 µF, tantalum 6032)** đặt sát OUT để ổn định U1.
+  - ST yêu cầu tối thiểu 10 µF.
+  - Chọn 22 µF để tụ cấp bù được nhiều điện tích hơn khi tải tăng. [1]
+
+- **Định mức điện áp của C1 và C2:**
+  - C1 và C2 được chọn định mức 16 V để có dự phòng khi điện áp nguồn dao động.
+  - Theo khuyến nghị giảm tải 50% của KYOCERA AVX, điện áp trên tụ được giữ trong mức
+
+    $$
+    0{,}5 \times 16 = 8\text{ V} > 5\text{ V}.
+    $$
+
+    [20]
 
 #### 3.3.1.3. Thiết kế khối MCU
 
@@ -870,11 +894,60 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 
 *Hình 3.3. Sơ đồ nguyên lý khối MCU PCB.*
 
-- **Vi điều khiển U2 (STM32F103C8T6, LQFP-48):** Lõi ARM Cortex-M3 32 bit, Flash 64 KB, SRAM 20 KB, nguồn hoạt động 2,0–3,6 V tương thích trực tiếp mức 3,3 V của MCP6002 và MAX3485. [2], [3], [4] Hai kênh ADC 12 bit (0–4095, độ phân giải lý tưởng $3{,}3/4096 \approx 0{,}806\,\mathrm{mV}$) đọc tín hiệu dòng và quang; USART phần cứng giao tiếp với MAX3485. [2]
-- **Mạch reset (BT1 và C7):** Nút nhấn nhả thường hở BT1 kéo NRST xuống GND để reset thủ công; khi thả nút, điện trở kéo lên nội của U2 (điển hình $40\,\mathrm{k\Omega}$) đưa NRST về mức cao. [2] Tụ C7 100 nF (đúng khuyến nghị ST [2, Hình 31]) lọc nhiễu với hằng số thời gian $\tau = R_{\mathrm{PU}}C_7 = 40\,\mathrm{k\Omega}\times 100\,\mathrm{nF} = 4\,\mathrm{ms}$, ổn định hơn 10 nF ($\tau = 0{,}4\,\mathrm{ms}$) và nhả reset nhanh hơn 10 lần so với 1 µF ($\tau = 40\,\mathrm{ms}$). [2, Bảng 39]
-- **Nhóm tụ lọc nguồn (C3–C6, C9, C10):** Ba tụ 100 nF (C3, C4, C5) đặt sát từng chân VDD để cấp dòng tức thời, kết hợp C9 10 µF dự trữ điện tích chung cho mạch số. [2], [29] Cặp C6 100 nF + C10 1 µF lọc riêng cho VDDA (đồng thời là điện áp tham chiếu ADC), hạn chế nhiễu số ảnh hưởng đến kết quả đo. [2], [29]
-- **Thạch anh Y1 (YXC YSX531SL — 8 MHz, 20 pF) và tụ tải C8, C11 (27 pF):** Y1 tạo xung nhịp ngoài HSE 8 MHz (trong dải 4–16 MHz của STM32), qua bộ nhân PLL $\times 9$ đạt xung hệ thống tối đa $f_{\mathrm{sys}} = 8 \times 9 = 72\,\mathrm{MHz}$. [2] Linh kiện dùng vỏ SMD 5032 (5,0 × 3,2 mm), điện dung tải danh định $C_L = 20\,\mathrm{pF}$. Cặp tụ C8 = C11 = 27 pF tạo phần tải nối tiếp $27/2 = 13{,}5\,\mathrm{pF}$, kết hợp với điện dung ký sinh của chân MCU và mạch in PCB (khoảng $6{,}5\,\mathrm{pF}$) để đáp ứng tải cho thạch anh dao động ổn định. [6], [29], [30]
-- **Điện trở chọn chế độ khởi động R1 (10 kΩ) và đầu nạp H1:** R1 kéo BOOT0 xuống GND theo mạch chuẩn ST để khởi động từ Flash [29]; giá trị 10 kΩ giữ BOOT0 gần 0 V khi có dòng rò nhỏ ($1\,\mathrm{\mu A} \times 10\,\mathrm{k\Omega} = 0{,}01\,\mathrm{V}$) và hạn dòng ở mức 0,33 mA nếu kéo lên 3,3 V. H1 là header SWD 1×5 bước 2,54 mm kết nối ST-Link.
+- **Vi điều khiển U2 (STM32F103C8T6):**
+  - ADC đọc tín hiệu dòng ở PA0 và tín hiệu quang ở PA1.
+  - USART gửi dữ liệu sang MAX3485. [2], [4]
+  - Mỗi mức ADC 12 bit tương ứng với bước điện áp lý tưởng
+
+    $$
+    q=V_{\mathrm{ref}}/2^{12}.
+    $$
+
+  - Lấy $V_{\mathrm{ref}}$ bằng cách đo VDDA so với GND analog. [2]
+
+- **Tụ lọc nguồn theo khuyến nghị của ST:** [29]
+  - **Nguồn số VDD.** Mỗi chân VDD có một tụ 100 nF đặt sát chân (C3, C4, C5) để cấp dòng tức thời. C9 (10 µF) dự trữ điện tích chung.
+  - **Nguồn analog VDDA.** C6 (100 nF) và C10 (1 µF) lọc nhiễu trên nguồn tham chiếu ADC. [2]
+
+- **Thạch anh Y1 và tụ tải C8, C11:**
+  - **Xung nhịp:**
+    - Y1 (YXC YSX531SL) tạo xung HSE 8 MHz.
+    - Nếu PLL nhân trực tiếp HSE để cấp xung hệ thống, tính
+
+      $$
+      f_{\mathrm{sys}}=f_{\mathrm{HSE}}M_{\mathrm{PLL}}
+      $$
+
+      với hệ số nhân lấy từ firmware. [2], [7]
+  - **Điện dung tải:**
+    - Y1 được hiệu chỉnh ở tải danh định 20 pF. Đây là điện dung tổng mà thạch anh nhìn thấy giữa hai chân.
+    - Tải mà Y1 nhìn thấy là
+
+      $$
+      C_{\mathrm{L,eff}}=\dfrac{C_8C_{11}}{C_8+C_{11}}+C_S,
+      $$
+
+      với $C_S$ là điện dung ký sinh tương đương của chân STM32 và PCB.
+
+    - Khi hai tụ bằng nhau, giá trị mỗi tụ được tính theo
+
+      $$
+      C_8=C_{11}=2(C_L-C_S),
+      $$
+
+      với $C_L$ là tải danh định của Y1. [30]
+    - C8 và C11 hiện dùng 27 pF mỗi tụ, đóng góp 13,5 pF vào tải. Để đối chiếu tổng tải với mức 20 pF của Y1, phần $C_S$ được xác định riêng từ điện dung chân OSC_IN, OSC_OUT và điện dung ký sinh của đường mạch, pad và vùng đồng quanh Y1. [30]
+
+- **Nút reset BT1 và tụ C7:**
+  - NRST là chân reset của STM32, tác động ở mức thấp. Nhấn BT1 kéo NRST xuống GND để giữ U2 ở trạng thái reset.
+  - Khi nhả nút, điện trở kéo lên bên trong U2 đưa NRST về mức cao để vi điều khiển khởi động lại. C7 (100 nF) lọc xung nhiễu ngắn trên NRST theo mạch khuyến nghị của ST. [2, Hình 31]
+
+- **Điện trở khởi động R1 (10 kΩ):**
+  - BOOT0 là chân chọn chế độ khởi động của STM32. Khi cấp nguồn hoặc reset, STM32 đọc mức logic tại chân này. Nếu BOOT0 ở mức 0, STM32 chạy chương trình trong bộ nhớ Flash.
+  - BOOT1 là chức năng khởi động của chân PB2 (chân số 20 trên vỏ LQFP-48). Khi BOOT0 = 1, BOOT1 = 0 thì STM32 vào chế độ nạp chương trình, còn BOOT1 = 1 thì khởi động từ SRAM (bộ nhớ tạm). [2], [29, Bảng 2]
+  - R1 kéo BOOT0 xuống GND để chân có mức 0 xác định và tránh chọn nhầm chế độ khởi động khi chân bị thả nổi. Giá trị 10 kΩ lấy theo mạch mẫu của ST. [29, Hình 10 và Bảng 2]
+
+- **Đầu nối SWD H1:** Kết nối ST-Link V2 để nạp và gỡ lỗi. Đầu nối có 5 chân, bước 2,54 mm.
 
 #### 3.3.1.4. Thiết kế khối dòng
 
@@ -882,15 +955,63 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 
 *Hình 3.4. Sơ đồ nguyên lý khối dòng và BIAS.*
 
-- **Biến dòng CT và điện trở gánh R2 (150 Ω, 1%, 0,125 W, 0805):** CT DL-CT08CL6-1000/1 có tỷ số 1000:1, biến đổi dòng sơ cấp $I_{\mathrm{p,rms}}$ thành dòng thứ cấp $I_{\mathrm{s,rms}} = I_{\mathrm{p,rms}}/1000$. Dòng thứ cấp qua R2 tạo điện áp xoay chiều $V_{\mathrm{R2,rms}} = I_{\mathrm{s,rms}} \times 150\,\Omega$ (ví dụ 1 mA thứ cấp cho 0,15 V RMS).
-- **Cầu chia điện áp nền R4, R5 (10 kΩ, 1%):** Vì ADC STM32 chỉ đo điện áp dương 0–3,3 V trong khi áp trên R2 là xoay chiều, cầu chia R4 = R5 = 10 kΩ tạo mức nền giữa dải đo: [2], [14]
+- **Biến dòng CT và điện trở gánh R2:**
+  - Với một lượt dây sơ cấp, CT giảm dòng theo tỷ số 1000:1. R2 (150 Ω, 1%) biến dòng thứ cấp thành điện áp xoay chiều:
 
-  $$V_M = 3{,}3 \times \frac{R4}{R5 + R4} = 3{,}3 \times \frac{10}{10 + 10} = 1{,}65\,\mathrm{V}$$
+    $$
+    I_{\mathrm{s,rms}}=\frac{I_{\mathrm{p,rms}}}{1000},\qquad
+    V_{\mathrm{R2,rms}}=I_{\mathrm{s,rms}}R_2
+    $$
 
-  Nhờ đó, tín hiệu xoay chiều (ví dụ $\pm 0{,}5\,\mathrm{V}$) được dịch thành 1,15–2,15 V để ADC đo được cả hai nửa chu kỳ.
-- **Bộ đệm điện áp nền U3B (MCP6002):** Cầu chia R4/R5 có trở kháng tương đương $10\,\mathrm{k}\Omega \parallel 10\,\mathrm{k}\Omega = 5\,\mathrm{k}\Omega$, dễ bị sụt áp nếu tải trực tiếp (chỉ cần tải 10 µA đã gây sụt $\Delta V = 10\,\mathrm{\mu A} \times 5\,\mathrm{k}\Omega = 0{,}05\,\mathrm{V}$). U3B cấu hình bộ đệm điện áp (chân 5 nhận 1,65 V, đầu ra chân 7 nối hồi tiếp âm về chân 6) có hệ số khuếch đại $V_{\mathrm{out}}/V_+ = A/(1+A) \approx 1$, giữ BIAS_1V65 cố định ở 1,65 V và cấp dòng cho tải mà không làm lệch cầu chia. [3], [13]
-- **Mạch ghép tín hiệu R2 và bộ đệm U3A (MCP6002):** Đầu dưới R2 nối BIAS_1V65, nâng điện áp đầu trên R2 lên $V_{\text{đầu trên R2}} \approx 1{,}65\,\mathrm{V} + v_{\mathrm{R2}}(t)$. U3A nhận tín hiệu này qua chân 3 và cấu hình bộ đệm ($V_{\mathrm{outA}} \approx 1{,}65\,\mathrm{V} + v_{\mathrm{R2}}(t)$), cách ly mạch CT/R2 khỏi tải của bộ lọc và ADC phía sau. [3], [13]
-- **Bộ lọc thông thấp R3 (1 kΩ), C12 (100 nF) và tụ nguồn C13 (100 nF):** Mạch lọc RC trước chân PA0 (ADC_CURRENT) có tần số cắt $f_c = \frac{1}{2\pi R3 C12} \approx 1{,}59\,\mathrm{kHz}$, giữ nguyên thành phần 50/60 Hz và suy giảm nhiễu cao tần. [16] Tụ C13 100 nF đặt sát chân nguồn 3V3 của U3 (trong dải khuyến nghị 0,01–0,1 µF của Microchip [3]) tạo đường trở kháng thấp thoát nhiễu về GND. [16], [18]
+  - Độ nhạy danh định tại R2 tính bằng điện áp trên R2 chia cho dòng sơ cấp:
+
+    $$
+    S_V=\frac{V_{\mathrm{R2,rms}}}{I_{\mathrm{p,rms}}}
+    =\frac{(I_{\mathrm{p,rms}}/1000)R_2}{I_{\mathrm{p,rms}}}
+    =\frac{R_2}{1000}=0{,}15\,\mathrm{V/A}
+    $$
+
+- **Cầu chia áp R4, R5 và bộ đệm U3B:**
+  - ADC đọc điện áp từ 0 đến 3,3 V so với GND. R4 và R5 (mỗi điện trở 10 kΩ) chia đôi nguồn để tạo mức nền ở giữa dải đo:
+
+    $$
+    V_{\mathrm{chia}}=V_{\mathrm{nguồn}}\frac{R_4}{R_5+R_4}
+    =3{,}3\,\mathrm{V}\times\frac{10}{10+10}
+    =1{,}65\,\mathrm{V}
+    $$
+
+  - U3B nhận mức 1,65 V từ cầu chia R4–R5. Đầu vào có trở kháng cao nên lấy rất ít dòng từ cầu chia, còn đầu ra BIAS_1V65 cấp dòng cho tải và giữ mức nền gần 1,65 V.
+  - Mức nền này đưa tín hiệu dòng vào giữa dải đo 0–3,3 V, để ADC đọc được cả hai nửa chu kỳ khi tín hiệu nằm trong dải. [3], [13], [14]
+
+- **Dịch mức và đệm tín hiệu bằng U3A:**
+  - Đầu dưới R2 nối BIAS_1V65. Vì vậy, điện áp ở đầu trên R2 dao động quanh 1,65 V so với GND:
+
+    $$
+    v_{\mathrm{đo}}(t)=V_{\mathrm{BIAS}}+v_{\mathrm{R2}}(t)
+    $$
+
+  - Đầu vào U3A có trở kháng cao nên lấy rất ít dòng tại đầu trên R2. Đầu ra U3A bám theo điện áp này và cấp dòng cho bộ lọc trước ADC, giúp điện áp đo trên R2 ít bị ảnh hưởng khi tụ lọc và ADC lấy dòng. [2], [3], [13]
+  - ADC đọc được cả hai nửa chu kỳ khi tín hiệu sau khi dịch mức nằm trong dải 0–3,3 V. [2]
+  - Mạch cộng điện áp trên R2 với mức nền 1,65 V. Nếu bộ đệm và bộ lọc gần như giữ nguyên biên độ, điện áp từ −1,65 V đến +1,65 V trên R2 trở thành 0–3,3 V tại ADC.
+  - Với một lượt dây qua CT, độ nhạy 0,15 V/A cho dải dòng sơ cấp tức thời từ −11 A đến +11 A. Với dòng hình sin, biên độ đỉnh 11 A tương ứng 7,78 A RMS:
+
+    $$
+    I_{\mathrm{đỉnh}}=\frac{1{,}65\,\mathrm{V}}{0{,}15\,\mathrm{V/A}}=11\,\mathrm{A},\qquad
+    I_{\mathrm{RMS}}=\frac{11\,\mathrm{A}}{\sqrt{2}}\approx7{,}78\,\mathrm{A}
+    $$
+
+  - Đây là giới hạn tính theo ADC. Nếu CT bắt đầu sai tỷ số hoặc U3A cắt đỉnh sớm hơn, dải đo thực tế sẽ nhỏ hơn.
+
+- **Bộ lọc R3 và C12:**
+  - R3 (1 kΩ) và C12 (100 nF) tạo bộ lọc thông thấp trước chân PA0. Tần số cắt được tính theo [16]:
+
+    $$
+    f_c=\frac{1}{2\pi R_3C_{12}}\approx1{,}59\,\mathrm{kHz}
+    $$
+
+  - Thành phần 50/60 Hz đi qua với mức suy giảm nhỏ, còn nhiễu cao tần bị suy giảm trước khi ADC lấy mẫu.
+
+- **Tụ nguồn C13 (100 nF):** Đặt sát chân nguồn U3 để giảm nhiễu nguồn cục bộ. [3], [16], [18]
 
 #### 3.3.1.5. Thiết kế khối quang
 
@@ -898,14 +1019,14 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 
 *Hình 3.5. Sơ đồ nguyên lý khối quang với hai tầng RC.*
 
-- **Photodiode D1 (BPW34):** Chuyển ánh sáng thành dòng quang $I_{\mathrm{ph}}$ có chiều quy ước từ cathode (K) sang anode (A). [9], [22] Trong mạch, anode nối GND, cathode nối chân đảo 2 (−) của U4A; chân không đảo 3 (+) nhận BIAS 1,65 V. Khi hồi tiếp âm ổn định, $V_K \approx 1{,}65\,\mathrm{V} > V_A = 0\,\mathrm{V}$, giữ D1 ở chế độ phân cực ngược để tránh dòng dẫn thuận lấn át dòng quang. [9]
-- **Mạch TIA U4A (MCP6002) và mạng hồi tiếp R6 (10 kΩ), C15 (100 pF):** R6 và C15 mắc song song từ chân 1 về chân 2. Ở tần số thấp và DC, dòng quang $I_{\mathrm{ph}}$ đi qua R6 tạo điện áp đầu ra tỷ lệ thuận với cường độ sáng: [3], [9]
-
-  $$V_{\mathrm{out}} \approx V_{\mathrm{BIAS}} + I_{\mathrm{ph}}R6$$
-
-  Ví dụ, $I_{\mathrm{ph}}$ tăng 10 µA làm $V_{\mathrm{out}}$ tăng $\Delta V_{\mathrm{out}} \approx 10\,\mathrm{\mu A} \times 10\,\mathrm{k}\Omega = 0{,}10\,\mathrm{V}$ (từ 1,65 V lên 1,75 V). Tụ C15 = 100 pF tạo hằng số thời gian $\tau = R6 \cdot C15 = 1\,\mathrm{\mu s}$ (mốc RC ~159 kHz), vừa bù pha để triệt tiêu ringing/tự dao động do điện dung tiếp giáp BPW34 và điện dung ký sinh gây ra, vừa hạn chế làm chậm xung sáng ngắn (so với dùng tụ lớn như 10 nF). [8], [9], [22]
-- **Bộ lọc thông thấp trước ADC (R11/C17 và R12/C18):** Hai tầng RC nối tiếp sau TIA, mỗi tầng dùng 1 kΩ và 10 nF, đưa tới PA1 (ADC_LIGHT) với tần số cắt tổng hợp khoảng **5,96 kHz**. Cấu hình hai tầng giúp suy giảm nhiễu cao tần mạnh hơn một tầng đơn nhưng vẫn giữ đáp ứng nhanh cho xung chớp hồ quang. [8], [17], [18]
-- **Mạch ổn định kênh U4B và tụ nguồn C14 (100 nF):** Kênh U4B không dùng để đo nhưng vẫn cấp nguồn nên được cấu hình bộ đệm (chân 5 nối BIAS 1,65 V, chân 7 nối về chân 6, không nối tải ngoài) để tránh nhiễu chéo sang U4A. [3], [13], [14] Tụ C14 100 nF đặt sát chân nguồn 3V3 của U4 để cấp dòng tức thời và lọc nhiễu cao tần. [3]
+- **Mạch chuyển dòng–áp TIA (D1, U4A, R6 = $10\text{ k}\Omega$):**
+  - Photodiode D1 (BPW 34 S) phân cực ngược ổn định tại mức nền $V_{\mathrm{BIAS}} = 1{,}65\text{ V}$ (anode nối GND, cathode nối chân đảo 2 của U4A).
+  - Trong vùng tuyến tính và ở tần số thấp, tính $V_{\mathrm{out}}\approx V_{\mathrm{BIAS}}+I_{\mathrm{ph}}R_6$. Lấy R6 từ BOM, đo mức nền và điện áp tại đầu ra U4A. Có thể suy dòng quang từ $I_{\mathrm{ph}}\approx(V_{\mathrm{out}}-V_{\mathrm{BIAS}})/R_6$. [3], [9]
+  - Để ước tính giới hạn trên của tầng TIA, dùng $I_{\mathrm{ph,max}}\approx(V_{\mathrm{out,max}}-V_{\mathrm{BIAS}})/R_6$. Lấy $V_{\mathrm{out,max}}$ từ phép đo điểm cuối vùng tuyến tính hoặc giới hạn dao động đầu ra trong datasheet tương ứng với nguồn, tải và nhiệt độ của mạch. [3]
+- **Bù pha và lọc hai tầng RC:**
+  - C15 (100 pF) mắc song song R6 để hỗ trợ ổn định hồi tiếp. Tính mốc RC của nhánh hồi tiếp theo $f_{\mathrm{fb}}=1/(2\pi R_6C_{15})$ với R6 và C15 lấy từ BOM. [8], [9], [22]
+  - Sau U4A, hai tầng RC cố định R11/C17 và R12/C18 (mỗi tầng 1 kΩ và 10 nF) giảm nhiễu cao tần trước PA1. Với hai tầng cùng R và C, nguồn kích lý tưởng và tải đầu ra trở kháng cao, tính tần số cắt tổng hợp theo $f_c=\sqrt{(\sqrt{53}-7)/2}/(2\pi RC)$. Để kiểm tra trên mạch đã lắp, đo biên độ tại đầu ra TIA và tại PA1 khi quét tần số, rồi xác định điểm tỷ số biên độ giảm 3 dB so với vùng tần số thấp. [17], [18]
+- **Ổn định kênh dư U4B và lọc nguồn:** Kênh U4B mắc đệm tại BIAS_1V65 (không tải) để giữ op-amp ổn định; tụ C14 ($100\text{ nF}$) đặt sát chân nguồn U4 để lọc nhiễu. [3], [13], [14]
 
 #### 3.3.1.6. Thiết kế khối truyền thông
 
@@ -913,15 +1034,16 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 
 *Hình 3.6. Sơ đồ nguyên lý khối truyền thông PCB.*
 
-- **Bộ thu phát RS-485 U5 (MAX3485ESA+):** Chuyển đổi giữa UART của STM32 (TX → DI, RO → RX) và tín hiệu vi sai RS-485 trên cặp dây xoắn A/B theo chế độ bán song công: $V_{\mathrm{AB}} = V_A - V_B \ge +0{,}2\,\mathrm{V}$ nhận bit 1; $V_{\mathrm{AB}} \le -0{,}2\,\mathrm{V}$ nhận bit 0. [4], [5] Chân PB0 (RS485_DIR) nối chung DE và /RE: mức 0 tắt phát/bật thu để nhận lệnh từ Gateway; mức 1 bật phát/tắt thu để gửi dữ liệu (chờ cờ TC của UART trước khi hạ PB0 về 0). [4], [7]
-- **Điện trở mặc định chiều nhận R7 (10 kΩ):** Kéo DE và /RE xuống GND khi PB0 chưa được điều khiển, giữ node ở chế độ nhận mặc định. Giá trị 10 kΩ kéo xuống chắc chắn hơn 100 kΩ ($V_{\text{lệch}} \approx 0{,}04\,\mathrm{V} \ll 0{,}8\,\mathrm{V}$) và chỉ tiêu thụ $I_{R7} = 3{,}3\,\mathrm{V}/10\,\mathrm{k\Omega} = 0{,}33\,\mathrm{mA}$ khi PB0 lên mức 1 (tiết kiệm gấp 10 lần so với 1 kΩ). [4]
-- **Điện trở kết thúc đường truyền R9 (120 Ω, vỏ 1206, 0,25 W):** Mắc giữa A và B bằng đúng trở kháng đặc trưng 120 Ω của cáp RBTF 2P22L2 để triệt tiêu phản xạ tín hiệu cuối tuyến. [5] Công suất tối đa $P_{R9} = 3{,}3^2/120 \approx 0{,}091\,\mathrm{W}$, dùng vỏ 1206 (0,25 W) để tăng khả năng thoát nhiệt.
-- **Cặp điện trở tạo mức chờ R8, R10 (330 Ω, 0805):** R8 kéo A lên +3V3 và R10 kéo B xuống GND để duy trì trạng thái chờ mức 1 (idle) khi cả node và gateway đều tắt phát. [4], [5] Với R8 = R10 = 330 Ω và R9 = 120 Ω, dòng phân cực qua cầu nối tiếp là:
-
-  $$I_{\mathrm{bias}} = \frac{3{,}3\,\mathrm{V}}{330 + 120 + 330} \approx 4{,}23\,\mathrm{mA}$$
-
-  Tạo điện áp chờ $V_A \approx 1{,}90\,\mathrm{V}$, $V_B \approx 1{,}40\,\mathrm{V}$ và chênh lệch $V_{\mathrm{AB,chờ}} = I_{\mathrm{bias}}R9 \approx 0{,}508\,\mathrm{V} > +0{,}2\,\mathrm{V}$, giữ chân RO ổn định ở mức 1. [4], [5]
-- **Tụ lọc nguồn C16 (100 nF, 0805) và đầu nối J2 (TE 282836-3):** C16 đặt sát chân 8 (+3V3) của U5 để cấp bù dòng tức thời và lọc nhiễu cao tần; J2 là cầu đấu 3 cực bước 5 mm kết nối cáp RS-485 (A, B, GND).
+- **Giao tiếp UART và chọn chiều (U5 – MAX3485ESA+):**
+  - U5 chuyển đổi hai chiều giữa UART của STM32 và đường truyền vi sai A/B; chân PB0 nối chung DE và /RE (mức 0 nhận, mức 1 phát).
+  - R7 (10 kΩ) kéo xuống GND để giữ Node ở chế độ nhận khi khởi động. Tính dòng qua R7 khi phát theo $I_{\mathrm{R7}}=V_{\mathrm{PB0,H}}/R_7$, với $V_{\mathrm{PB0,H}}$ đo tại PB0 khi chân này ở mức cao và R7 lấy từ BOM.
+  - Chương trình chỉ hạ PB0 sau khi cờ TC báo UART đã phát xong bit dừng của byte cuối. [4], [5], [7]
+- **Chống phản xạ và tạo mức chờ (Fail-safe Bias):**
+  - R9 (120 Ω, vỏ 1206) mắc ngang A/B, phù hợp với trở kháng đặc trưng đã chốt của cáp RBTF 2P22L2. Tính công suất trung bình theo $P_{\mathrm{R9}}=V_{\mathrm{AB,rms}}^2/R_9$. Lấy giá trị RMS của chênh áp A/B đo ngay tại R9 trong chế độ vận hành cần kiểm tra và đối chiếu với công suất cho phép của điện trở theo nhiệt độ làm việc. [5]
+  - R8 (330 Ω) kéo A lên 3,3 V và R10 (330 Ω) kéo B xuống GND. Khi cả hai đầu ngừng phát, với R8/R10 là mạng phân cực duy nhất và bỏ qua dòng vào bộ thu, tính $I_{\mathrm{bias}}=V_{\mathrm{CC}}/(R_8+R_{\mathrm{t}}+R_{10})$ và $V_{\mathrm{AB,chờ}}=I_{\mathrm{bias}}R_{\mathrm{t}}$. Lấy $V_{\mathrm{CC}}$ từ đường nguồn đo tại Node, R8/R10 từ BOM và $R_{\mathrm{t}}$ từ các điện trở kết thúc thực tế mắc song song trên tuyến.
+  - Khi kiểm tra cả tuyến, đo $V_{\mathrm{AB,chờ}}=V_A-V_B$ lúc cả hai bộ phát đều tắt, với Gateway đã nối vào bus. So sánh kết quả với ngưỡng mức cao +0,2 V của MAX3485. [4], [5]
+- **Tụ lọc nguồn C16 (100 nF, 0805) và đầu nối J2 (TE 282836-3):**
+  - C16 đặt sát chân 8 (+3V3) của U5 để cấp bù dòng tức thời và lọc nhiễu cao tần; J2 là cầu đấu 3 cực bước 5 mm kết nối cáp RS-485 (A, B, GND).
 
 ### 3.3.2. Thiết kế sơ đồ nguyên lý Gateway
 
