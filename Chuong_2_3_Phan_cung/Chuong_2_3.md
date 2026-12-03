@@ -1174,139 +1174,155 @@ Theo Hình 3.7, Gateway dùng bo ESP32-DevKitC V4 và module MAX3485 để nhậ
   - **Khi phát (EN = 1):** ESP32 gửi dữ liệu từ TX2 (GPIO17) vào RXD của module. Module đưa dữ liệu lên A/B để Node nhận.
 - **Kết nối laptop:** ESP32 gửi dữ liệu đo qua cầu USB–UART trên bo. Laptop nhận dữ liệu qua cùng cáp USB dùng để cấp nguồn cho Gateway. [11]
 
-## 3.4. Quy trình thiết kế PCB Altium
+## 3.4. Thiết kế PCB trên Altium Designer
 
-### 3.4.1. Thư viện linh kiện
+### 3.4.1. Giới thiệu Altium Designer 21
 
-Dự án PCB được tổ chức gồm sơ đồ nguyên lý, tài liệu mạch in và các thư viện linh kiện cần thiết. Việc kiểm tra thư viện tập trung vào quan hệ giữa chân symbol và pad footprint, kích thước package, cực tính và hướng lắp. Các đầu nối được đối chiếu cả bước chân, kích thước lỗ và không gian cắm dây.
+Altium Designer là phần mềm thiết kế mạch điện tử do Altium Limited phát triển. Công ty này do Nick Martin thành lập năm 1985 tại Hobart, Australia. Sản phẩm ban đầu của công ty là Protel PCB, một công cụ thiết kế mạch in và là tiền thân của Altium Designer. [31]
 
-**Thao tác trên Altium:** File → New → Project; Add New to Project → Schematic; Panels → Components. Nháy đúp linh kiện để mở Properties, xem Footprint và Pin Map; Ctrl+S lưu tài liệu. Tài liệu PCB được tạo khi chuyển dữ liệu từ sơ đồ nguyên lý sang mạch in. [1], [2]
+![Biểu trưng Altium Designer](hinh_chuong_3/altium-designer-21.png)
 
-![Cấu trúc dự án PCB_DATN và các thư viện trong Altium Designer 21.3.2](hinh_chuong_3/3_08_du_an_anh_nguoi_dung.png)
+*Hình 3.8. Biểu trưng Altium Designer.*
 
-*Hình 3.8. Cây dự án PCB_DATN và tổng quan sơ đồ nguyên lý trong Altium Designer 21.3.2.*
+Phần mềm tích hợp vẽ sơ đồ nguyên lý, quản lý thư viện linh kiện, bố trí và đi dây PCB, kiểm tra luật thiết kế và xuất dữ liệu gia công. Các mục sau trình bày quá trình thiết kế PCB Node hai lớp trên Altium Designer **21.3.2**, từ sơ đồ nguyên lý đến bộ tệp Gerber và NC Drill. [32]
 
-![Model footprint được gán cho STM32F103C8T6](hinh_chuong_3/3_09_footprint_anh_nguoi_dung.png)
+Altium Designer được sử dụng rộng rãi trong thiết kế điện tử. Báo cáo của Altium cho kỳ kết thúc ngày 31/12/2023 ghi nhận hơn 100.000 người dùng Altium Designer. [33] Diễn đàn chính thức [Altium Forums](https://forum.live.altium.com/) là nơi người dùng trao đổi về thư viện linh kiện, đi dây và xử lý lỗi thiết kế. [34]
 
-*Hình 3.9. Model footprint của STM32F103C8T6 trong Phong.IntLib.*
+### 3.4.2. Hoàn thiện sơ đồ nguyên lý và chuyển sang PCB
 
-![Trích bảng ánh xạ chân symbol sang pad footprint của STM32](hinh_chuong_3/3_10_model_map_anh_nguoi_dung.png)
+Sau khi hoàn thiện sơ đồ nguyên lý của năm khối Node, chọn **Project → Validate PCB Project** để Altium rà soát các kết nối và phát hiện lỗi trên sơ đồ. [35]
 
-*Hình 3.10. Bảng ánh xạ chân symbol sang pad footprint của STM32F103C8T6.*
+![Tổng quan dự án PCB_DATN và sơ đồ nguyên lý](hinh_chuong_3/3_08_du_an_anh_nguoi_dung.png)
 
+*Hình 3.9. Tổng quan dự án và sơ đồ nguyên lý PCB Node trên Altium Designer.*
 
+Mở bảng **Messages** để xem kết quả kiểm tra sơ đồ. Xử lý các mục **Error** trước khi cập nhật PCB. Các mục **Warning** dùng để nhắc rà soát, chẳng hạn cảnh báo linh kiện lệch lưới. Sau khi hết **Error**, có thể cập nhật PCB nếu đã đối chiếu các cảnh báo còn lại và xác nhận các kết nối vẫn đúng theo thiết kế. [35]
 
-### 3.4.2. Thiết lập luật thiết kế
+![Bảng Messages sau khi kiểm tra sơ đồ nguyên lý Node](hinh_chuong_3/3_10_messages_kiem_tra_so_do.png)
 
-Dự án sử dụng tệp cấu hình luật thiết kế chuẩn công nghiệp hai lớp đồng **DATN_2L_1oz.RUL** trên Altium Designer để kiểm soát toàn bộ quá trình đi dây, đảm bảo phù hợp với tiêu chuẩn gia công mạch in tại xưởng JLCPCB:
+*Hình 3.10. Bảng Messages sau khi kiểm tra sơ đồ nguyên lý Node.*
 
-1. **Quy tắc cách ly an toàn (Clearance Constraint):**
-   - Khoảng cách cách ly điện mặc định giữa các đối tượng khác mạng (All đến All): **\,\mathrm{mil}$** ({,}254\,\mathrm{mm}$).
-   - Khoảng cách từ đường đồng đến mép viền bo mạch (BoardOutlineClearance): **\,\mathrm{mil}$** ({,}254\,\mathrm{mm}$).
-   - Khoảng cách giữa hai lỗ khoan kề nhau (HoleToHoleClearance): **\,\mathrm{mil}$** ({,}254\,\mathrm{mm}$).
-   - Khoảng cách cách ly giữa thân các linh kiện (ComponentClearance): **\,\mathrm{mil}$** ({,}254\,\mathrm{mm}$).
-
-2. **Quy tắc độ rộng đường mạch (Width Constraint):**
-   - Độ rộng đi dây mặc định toàn mạch (Width_1): **\,\mathrm{mil}$** ({,}254\,\mathrm{mm}$).
-   - **Vùng thoát chân vi điều khiển (With_U2_ESCAPE):** Do khoảng cách giữa các chân IC STM32F103C8T6 vỏ LQFP-48 rất hẹp (bước chân chỉ {,}5\,\mathrm{mm}$), luật thiết kế định nghĩa riêng một vùng (Room U2_ESCAPE) cho phép độ rộng đường mạch tối thiểu co về **\,\mathrm{mil}$** ({,}127\,\mathrm{mm}$), ưu tiên **\,\mathrm{mil}$**. Điều này giúp đường mạch thoát ra khỏi cụm chân vi điều khiển thuận lợi mà không vi phạm khoảng cách cách ly \,\mathrm{mil}$.
-   - Đường nguồn cấp chính (+5V, +3V3, GND): Ưu tiên đi dây lớn từ **{,}6\,\mathrm{mm}$ đến {,}8\,\mathrm{mm}$** (–32\,\mathrm{mil}$) để giảm trở kháng nguồn và hạn chế sụt áp khi tải biến thiên.
-
-3. **Quy tắc lỗ Via (Routing Vias):**
-   - Đường kính lỗ khoan Via nhỏ nhất: **{,}811\,\mathrm{mil}$** ($pprox 0{,}3\,\mathrm{mm}$, đúng giới hạn nhỏ nhất của dây chuyền khoan tiêu chuẩn JLCPCB).
-   - Đường kính vành khuyên Via (Diameter): Tối thiểu \,\mathrm{mil}$ ({,}6\,\mathrm{mm}$) để đảm bảo tỷ lệ tiếp xúc đồng tin cậy sau mạ xuyên lỗ.
-
-4. **Quy tắc mặt nạ hàn và in chữ (Mask & Silkscreen):**
-   - Cầu cách ly mặt nạ hàn tối thiểu (MinimumSolderMaskSliver): **{,}937\,\mathrm{mil}$** ({,}1\,\mathrm{mm}$) chống hiện tượng cầu thiếc dính liền giữa các chân pad SMD kề nhau.
-   - Khoảng cách lớp in chữ tới pad đồng: **\,\mathrm{mil}$** để mực in không đè lên chân hàn linh kiện.
+Sau khi kiểm tra bảng **Messages**, chọn **Design → Update PCB Document**. Kiểm tra danh sách thay đổi bằng **Validate Changes**, rồi chọn **Execute Changes** để chuyển linh kiện và kết nối sang PCB. Tiếp theo, bố trí linh kiện và đi dây trên bo. [36]
 
 
-### 3.4.3. Bố trí linh kiện và đi dây
+### 3.4.3. Thiết lập luật thiết kế
 
-Sau khi chuyển đủ footprint và thiết lập rules, xác định vị trí các khối, đi dây theo thứ tự ưu tiên rồi cập nhật polygon. Đường bao và lỗ cơ khí được hoàn thiện cùng vị trí đầu nối trước khi kiểm tra toàn bo.
+Sau khi chuyển linh kiện và kết nối sang PCB Node, thiết lập các luật trong bảng **PCB Rules and Constraints Editor** để kiểm soát việc đi dây và kiểm tra các kích thước liên quan đến gia công. Các giá trị được chọn theo khả năng gia công PCB hai lớp, đồng 1 oz của JLCPCB và không gian đi dây thực tế trên bo. [Thông số gia công JLCPCB](https://jlcpcb.com/capabilities/Capabilities).
 
-#### 3.4.3.1. Bố trí linh kiện
+- **Khoảng cách giữa các đường đồng (Clearance):** Chọn 0,254 mm (10 mil) làm khoảng hở chung giữa các đối tượng đồng khác mạng. Với đường mạch trên PCB hai lớp, đồng 1 oz, JLCPCB công bố khoảng hở tối thiểu 0,10 mm. Chọn 0,254 mm để chừa khoảng dự phòng cho sai lệch khi gia công, giúp giảm nguy cơ hai đường đồng khác mạng bị chạm nhau.
 
-Lớp Top bố trí phần lớn linh kiện và đường tín hiệu; lớp Bottom ưu tiên vùng đồng GND liên tục. Các khối analog và digital được phân khu rõ ràng để hạn chế dòng hồi số đi qua vùng đo nhạy. [15]
+![Luật Clearance](hinh_chuong_3/rule_clearance.png)
 
-| Khối | Phương án bố trí | Cơ sở lựa chọn |
-|---|---|---|
-| Đầu nối | J1/J2/P1 ở mép; H1 và reset dễ thao tác; chừa đầu vít và dây | Thuận lắp hộp, nạp và sửa bo. |
-| Quang | D1 ở mép thuận chiếu; U4, R6/C15 sát nhau; đầu vào TIA cùng mặt, ưu tiên ≤ 5 mm và không via | R6 = 10 kΩ, C15 = 100 pF ($\tau = 1\,\mathrm{\mu s}$); giảm ký sinh PCB làm lệch hồi tiếp. [11] |
-| Lọc quang | R11/C17 → R12/C18 → PA1; C18 gần ADC | Giữ đúng hai tầng cố định, thu ngắn đoạn sau lọc. |
-| CT/BIAS | R2 gần P1; U3 và R4/R5 thành cụm, lấy tín hiệu trực tiếp từ burden | Thu gọn đường analog và vòng dòng. [15] |
-| MCU | Xoay phía ADC về analog; tụ nguồn sát chân tương ứng (mục tiêu 1–3 mm) | Giảm vòng cấp bù theo ST AN2586. [13] |
-| Thạch anh | Y1/C8/C11 sát chân OSC, đường gọn, tránh tín hiệu khác chạy qua | Kiểm soát điện dung ký sinh theo ST AN2867. [12] |
-| Nguồn | J1–U1–tụ vào/ra gần nhau; dành đồng tản nhiệt tại tab U1 | Tab SOT-223 là VOUT nên vùng đồng tản nhiệt nối net 3,3 V. [16] |
-| RS485 | U5 gần J2, C16 sát nguồn; A/B đi cùng nhau, R9 có nhánh ngắn | Giảm stub và vòng ghép nhiễu. [14], [17] |
+*Hình 3.11. Khoảng cách giữa các đường đồng.*
 
-*Bảng 3.12. Vị trí bố trí linh kiện trên PCB Node.*
+- **Độ rộng đường mạch chung (Width_1):** Chọn 0,254 mm (10 mil) làm độ rộng đường mạch thông thường trên cả hai lớp. Ở các vùng có đủ chỗ đi dây, mức này giữ đường đồng rộng hơn giới hạn gia công 0,10 mm và dễ áp dụng đồng nhất trên bo.
 
-- **Vùng đồng tản nhiệt U1:** Công suất tiêu tán trên U1 là $P_{\mathrm{U1}}\approx(5-3{,}3)I_{\mathrm{out}}=1{,}7I_{\mathrm{out}}$ (ví dụ 0,34 W tại 0,20 A), nhiệt độ mối nối $T_J\approx T_A+P\theta_{JA}$. Vì tab SOT-223 nối VOUT, vùng đồng tản nhiệt được nối net 3,3 V. [16]
-- **Thao tác trên Altium:** Đặt đầu nối và lỗ cơ khí trước, tiếp theo là cụm TIA, thạch anh, tụ nguồn và các khối còn lại; dùng Space để xoay và phím 2/3 để kiểm tra 2D/3D. [3], [4]
+![Luật Width_1](hinh_chuong_3/rule_width.png)
 
-**Vị trí Hình 3.11 — Bố trí linh kiện:** chụp toàn bo trước routing, thể hiện từng khối và các đầu nối.
+*Hình 3.12. Độ rộng đường mạch trên hai lớp đồng.*
 
-<div style="height: 140px;"></div>
+- **Độ rộng đường mạch gần U2 (With_U2_ESCAPE):** U2 dùng vỏ LQFP-48 với bước chân 0,50 mm (khoảng cách từ tâm chân này đến tâm chân kế bên). Khi nhiều đường mạch tỏa ra từ các pad sát nhau, thu độ rộng từ 0,254 mm (10 mil) xuống tối thiểu 0,127 mm (5 mil) giúp mỗi đoạn dây chiếm ít hơn 0,127 mm bề ngang, tạo thêm chỗ để giữ khoảng hở với đường đồng bên cạnh. Mức 0,127 mm vẫn cao hơn giới hạn gia công 0,10 mm. Luật này chỉ áp dụng trong vùng U2_ESCAPE trên lớp đồng trên, với độ rộng ưu tiên vẫn là 0,254 mm. [2]
 
-#### 3.4.3.2. Đi dây tín hiệu và nguồn
+![Luật With_U2_ESCAPE](hinh_chuong_3/rule_u2_escape.png)
 
-Thứ tự ưu tiên đi dây: đầu vào TIA và hồi tiếp → thạch anh → vòng decoupling → analog/ADC → nguồn → RS485 → tín hiệu số còn lại. Đường mạch đi góc **45°**, ưu tiên tuyến ngắn, ít via; cặp vi sai A/B đi song song gần nhau, hạn chế nhánh rẽ và đổi lớp. [3], [14] Vùng đồng sát/dưới đầu vào TIA được đánh giá riêng để giảm điện dung ký sinh. [11]
+*Hình 3.13. Độ rộng đường mạch trong vùng U2_ESCAPE.*
 
-**Phím tắt thường dùng (Route → Interactive Routing):** Ctrl+W (bắt đầu đi dây), Shift+Space (đổi góc 45°), Shift+W (chọn độ rộng), * bàn phím số (chuyển lớp và đặt via), Shift+S (xem từng lớp), 2/3 (xem 2D/3D). [1], [3], [4]
+- **Kích thước via (RoutingVias):** Trên PCB, via có đường kính ngoài 0,60 mm và đường kính lỗ 0,30 mm. Hai đường kính chênh nhau 0,30 mm, lớn hơn mức chênh 0,15 mm mà JLCPCB khuyến nghị. Phần đồng bao quanh lỗ giúp duy trì kết nối giữa hai lớp nếu mũi khoan lệch nhẹ.
 
-**Vị trí Hình 3.12 — Các tuyến ưu tiên:** chụp cận cảnh TIA, thạch anh, decoupling, ADC và cặp A/B sau routing.
+![Luật RoutingVias](hinh_chuong_3/rule_via.png)
 
-<div style="height: 140px;"></div>
+*Hình 3.14. Đường kính ngoài và đường kính lỗ via.*
 
-#### 3.4.3.3. Đổ đồng và hoàn thiện PCB
+- **Bề rộng dải chống hàn (Minimum Solder Mask Sliver):** Đặt dải chống hàn giữa hai cửa mở tối thiểu 0,10 mm theo mức JLCPCB công bố cho lớp chống hàn trên PCB đồng 1 oz, màu xanh lá. Dải này ngăn cách các pad liền kề và giúp hạn chế cầu thiếc khi hàn.
 
-Đổ Polygon GND (lớp Bottom ưu tiên liên tục) để duy trì đường hồi tín hiệu, sau đó chạy Tools → Polygon Pours → Repour All để cập nhật và kiểm tra vùng đồng cô lập, đoạn thắt cổ chai. Hoàn thiện lớp Silkscreen (mã linh kiện, chân 1, cực tính, nhãn cổng). [10], [15], [16]
+![Luật Minimum Solder Mask Sliver](hinh_chuong_3/rule_mask_sliver.png)
 
-**Vị trí Hình 3.13 — PCB sau đổ đồng:** chụp riêng Top và Bottom để kiểm đường hồi GND và vùng tản nhiệt.
+*Hình 3.15. Bề rộng dải chống hàn giữa hai cửa mở.*
 
-<div style="height: 140px;"></div>
+- **Khoảng cách từ lớp in chữ đến pad (Silk To Solder Mask Clearance):** Chọn 0,254 mm (10 mil) từ lớp in chữ đến phần đồng lộ của pad, cao hơn mức tối thiểu 0,15 mm của JLCPCB. Khoảng hở bổ sung giúp chữ và ký hiệu cách vùng cần hàn.
 
-### 3.4.4. Xuất file Gerber và đặt mạch
+![Luật Silk To Solder Mask Clearance](hinh_chuong_3/rule_silkscreen.png)
 
-- **Kiểm tra thiết kế:** Chạy DRC để kiểm tra kết nối, khoảng cách cách điện và độ rộng đường mạch. Quan sát mô hình 3D để rà soát vị trí và hướng lắp linh kiện. [6], [7]
-- **Xuất dữ liệu chế tạo:** Xuất Gerber cho các lớp đồng, lớp chống hàn, lớp chữ và đường bao PCB, kèm tệp NC Drill cho các lỗ khoan. Kiểm tra các lớp bằng trình xem CAM trước khi gửi gia công. [18]
-- **Đặt mạch tại JLCPCB:** Tải bộ tệp Gerber và NC Drill lên hệ thống, đối chiếu đường bao và kích thước bo với thiết kế trước khi đặt. Hình 3.14 minh họa giao diện cấu hình với PCB FR-4 TG135 hai lớp, dày 1,6 mm, đồng ngoài 1 oz, phủ bề mặt OSP, che lỗ via bằng lớp chống hàn (Tented) và chọn kiểm tra điện bằng đầu dò bay. Mục xác nhận tệp sản xuất trong hình đang đặt ở No.
+*Hình 3.16. Khoảng cách từ lớp in chữ đến phần đồng lộ của pad.*
+
+### 3.4.4. Bố trí, đi dây và đổ đồng
+
+Sau khi bố trí linh kiện và đi dây, đổ đồng trên hai lớp của PCB Node. Trong Altium Designer, vùng đổ đồng lớp trên (màu đỏ) nối với nguồn 3V3, còn vùng đổ đồng lớp dưới (màu xanh dương) nối với GND. Hai hình tiếp theo là mô hình 3D nhìn từ mặt trên và mặt dưới của bo.
+
+![Lớp đồng trên PCB Node](hinh_chuong_3/pcb_node_top_copper.png)
+
+*Hình 3.17. Lớp đồng trên của PCB Node sau khi đổ đồng.*
+
+![Lớp đồng dưới PCB Node](hinh_chuong_3/pcb_node_bottom_copper.png)
+
+*Hình 3.18. Lớp đồng dưới của PCB Node sau khi đổ đồng.*
+
+![Mặt trên mô hình 3D PCB Node](hinh_chuong_3/pcb_node_top_3d.png)
+
+*Hình 3.19. Mặt trên mô hình 3D của PCB Node trong Altium Designer.*
+
+![Mặt dưới mô hình 3D PCB Node](hinh_chuong_3/pcb_node_bottom_3d.png)
+
+*Hình 3.20. Mặt dưới mô hình 3D của PCB Node trong Altium Designer.*
+
+### 3.4.5. Xuất tệp Gerber, NC Drill và đặt gia công PCB tại JLCPCB
+
+Từ PCB hoàn chỉnh, xuất Gerber để mô tả các lớp mạch và đường bao bo. Tiếp theo, xuất NC Drill để cung cấp vị trí và kích thước các lỗ khoan.
+
+![Bộ tệp Gerber và NC Drill của PCB Node](hinh_chuong_3/pcb_node_gerber_nc_drill.png)
+
+*Hình 3.21. Bộ tệp Gerber và NC Drill của PCB Node.*
+
+- **Gerber:** Top Layer và Bottom Layer mô tả hai lớp đồng. Top Solder Mask và Bottom Solder Mask xác định các vùng chừa đồng để hàn. Top Overlay chứa chữ và ký hiệu mặt trên. Mechanical Layer 2 chứa đường bao dùng để cắt PCB.
+- **NC Drill:** RoundHoles-NonPlated chứa lỗ tròn không mạ, chẳng hạn lỗ bắt vít. RoundHoles-Plated chứa lỗ tròn có mạ, gồm các via và lỗ chân linh kiện tương ứng. SlotHoles-Plated chứa lỗ rãnh có mạ, chẳng hạn các lỗ chân giắc nguồn.
+
+Sau khi xuất Gerber và NC Drill, tải bộ tệp lên JLCPCB và chọn thông số gia công. 
 
 ![Giao diện chọn thông số gia công PCB trên JLCPCB](hinh_chuong_3/3_14_dat_pcb_node_jlcpcb.png)
 
-*Hình 3.14. Giao diện cấu hình gia công PCB trên JLCPCB.*
+*Hình 3.22. Giao diện cấu hình gia công PCB trên JLCPCB.*
 
-## 3.5. Kết quả chế tạo và lắp ráp phần cứng
+- **Vật liệu và kích thước:** Chọn FR-4 TG135, hai lớp, dày 1,6 mm, đồng ngoài 1 oz. Kích thước bo nhận diện từ Gerber là 71,63 × 48,19 mm.
+- **Số lượng và cách giao:** Chọn 5 bo cùng một thiết kế, giao từng bo rời (Single PCB). Nhóm sản phẩm là Industrial/Consumer electronics.
+- **Hoàn thiện bề mặt:** Lớp chống hàn màu xanh lá, chữ in màu trắng và bề mặt pad phủ OSP để bảo vệ phần đồng lộ trước khi hàn.
+- **Via và đường bao:** Chọn phủ chống hàn lên via (Tented) và nhóm lỗ via tối thiểu 0,30 mm, phù hợp với kích thước lỗ via đã thiết kế. Dung sai đường bao chọn mức thường ±0,2 mm.
+- **Kiểm tra và lắp ráp:** Chọn Flying Probe Fully Test để kiểm tra hở mạch và chập mạch trên PCB trần. Đơn đặt hàng gồm bo trần, phần hàn linh kiện được thực hiện sau khi nhận bo.
 
-<!-- Chèn ảnh PCB trần nhận từ JLCPCB, mặt trên tại đây -->
-<div style="height: 180px;"></div>
+## 3.5. Kết quả gia công và lắp ráp PCB
 
-*Hình 3.15. PCB trần nhận từ JLCPCB, mặt trên.*
+### 3.5.1. PCB trần nhận từ JLCPCB
 
-<!-- Chèn ảnh PCB trần nhận từ JLCPCB, mặt dưới tại đây -->
-<div style="height: 180px;"></div>
+Bo nhận từ JLCPCB là PCB trần trước khi gắn linh kiện. Hai ảnh ghi lại mặt trên và mặt dưới của bo sau gia công.
 
-*Hình 3.16. PCB trần nhận từ JLCPCB, mặt dưới.*
+![Mặt trên PCB trần nhận từ JLCPCB](hinh_chuong_3/pcb_node_bare_top.png)
 
-<!-- Chèn ảnh Bo Node sau khi hàn lắp, mặt trên tại đây -->
-<div style="height: 180px;"></div>
+*Hình 3.23. Mặt trên PCB trần nhận từ JLCPCB.*
 
-*Hình 3.17. Bo Node sau khi hàn lắp, mặt trên.*
+![Mặt dưới PCB trần nhận từ JLCPCB](hinh_chuong_3/pcb_node_bare_bottom.png)
 
-<!-- Chèn ảnh Bo Node sau khi hàn lắp, mặt dưới tại đây -->
-<div style="height: 180px;"></div>
+*Hình 3.24. Mặt dưới PCB trần nhận từ JLCPCB.*
 
-*Hình 3.18. Bo Node sau khi hàn lắp, mặt dưới.*
+### 3.5.2. Bo mạch sau khi hàn lắp
 
-<!-- Chèn ảnh Bo Gateway sau khi hàn lắp, mặt trên tại đây -->
-<div style="height: 180px;"></div>
+Các ảnh dưới đây ghi lại bo Node và Gateway sau khi hàn lắp linh kiện. Ảnh mặt trên cho thấy vị trí linh kiện và đầu nối, còn ảnh mặt dưới cho thấy các mối hàn xuyên lỗ.
 
-*Hình 3.19. Bo Gateway sau khi hàn lắp, mặt trên.*
+<!-- Chèn ảnh mặt trên bo Node sau khi hàn lắp. -->
 
-<!-- Chèn ảnh Bo Gateway sau khi hàn lắp, mặt dưới tại đây -->
-<div style="height: 180px;"></div>
+*Hình 3.25. Mặt trên bo Node sau khi hàn lắp.*
 
-*Hình 3.20. Bo Gateway sau khi hàn lắp, mặt dưới.*
+<!-- Chèn ảnh mặt dưới bo Node sau khi hàn lắp. -->
+
+*Hình 3.26. Mặt dưới bo Node sau khi hàn lắp.*
+
+Gateway gồm bo ESP32-DevKitC V4, module MAX3485 và cầu đấu ba cực, được hàn lên bo mạch đục lỗ. Cách lắp này tận dụng các bo có sẵn, tiết kiệm chi phí gia công một PCB riêng cho Gateway.
+
+<!-- Chèn ảnh mặt trên bo Gateway sau khi hàn lắp. -->
+
+*Hình 3.27. Mặt trên bo Gateway sau khi hàn lắp.*
+
+<!-- Chèn ảnh mặt dưới bo Gateway sau khi hàn lắp. -->
+
+*Hình 3.28. Mặt dưới bo Gateway sau khi hàn lắp.*
 
 ## Tài liệu tham khảo
 
@@ -1461,3 +1477,15 @@ Thứ tự ưu tiên đi dây: đầu vào TIA và hồi tiếp → thạch anh 
 [29] STMicroelectronics, [AN2586 — Getting started with STM32F10xxx hardware development, Rev 8](https://www.st.com/resource/en/application_note/an2586-getting-started-with-stm32f10xxx-hardware-development-stmicroelectronics.pdf), mục 2.2, trang 8 và mục 5.4, trang 21. Căn cứ tụ 100 nF tại mỗi chân VDD, tụ dự trữ nguồn số tối thiểu 4,7 µF/điển hình 10 µF và cặp tụ 100 nF + 1 µF cho VDDA.
 
 [30] STMicroelectronics, [AN2867 — Guidelines for oscillator design on STM8AF/AL/S and STM32 MCUs/MPUs, Rev 25](https://www.st.com/resource/en/application_note/an2867-oscillator-design-guide-for-stm8afals-stm32-mcus-and-mpus-stmicroelectronics.pdf), mục 3.1 và 3.3. Cơ sở mạch dao động Pierce, chức năng tụ tải và ý nghĩa điện dung tải do nhà sản xuất thạch anh quy định.
+
+[31] Altium Limited, [Investor Presentation, August 2014](https://cdn.files.altium.com/sites/default/files/2016-10/altium-limited-investor-presentation-aug-2014.pdf#page=5) và [Annual Report 2003](https://cdn.files.altium.com/sites/default/files/2016-10/annualreport2003.pdf#page=12), lịch sử thành lập và sản phẩm Protel PCB.
+
+[32] Altium, [Historical Public Release Notes](https://www.altium.com/documentation/altium-designer/public-historical-release-notes), mục Altium Designer 21, bản 21.3.2.
+
+[33] Altium Limited, [Half-Year Report to 31 December 2023](https://cdn.files.altium.com/sites/default/files/2024-02/ALU%204D%20and%20HY_24.pdf#page=7), số người dùng Altium Designer.
+
+[34] Altium, [Getting Connected: Altium’s User Community Forums](https://resources.altium.com/p/getting-connected-altiums-user-community-forums), giới thiệu diễn đàn người dùng.
+
+[35] Altium, [Validating Your Design Project](https://www.altium.com/documentation/altium-designer/schematic/design-validation), lệnh kiểm tra dự án và bảng Messages.
+
+[36] Altium, [Managing Design Changes between the Schematic & PCB](https://www.altium.com/documentation/altium-designer/sch-pcb), chuyển thiết kế từ sơ đồ sang PCB qua Engineering Change Order.
