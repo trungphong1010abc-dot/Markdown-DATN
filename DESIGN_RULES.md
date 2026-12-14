@@ -10,6 +10,19 @@ Bản hiện tại trên đĩa là cơ sở chỉnh sửa. Quy tắc này áp d�
 
 **Giữ nguyên những phần người dùng đã tự chỉnh sửa.** Trước mỗi lần sửa file, đọc bản hiện tại trên đĩa. Nếu nhận thấy một phần đã được người dùng chỉnh sửa từ trước, không tự ý sửa lại, viết lại, định dạng lại hoặc ghi đè phần đó, trừ khi người dùng yêu cầu chỉnh sửa chính phần đó. Không dùng bản cũ để thay thế nội dung hiện tại. Nếu không chắc phần đó có phải do người dùng chỉnh sửa hay không, giữ nguyên; nếu cần thay đổi để thực hiện yêu cầu, hỏi rõ trước.
 
+# Bố cục báo cáo theo hướng dẫn đồ án tốt nghiệp
+
+Đối chiếu toàn bộ báo cáo với [Hướng dẫn thực hiện đồ án tốt nghiệp (HDDA.pdf)](Tai_lieu_tham_khao/HDDA.pdf). Áp dụng hướng dẫn cho đề tài thiết kế phần cứng và phần mềm nhúng Node–Gateway.
+
+- **Phần đầu báo cáo.** Trình bày theo biểu mẫu của khoa được dẫn trong hướng dẫn.
+- **Chương 1 – Giới thiệu đề tài và yêu cầu.** Nêu bài toán, bối cảnh, các giải pháp liên quan và phạm vi đồ án. Chốt các yêu cầu kỹ thuật có thể xác nhận bằng phép đo hoặc tình huống kiểm thử. Ghi rõ điều kiện và tiêu chí chấp nhận cho từng yêu cầu ở mức hệ thống.
+- **Chương 2 – Cơ sở lý thuyết.** Trình bày nguyên lý, hệ thống liên quan, linh kiện, thiết bị và công cụ làm cơ sở thiết kế. Cuối chương giải thích vì sao các lựa chọn phù hợp với đề tài. Trình bày tính toán, sơ đồ và cách triển khai cụ thể tại chương thiết kế tương ứng.
+- **Chương 3 – Thiết kế phần cứng.** Trình bày yêu cầu phần cứng và kế hoạch xác nhận trước sơ đồ khối. Đặt kịch bản kiểm thử hệ thống cùng phần sơ đồ khối. Khi thiết kế từng khối mạch, nêu tín hiệu kích thích, điểm đo và tiêu chí kiểm tra tương ứng. Trình bày PCB, gia công, lắp ráp và thiết kế cơ khí nếu thuộc phạm vi. Cuối chương đối chiếu thiết kế với yêu cầu ban đầu, nêu hạn chế và cách xử lý.
+- **Chương 4 – Thiết kế phần mềm nhúng.** Trình bày yêu cầu phần mềm và cách xác nhận, kiến trúc Node–Gateway và kịch bản kiểm thử hệ thống, sau đó đến thiết kế chi tiết và triển khai. Nêu luồng dữ liệu, thuật toán, trạng thái và giao tiếp theo chức năng thực tế. Gắn phép kiểm thử đơn vị với từng chức năng và kiểm thử tích hợp với các giao tiếp giữa chức năng. Cuối chương đối chiếu thiết kế phần mềm với yêu cầu ban đầu.
+- **Chương 5 – Thực nghiệm, đánh giá và hướng phát triển.** Mô tả cách bố trí thử nghiệm, thiết bị đo, điều kiện thử và các bước vận hành cần thiết. Trình bày kết quả kiểm tra bo, từng khối, tích hợp phần cứng–phần mềm và toàn hệ thống theo các kịch bản đã lập. Ghi điều kiện hiệu chuẩn, số liệu hoặc minh chứng và kết luận đạt, không đạt hoặc chưa kiểm thử theo từng yêu cầu. Với mục chưa đạt, nêu nguyên nhân và hướng khắc phục. Kết thúc bằng kết luận chung và hướng phát triển. Ghi các mục kiểm định, chứng nhận hoặc phép thử chưa thực hiện ở phần kế hoạch.
+
+Khi viết yêu cầu, đồng thời xác định cách xác nhận. Khi viết sơ đồ khối, đồng thời xác định kịch bản thử toàn hệ thống. Khi thiết kế từng khối mạch hoặc chức năng phần mềm, đồng thời xác định cách kiểm tra khối hoặc chức năng đó. Dùng cùng tên hoặc mã yêu cầu xuyên suốt từ yêu cầu, thiết kế và kịch bản đến kết quả. Chỉ kết luận đạt khi có minh chứng phù hợp với tiêu chí.
+
 # Cấu hình đã chọn
 
 - Mạch quang cố định: TIA_LIGHT → R6 1 kΩ → X → R7 1 kΩ → ADC_LIGHT/PA1; C5 10 nF từ X xuống GND, C6 10 nF từ ADC_LIGHT xuống GND (ký hiệu theo ảnh module). Hai trở và hai tụ là linh kiện lắp cố định. Không trình bày lựa chọn hoặc phép so sánh L0/L2; không hướng dẫn nối thẳng hoặc bỏ lọc. Kiểm đáp ứng xung trên nguyên mạch đã lắp.
@@ -20,7 +33,8 @@ Bản hiện tại trên đĩa là cơ sở chỉnh sửa. Quy tắc này áp d�
 
 - Một node ở giai đoạn thử module: Blue Pill STM32F103, CT, BPW34, hai MCP6002 và module MAX13487E. Node phát qua PA9 → RXD/DI; module tự chuyển chiều, PB0 và TXD/RO để hở trong bài thử chỉ phát.
 - PCB node dùng cấu hình trong BOM/schematic hiện hành; không tự đổi mã, giá trị, chân hoặc footprint.
-- Bài thử module chỉ dùng node → USB–RS485 CH340 → laptop, giữ đủ bốn trường hợp và sáu cột CSV. Cấu hình gateway của hệ thống PCB giữ nguyên ESP32 DevKit và module MAX13487E.
+- **Tên phần cứng của đồ án:** Ghi đầy đủ **STM32F103C8T6** khi nói về vi điều khiển trên Node và **ESP32 DevKit V1** khi nói về bo Gateway. Dùng thống nhất các tên này trong nội dung, tiêu đề, bảng, chú thích và nhãn sơ đồ. Khi nói về họ vi điều khiển hoặc tên tài liệu tham khảo, giữ tên của họ hoặc tên tài liệu gốc. Khi sửa tên bo, đối chiếu bo thực và tài liệu đúng phiên bản trước khi ghi biến thể mô-đun và đặc tính phần cứng.
+- Bài thử module chỉ dùng node → USB–RS485 CH340 → laptop, giữ đủ bốn trường hợp và sáu cột CSV. Cấu hình gateway của hệ thống PCB giữ nguyên ESP32 DevKit V1 và module MAX13487E.
 - Node dùng adapter 5 V riêng; gateway lấy nguồn USB laptop.
 - Trong hệ thống PCB, node–gateway dùng RS485; gateway–laptop dùng USB. Trong bài thử module, USB–RS485 nhận trực tiếp từ node. Không tự bổ sung LoRa, pin, cloud hoặc chức năng ngắt điện.
 - **Cáp RS485 RBTF 2P22L2 có trở kháng đặc trưng 120 Ω, đã chốt theo xác nhận của người dùng.** Dùng giá trị này khi giải thích lựa chọn điện trở kết thúc đường truyền. Nguồn chốt thông số cáp là người dùng; không gọi là kết quả đo hoặc thông số đã kiểm chứng từ datasheet hãng. Cơ sở nguyên tắc kết thúc đường truyền là Texas Instruments, *The RS-485 Design Guide — SLLA272D*, mục 6 “Bus Termination and Stub Length”.
@@ -40,6 +54,7 @@ Bản hiện tại trên đĩa là cơ sở chỉnh sửa. Quy tắc này áp d�
 
 - **Chương 2 chỉ trình bày lý thuyết và chức năng linh kiện.** Mô tả nguyên lý, thông số và chức năng các chân theo cách tổng quát. Trình bày vai trò của linh kiện tại Node, Gateway và cách kết nối trong hệ thống ở Chương 3.
 - **Chương 2 gọi linh kiện theo chức năng.** Dùng các tên như điện trở hồi tiếp, tụ hồi tiếp, bộ đệm mức nền và đầu nối nạp. Trong công thức, dùng ký hiệu tổng quát như $R_{\mathrm{f}}$ và $C_{\mathrm{f}}$ và giải thích theo chức năng. Các mã định danh linh kiện trên schematic và PCB như R6, C15, U3A và H1 dùng ở Chương 3 khi trình bày thiết kế phần cứng.
+- **Trình bày theo thứ tự người đọc gặp thông tin.** Ở phần yêu cầu, sơ đồ khối và bảng đo kiểm tổng quan, gọi linh kiện, điểm đo và tín hiệu theo chức năng, ví dụ đầu ra bộ ổn áp, điện trở gánh, đầu ra khối đo quang hoặc đầu vào ADC của kênh đo. Giới thiệu mã linh kiện, số chân và nhãn tín hiệu cùng tên hoặc chức năng ở phần thiết kế chi tiết tương ứng, như bảng linh kiện, bảng chân hoặc sơ đồ nguyên lý. Từ vị trí giới thiệu trở đi mới dùng các ký hiệu như U1, R2, U4A, PA0 và PA1. Khi chuyển mục, chèn bảng hoặc sửa nội dung, rà lại thứ tự xuất hiện để mỗi ký hiệu được giải thích trước khi dùng.
 - Khi giới thiệu một khái niệm, mở đầu bằng câu định nghĩa theo mẫu “Tên khái niệm là…”. Sau đó mới mô tả cấu tạo, chức năng hoặc nguyên lý hoạt động. Dùng văn phong báo cáo, tránh cách nói hội thoại như “nhé” và “này” khi dẫn vào lời giải thích.
 - Công thức toán phải dùng LaTeX trong Markdown: `$...$` cho công thức trong dòng, `$$` trên các dòng riêng để bao công thức đứng riêng; chừa dòng trống trước và sau khối công thức. Không đặt công thức trong khối mã hoặc dấu backtick. Viết đúng cú pháp chỉ số, phân số và đơn vị; không escape dấu `_` bên trong công thức thành `\_`.
 - Khi giải thích ký hiệu sau công thức, dùng “Trong đó:” rồi liệt kê mỗi ký hiệu trên một gạch đầu dòng. Đặt đơn vị trong ngoặc ngay sau phần định nghĩa, ví dụ (V), (W) hoặc (A/W). Viết nhận xét về ý nghĩa của công thức thành đoạn riêng sau danh sách.
@@ -71,3 +86,4 @@ Bản hiện tại trên đĩa là cơ sở chỉnh sửa. Quy tắc này áp d�
 - Phân biệt cấu hình đề xuất, phép tính, giới hạn datasheet và số đo thực. Không tự điền kết quả hoặc ghi “đạt chuẩn”.
 - Vẽ sơ đồ điện bằng SVG/công cụ kỹ thuật; không dùng ảnh AI hoặc pinout module phỏng đoán.
 - Khi có yêu cầu tạo hình, đối chiếu hình với bảng chân, R/C, nguồn và GND; xuất PNG và dùng đường dẫn tương đối trong Markdown.
+- Không nhắc đến "mô hình chữ V", "nhánh trái/nhánh phải chữ V" hay "đỉnh chữ V" trong nội dung tài liệu báo cáo; chỉ dùng các tiêu đề và diễn đạt kỹ thuật trực tiếp (ví dụ: kế hoạch kiểm thử phần cứng, phương thức xác nhận).
