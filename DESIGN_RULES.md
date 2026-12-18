@@ -10,6 +10,18 @@ Bản hiện tại trên đĩa là cơ sở chỉnh sửa. Quy tắc này áp d�
 
 **Giữ nguyên những phần người dùng đã tự chỉnh sửa.** Trước mỗi lần sửa file, đọc bản hiện tại trên đĩa. Nếu nhận thấy một phần đã được người dùng chỉnh sửa từ trước, không tự ý sửa lại, viết lại, định dạng lại hoặc ghi đè phần đó, trừ khi người dùng yêu cầu chỉnh sửa chính phần đó. Không dùng bản cũ để thay thế nội dung hiện tại. Nếu không chắc phần đó có phải do người dùng chỉnh sửa hay không, giữ nguyên; nếu cần thay đổi để thực hiện yêu cầu, hỏi rõ trước.
 
+# Văn phong báo cáo đồ án
+
+Trước khi soạn hoặc sửa bất kỳ phần nào của báo cáo, đọc lại phần liên quan trong [Viết như người](<D:/HUST/Tai_lieu_DH_Phong/Do_An/DATN/viet-nhu-nguoi-main/skills/viet-nhu-nguoi/SKILL.md>). Khi viết mới, đọc thêm [hướng dẫn viết](<D:/HUST/Tai_lieu_DH_Phong/Do_An/DATN/viet-nhu-nguoi-main/skills/viet-nhu-nguoi/references/draft.md>). Khi sửa nội dung có sẵn, đọc [hướng dẫn biên tập](<D:/HUST/Tai_lieu_DH_Phong/Do_An/DATN/viet-nhu-nguoi-main/skills/viet-nhu-nguoi/references/edit.md>) và [sửa trực tiếp trong file](<D:/HUST/Tai_lieu_DH_Phong/Do_An/DATN/viet-nhu-nguoi-main/skills/viet-nhu-nguoi/references/edit-file.md>). Khi viết từ nguồn tiếng Anh hoặc rà một chương dài, dùng thêm [hướng dẫn viết từ nguồn tiếng Anh](<D:/HUST/Tai_lieu_DH_Phong/Do_An/DATN/viet-nhu-nguoi-main/skills/viet-nhu-nguoi/references/vietnamese.md>) hoặc [hướng dẫn rà bài dài](<D:/HUST/Tai_lieu_DH_Phong/Do_An/DATN/viet-nhu-nguoi-main/skills/viet-nhu-nguoi/references/long-form.md>). Dùng các tài liệu này để biên tập lời văn. Bố cục chương theo hướng dẫn của giảng viên, còn nhận định kỹ thuật phải dựa trên tài liệu chuyên môn hoặc kết quả đo phù hợp.
+
+- **Vào thẳng nội dung.** Đặt nhiệm vụ của khối, lựa chọn thiết kế hoặc kết quả cần trình bày ở đầu đoạn. Mỗi câu bổ sung một thông tin. Bỏ câu dẫn chung chung, câu nhắc lại tiêu đề và câu cuối đoạn chỉ lặp ý đã nêu.
+- **Gọi đúng đối tượng và thao tác.** Dùng động từ cụ thể như đọc, tính, gửi, nhận và đối chiếu. Viết “Gateway nhận bản tin qua RS-485 và chuyển dữ liệu qua USB” thay cho “Gateway thực hiện việc tiếp nhận và tiến hành chuyển tiếp dữ liệu”. Khi một đoạn nói về cả Node và Gateway, ghi rõ thiết bị thực hiện từng việc.
+- **Nối câu theo quan hệ kỹ thuật.** Trình bày theo đường đi của tín hiệu hoặc thứ tự thao tác. Nêu nguyên nhân và tác dụng khi có căn cứ. Tách câu ở chỗ đổi ý, gộp các câu ngắn chung chủ thể khi đọc liền mạch hơn. Giữ thuật ngữ chuyên ngành cần thiết và viết lại câu dịch sát theo trật tự tự nhiên của tiếng Việt.
+- **Đặt tiêu đề và tên cột theo nội dung.** Dùng cụm từ ngắn, nhất quán với báo cáo. Chẳng hạn, bảng yêu cầu có thể dùng “Tính năng”, “Yêu cầu thiết kế” và “Phương thức xác nhận”. Dùng bảng cho nội dung cần đối chiếu, lưu đồ cho trình tự và điều kiện rẽ nhánh, đoạn văn để giải thích căn cứ thiết kế.
+- **Giải thích ý nghĩa kỹ thuật của hình.** Nêu quan hệ, cơ chế hoặc kết luận mà hình minh họa và liên hệ với nội dung đang trình bày. Chỉ nhắc màu sắc, vị trí hoặc ký hiệu khi cần chỉ ra chi tiết làm căn cứ. Lược các câu chỉ kể lại những gì người đọc đã thấy trong hình hoặc đã đọc ở chú thích.
+- **Giữ nguyên dữ kiện khi sửa lời văn.** Đối chiếu tên linh kiện, thông số, đơn vị, ký hiệu, liên kết, điều kiện áp dụng và mức độ chắc chắn. Giữ các từ như “chưa”, “chỉ” và “có thể” khi chúng ảnh hưởng đến nghĩa. Ghi rõ khi một giá trị là thông số đã chốt, kết quả tính, phương án thiết kế hoặc kết quả đo.
+- **Rà lại bản đã sửa.** Đọc liền đoạn đặt trước và sau phần chỉnh để kiểm tra mạch giải thích. Đối chiếu bản mới với bản trên đĩa trước khi sửa để bảo đảm nội dung kỹ thuật và phần ngoài phạm vi được giữ đúng.
+
 # Bố cục báo cáo theo hướng dẫn đồ án tốt nghiệp
 
 Đối chiếu toàn bộ báo cáo với [Hướng dẫn thực hiện đồ án tốt nghiệp (HDDA.pdf)](Tai_lieu_tham_khao/HDDA.pdf). Áp dụng hướng dẫn cho đề tài thiết kế phần cứng và phần mềm nhúng Node–Gateway.
@@ -42,7 +54,7 @@ Khi viết yêu cầu, đồng thời xác định cách xác nhận. Khi viết
 
 # Lưu trữ phụ lục
 
-- Khi người dùng yêu cầu tạo file phụ lục, lưu tại thư mục `Phu_luc/` ở gốc dự án. Không tạo trong `module/` hoặc `module/Phu_luc/`, trừ khi người dùng yêu cầu vị trí khác. Dùng đường dẫn ảnh và liên kết tương đối phù hợp với vị trí file.
+- Các chương báo cáo và `phu_luc.md` đặt chung trong thư mục `Báo cáo đồ án tốt nghiệp/`. Mỗi chương dùng một tệp Markdown riêng. Hình lưu trong các thư mục `hinh_chuong_2` đến `hinh_chuong_5` và `hinh_phu_luc` bên cạnh các tệp báo cáo. Dùng đường dẫn tương đối trong Markdown.
 
 # Trình bày tài liệu module
 
@@ -50,7 +62,7 @@ Khi viết yêu cầu, đồng thời xác định cách xác nhận. Khi viết
 
 - **Viết phần giải thích nguyên lý trong báo cáo theo đường đi của tín hiệu.** Mở đầu bằng tín hiệu đầu vào và yêu cầu cụ thể của khối nhận. Sau đó trình bày các bước theo thứ tự trong mạch. Mỗi bước nêu linh kiện hoặc khối làm gì, tín hiệu thay đổi ra sao và kết quả đó dẫn đến bước kế tiếp như thế nào.
 - Đặt công thức ngay sau thao tác mà nó mô tả. Sau công thức, dùng lời ngắn gọn để người đọc hình dung tín hiệu trước và sau khi xử lý. Nêu mốc tham chiếu, giá trị và đơn vị khi chúng giúp hiểu nguyên lý. Nếu kết quả phụ thuộc vào biên độ hoặc dải đo, nói rõ điều kiện ngay tại chỗ.
-- Dùng mục 2.2.1.3 trong [Chuong_2_3.md](Chuong_2_3_Phan_cung/Chuong_2_3.md) làm mẫu. Đoạn mở đầu nêu dải ADC 0–3,3 V so với GND. Bước điện trở gánh giải thích cách đổi dòng thứ cấp thành điện áp xoay chiều. Bước DC Bias giải thích vì sao dạng sóng chuyển từ quanh 0 V sang quanh 1,65 V và ADC đọc được cả hai nửa chu kỳ khi cả hai đỉnh nằm trong dải đo. Với đoạn chỉ trình bày nguyên lý, giữ phần giải thích gọn như mẫu. Thêm ví dụ tính hoặc thuật toán phần mềm khi nội dung của mục yêu cầu.
+- Dùng mục 2.2.1.3 trong [Chương 2 Cơ sở lý thuyết.md](<Báo cáo đồ án tốt nghiệp/Chương 2 Cơ sở lý thuyết.md>) làm mẫu. Đoạn mở đầu nêu dải ADC 0–3,3 V so với GND. Bước điện trở gánh giải thích cách đổi dòng thứ cấp thành điện áp xoay chiều. Bước DC Bias giải thích vì sao dạng sóng chuyển từ quanh 0 V sang quanh 1,65 V và ADC đọc được cả hai nửa chu kỳ khi cả hai đỉnh nằm trong dải đo. Với đoạn chỉ trình bày nguyên lý, giữ phần giải thích gọn như mẫu. Thêm ví dụ tính hoặc thuật toán phần mềm khi nội dung của mục yêu cầu.
 
 - **Chương 2 chỉ trình bày lý thuyết và chức năng linh kiện.** Mô tả nguyên lý, thông số và chức năng các chân theo cách tổng quát. Trình bày vai trò của linh kiện tại Node, Gateway và cách kết nối trong hệ thống ở Chương 3.
 - **Chương 2 gọi linh kiện theo chức năng.** Dùng các tên như điện trở hồi tiếp, tụ hồi tiếp, bộ đệm mức nền và đầu nối nạp. Trong công thức, dùng ký hiệu tổng quát như $R_{\mathrm{f}}$ và $C_{\mathrm{f}}$ và giải thích theo chức năng. Các mã định danh linh kiện trên schematic và PCB như R6, C15, U3A và H1 dùng ở Chương 3 khi trình bày thiết kế phần cứng.

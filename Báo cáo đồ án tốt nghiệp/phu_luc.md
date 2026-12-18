@@ -1,10 +1,72 @@
-# 1. Bộ lọc thông thấp một tầng
 
-![Sơ đồ mạch và đáp ứng biên độ, pha của bộ lọc thông thấp RC một tầng](hinh_minh_hoa/01_dap_ung_bode_loc_RC_mot_tang.png)
+# Phụ lục 1. Dòng điện hiệu dụng RMS
 
-*Hình 1. Sơ đồ mạch và đáp ứng biên độ, pha của bộ lọc thông thấp RC một tầng.*
+## 1. Khái niệm
 
-## 1.1. Sơ đồ mạch và công thức
+**Dòng điện hiệu dụng** ($I_{\mathrm{RMS}}$) là cường độ của dòng điện một chiều tỏa ra cùng lượng nhiệt với dòng điện xoay chiều đang xét khi hai dòng lần lượt chạy qua cùng một điện trở trong cùng khoảng thời gian.
+
+Theo định luật Joule–Lenz, công suất tỏa nhiệt tại một thời điểm là $p(t)=i^2(t)R$, với $i(t)$ là dòng điện tại thời điểm đó và $R$ là giá trị điện trở. Chẳng hạn, dòng $+1\,\mathrm{A}$ và dòng $-1\,\mathrm{A}$ chạy theo hai chiều ngược nhau nhưng tạo ra cùng công suất tỏa nhiệt trên điện trở vì bình phương của chúng bằng nhau. Do đó, nhiệt lượng trong một chu kỳ là tổng nhiệt lượng của cả hai nửa chu kỳ. Lượng nhiệt này được dùng để xác định dòng một chiều tương đương.
+
+![Sóng điện áp hình sin, mức hiệu dụng và hai nguồn cấp cho cùng tải thuần trở](hinh_phu_luc/rms_so_sanh_ac_va_dc.png)
+
+*Hình PL.1.1. Điện áp xoay chiều hình sin và điện áp một chiều tương đương.*
+
+Hình PL.1.1 minh họa vì sao có thể dùng giá trị hiệu dụng để tính công suất tỏa nhiệt trên điện trở. Với nguồn xoay chiều, công suất tiêu tán thay đổi trong chu kỳ. Khi thay bằng nguồn một chiều có điện áp bằng giá trị hiệu dụng, công suất tiêu tán trở thành một mức cố định bằng công suất trung bình của nguồn xoay chiều. Vì vậy, trong cùng khoảng thời gian, điện trở tỏa ra cùng lượng nhiệt ở hai trường hợp.
+
+## 2. Chứng minh công thức
+
+Tại mỗi thời điểm $t$, công suất tức thời tiêu tán trên điện trở $R$ là $p(t) = i^2(t) \cdot R$. Tổng nhiệt lượng $Q$ sinh ra trong một chu kỳ $T$ là:
+
+$$
+Q = \int_0^T p(t)\,dt = R \int_0^T i^2(t)\,dt
+$$
+
+Gọi $I_{\mathrm{eff}}$ là cường độ dòng điện một chiều tương đương (A). Khi dòng này chạy qua cùng điện trở $R$ trong cùng khoảng thời gian $T$, nhiệt lượng tỏa ra là $Q_{\mathrm{DC}} = I_{\mathrm{eff}}^2 \cdot R \cdot T$. Đặt $Q_{\mathrm{DC}} = Q$ để xác định $I_{\mathrm{eff}}$.
+
+$$
+I_{\mathrm{eff}}^2 \cdot R \cdot T = R \int_0^T i^2(t)\,dt \implies I_{\mathrm{eff}} = I_{\mathrm{RMS}} = \sqrt{\frac{1}{T} \int_0^T i^2(t)\,dt}
+$$
+
+**Ý nghĩa vật lý của 3 bước tính RMS:**
+- **Bình phương ($i^2(t)$):** Chiều dòng điện âm hay dương đều sinh nhiệt như nhau (loại bỏ dấu âm).
+- **Lấy trung bình ($\frac{1}{T}\int_0^T$):** San phẳng biến thiên theo thời gian thành mức năng lượng trung bình trên cả chu kỳ.
+- **Khai căn ($\sqrt{\dots}$):** Đưa thứ nguyên từ $\mathrm{A}^2$ trở lại đúng đơn vị cường độ dòng điện ($\mathrm{A}$).
+
+## 3. Ví dụ minh họa
+
+Công thức tích phân trên đúng cho mọi dạng sóng bất kỳ (sóng sin, xung PWM, sóng méo dạng). Riêng với sóng sin thuần túy $i(t) = I_0 \sin(\omega t)$, kết quả tích phân rút gọn thành:
+
+$$
+I_{\mathrm{RMS}} = \frac{I_0}{\sqrt{2}} \approx 0{,}707\,I_0
+$$
+
+*Ví dụ:* Một dòng điện xoay chiều hình sin có biên độ đỉnh $I_0 = 10\text{ A}$ sẽ có giá trị hiệu dụng $I_{\mathrm{RMS}} = \frac{10}{\sqrt{2}} \approx 7{,}07\text{ A}$ — tức là sinh nhiệt tương đương dòng một chiều $7{,}07\text{ A}$.
+
+## 4. Áp dụng trong đồ án
+
+Trong hệ thống của đồ án, STM32F103C8T6 tại Node dùng ADC 12 bit để lấy mẫu điện áp kênh dòng. Tần số lấy mẫu ban đầu là $10\,\mathrm{kHz}$, tương ứng chu kỳ $\Delta t=100\,\mu\mathrm{s}$. Node trừ mức nền dịch khoảng $1{,}65\,\mathrm{V}$ rồi quy đổi điện áp còn lại thành dòng điện $i_k$ (A) tại mẫu thứ $k$.
+
+Theo định nghĩa tích phân Riemann, tích phân là giới hạn của tổng các giá trị hàm nhân với độ rộng từng khoảng khi các khoảng chia nhỏ dần. Với $N$ mẫu dòng cách đều trong cửa sổ $T=N\Delta t$, Node dùng tổng Riemann hữu hạn để xấp xỉ tích phân trong công thức RMS.
+
+$$
+I_{\mathrm{RMS}}
+=\sqrt{\frac{1}{T}\int_0^T i^2(t)\,\mathrm{d}t}
+\approx\sqrt{\frac{1}{N}\sum_{k=0}^{N-1}i_k^2}.
+$$
+
+Giá trị $I_{\mathrm{RMS}}$ tính được dùng để đánh giá mức dòng tải/sự cố và đóng gói truyền qua RS-485 về Gateway.
+
+<a id="phu-luc-2"></a>
+
+# Phụ lục 2. Bộ lọc thông thấp
+
+## 1. Bộ lọc thông thấp một tầng
+
+![Sơ đồ mạch và đáp ứng biên độ, pha của bộ lọc thông thấp RC một tầng](hinh_phu_luc/01_dap_ung_bode_loc_RC_mot_tang.png)
+
+*Hình PL.2.1. Sơ đồ mạch và đáp ứng biên độ, pha của bộ lọc thông thấp RC một tầng.*
+
+### 1.1. Sơ đồ mạch và công thức
 
 Mạch lọc thông thấp gồm **điện trở R nối tiếp từ đầu vào $V_i$ đến đầu ra $V_o$**, còn **tụ C nối từ $V_o$ xuống GND**. Điện áp đầu ra chính là điện áp trên tụ. Tụ có dung kháng $X_C=1/(2\pi fC)$, thể hiện mức cản trở dòng điện xoay chiều. Khi tần số tăng, dung kháng giảm, dòng qua R tăng và sụt áp trên R lớn hơn, làm điện áp đầu ra giảm. Vì vậy, mạch cho tín hiệu tần số thấp đi qua với mức suy giảm nhỏ và giảm mạnh hơn các thành phần tần số cao [1].
 
@@ -27,7 +89,7 @@ Trong đó:
 - **$f$:** tần số tín hiệu sin đầu vào, đơn vị Hz.
 - **R, C:** điện trở (Ω) và điện dung (F) của bộ lọc.
 
-## 1.2. Đồ thị thứ nhất — Biên độ
+### 1.2. Đồ thị thứ nhất — Biên độ
 
 Đồ thị thứ nhất biểu diễn **độ lợi theo tần số**: trục đứng là Gain (dB), trục ngang là Frequency (Hz). Trục tần số dùng thang logarit: các mức tăng 10 lần, như 10 → 100 → 1000 Hz, cách đều nhau [10].
 
@@ -44,7 +106,7 @@ Trong đó:
 - **$G_{\mathrm{dB}}(f)$:** độ lợi điện áp biểu diễn bằng dB, cho biết ==mức tăng hoặc giảm biên độ điện áp đầu ra so với đầu vào tại tần số $f$; 0 dB là giữ nguyên, âm là giảm, dương là tăng.
 - **$K_1(f)=\hat V_o/\hat V_i$:** tỷ số biên độ sau/trước lọc, đã giải thích ở (1).
 
-Với bộ lọc RC một tầng đang xét, **tần số cắt $f_c$ được xác định theo quy ước −3 dB**, tại đó biên độ đầu ra còn $1/\sqrt{2}\approx70{,}7\%$ đầu vào; đây là vị trí “Corner Frequency” trong Hình 1 [10]. Thay $f=f_c$ vào (1) được $K_1(f_c)=1/\sqrt{2}$, rồi thay vào (2):
+Với bộ lọc RC một tầng đang xét, **tần số cắt $f_c$ được xác định theo quy ước −3 dB**, tại đó biên độ đầu ra còn $1/\sqrt{2}\approx70{,}7\%$ đầu vào; đây là vị trí “Corner Frequency” trong Hình PL.2.1 [10]. Thay $f=f_c$ vào (1) được $K_1(f_c)=1/\sqrt{2}$, rồi thay vào (2):
 
 $$
 G_{\mathrm{dB}}(f_c)=20\log_{10}\left(\frac{1}{\sqrt{2}}\right)
@@ -54,7 +116,7 @@ $$
 
 Nghĩa là tại $f_c$, đầu vào biên độ 1 V cho đầu ra khoảng **0,707 V**.
 
-Các thuật ngữ trong Hình 1 được giải thích như sau:
+Các thuật ngữ trong Hình PL.2.1 được giải thích như sau:
 
 - **Frequency Response — đáp ứng tần số:** Cho biết bộ lọc làm thay đổi biên độ và pha ra sao ở từng tần số. Trong hình, đường cong màu xanh dương đậm ở đồ thị thứ nhất cho biết: tại mỗi tần số đầu vào, tín hiệu bị suy giảm bao nhiêu dB sau khi qua bộ lọc.
 - **Pass Band — dải thông:** Vùng tần số được cho qua với mức suy giảm nhỏ; ở tần số thấp hơn nhiều so với $f_c$, $K_1\approx1$ và độ lợi gần 0 dB.
@@ -64,7 +126,7 @@ Các thuật ngữ trong Hình 1 được giải thích như sau:
 - **Slope — độ dốc:** Mức thay đổi độ lợi trên đồ thị khi tần số tăng. Với một tầng RC, ở vùng cao tần, độ dốc tiến tới −20 dB/decade.
 - **Decade — khoảng tăng tần số gấp 10:** −20 dB/decade nghĩa là khi tần số tăng 10 lần trong vùng cao tần, độ lợi giảm thêm khoảng 20 dB, tương ứng tỷ số biên độ giảm còn khoảng 1/10. [6], [10]
 
-## 1.3. Đồ thị thứ hai — Pha
+### 1.3. Đồ thị thứ hai — Pha
 
 Đồ thị thứ hai biểu diễn **độ lệch pha theo tần số**: trục ngang là Frequency (Hz), trục đứng là Phase Shift (độ). Với tín hiệu sin, **trễ pha** nghĩa là đỉnh sóng đầu ra xuất hiện muộn hơn đỉnh sóng đầu vào.
 
@@ -90,13 +152,13 @@ Các mốc trên đường cong:
 
 Với sóng sin có chu kỳ $T=1/f$, thời gian trễ tương ứng là $\Delta t=(|\varphi|/360^\circ)T$ [10].
 
-# 2. Bộ lọc thông thấp hai tầng
+## 2. Bộ lọc thông thấp hai tầng
 
-## 2.1. Sơ đồ và ký hiệu
+### 2.1. Sơ đồ và ký hiệu
 
-![Sơ đồ mạch bộ lọc thông thấp hai tầng](hinh_minh_hoa/02_so_do_mach_loc_RC_hai_tang.png)
+![Sơ đồ mạch bộ lọc thông thấp hai tầng](hinh_phu_luc/02_so_do_mach_loc_RC_hai_tang.png)
 
-*Hình 2. Sơ đồ mạch bộ lọc thông thấp hai tầng.*
+*Hình PL.2.2. Sơ đồ mạch bộ lọc thông thấp hai tầng.*
 
 Mạch gồm **tầng R₁–C₁ nối trực tiếp với tầng R₂–C₂** tại nút X. Điện áp đầu ra lấy trên tụ C₂.
 
@@ -110,7 +172,7 @@ Xét **$R_1=R_2=R$, $C_1=C_2=C$**, bỏ qua trở kháng nguồn và tải ngoà
 
 Mục tiêu là tìm **hàm truyền $H_2(s)=V_o(s)/V_i(s)$**, rồi tính tỷ số biên độ và tần số cắt. ==Dùng biến đổi Laplace để chuyển phương trình có đạo hàm thành phương trình đại số [5]==. Ký hiệu $s=\sigma+j\omega$ là biến tần số phức; $j^2=-1$, $\omega$ là tần số góc. Các điện áp, dòng điện viết hoa bên dưới thuộc miền Laplace, thường lược đối số $(s)$ cho gọn.
 
-## 2.2. Hàm truyền một tầng không tải
+### 2.2. Hàm truyền một tầng không tải
 
 **Quan hệ dòng–áp trong miền Laplace**
 
@@ -155,13 +217,13 @@ $$
 
 Khi nối thêm tầng hai, điều kiện không tải của tầng một không còn đúng; mục 2.3 giải thích ảnh hưởng này.
 
-## 2.3. Ảnh hưởng tải khi nối hai tầng
+### 2.3. Ảnh hưởng tải khi nối hai tầng
 
-![Sơ đồ hai tầng RC nối trực tiếp và hàm truyền toàn mạch](hinh_minh_hoa/03_ham_truyen_hai_tang_RC_noi_truc_tiep.png)
+![Sơ đồ hai tầng RC nối trực tiếp và hàm truyền toàn mạch](hinh_phu_luc/03_ham_truyen_hai_tang_RC_noi_truc_tiep.png)
 
-*Hình 3. So sánh cách tính bỏ qua tải (×) và có xét tải giữa hai tầng (✓).*
+*Hình PL.2.3. So sánh cách tính bỏ qua tải (×) và có xét tải giữa hai tầng (✓).*
 
-Hàm truyền một tầng ở (8) áp dụng khi đầu ra không tải. Khi nối hai tầng như Hình 2, dòng qua R₁ chia sang **C₁ và nhánh R₂–C₂**. R₁ cấp dòng cho cả hai nhánh nên điện áp tại X khác khi tầng một đứng riêng [2]. Vì vậy, phép nhân hai hàm truyền một tầng không tải dưới đây cho kết quả sai:
+Hàm truyền một tầng ở (8) áp dụng khi đầu ra không tải. Khi nối hai tầng như Hình PL.2.2, dòng qua R₁ chia sang **C₁ và nhánh R₂–C₂**. R₁ cấp dòng cho cả hai nhánh nên điện áp tại X khác khi tầng một đứng riêng [2]. Vì vậy, phép nhân hai hàm truyền một tầng không tải dưới đây cho kết quả sai:
 
 $$
 \frac{1}{1+sRC}\times\frac{1}{1+sRC}
@@ -178,7 +240,7 @@ $$
 
 Tỷ số $V_X/V_i$ ở (8) thuộc **tầng một đứng riêng, không tải**. Khi nối tầng hai, tải làm tỷ số này thay đổi. Mục 2.4 tính trực tiếp $V_o/V_i$ cho cả mạch và xác định hai tỷ số thực tế $V_X/V_i$, $V_o/V_X$ trong (19).
 
-## 2.4. Hàm truyền của hai tầng nối trực tiếp
+### 2.4. Hàm truyền của hai tầng nối trực tiếp
 
 **Phương trình tại hai nút của mạch nối trực tiếp**
 
@@ -243,7 +305,7 @@ $$
 \tag{17}
 $$
 
-Trong đó, **$H_2(s)$ là hàm truyền của cả hai tầng**, gồm tác động lên biên độ và pha. Công thức (17) tương ứng dấu ✓ trong Hình 3.
+Trong đó, **$H_2(s)$ là hàm truyền của cả hai tầng**, gồm tác động lên biên độ và pha. Công thức (17) tương ứng dấu ✓ trong Hình PL.2.3.
 
 **Cơ sở đối chiếu:** Hàm truyền tổng quát của mạch RC hai tầng nối trực tiếp, viết từ tham số của TI SPRAA88A, mục 4.2, phương trình (9), (11), Hình 6, là [6]:
 
@@ -265,7 +327,7 @@ $$
 
 Nhân hai tỷ số trong (19) thu lại (17). Kết quả cho thấy phép tính (9) sai do bỏ qua tải tầng hai khi tính tỷ số từ đầu vào đến X.
 
-## 2.5. Tỷ số biên độ và tần số cắt
+### 2.5. Tỷ số biên độ và tần số cắt
 
 **Tính biên độ tại một tần số**
 
@@ -407,7 +469,7 @@ $$
 
 Với linh kiện danh định, **tần số cắt tính được của cả hai tầng nối trực tiếp là 5,96 kHz**, còn một tầng đứng riêng là 15,915 kHz.
 
-# 3. Vai trò của bộ lọc thông thấp trong đồ án
+## 3. Vai trò của bộ lọc thông thấp trong đồ án
 
 Đồ án dùng bộ lọc thông thấp ở cả hai đường đo:
 
@@ -416,7 +478,7 @@ Với linh kiện danh định, **tần số cắt tính được của cả hai
 
 Bộ lọc giảm nhiễu cao tần trước ADC, đồng thời cũng làm suy giảm một phần tín hiệu cần đo. Nhóm chọn R, C và số tầng theo yêu cầu của mỗi đường đo [1], [6].
 
-## 3.1. Suy giảm theo tần số của mạng R6–C15
+### 3.1. Suy giảm theo tần số của mạng R6–C15
 
 Đặt $R_f=R6$, $C_f=C15$. **Dung kháng** là mức cản trở dòng điện xoay chiều của tụ, đơn vị Ω. Với tụ lý tưởng:
 
@@ -484,23 +546,23 @@ Theo (39), (40), thành phần 10 kHz còn **99,8%**, còn thành phần 1 MHz c
 
 Nhóm chọn **R6 = 10 kΩ** để mỗi 1 µA dòng quang tạo mức tăng khoảng 10 mV theo (36). **C15 = 100 pF** hỗ trợ bù pha, hạn chế dao động [11], [13], đồng thời cho hằng số thời gian **1 µs** để hạn chế làm chậm xung. Mốc **159 kHz** mô tả đặc tính lọc của riêng mạng R6–C15 trong mô hình TIA lý tưởng.
 
-## 3.2. Ảnh hưởng của bộ lọc đến biên độ và hình dạng xung
+### 3.2. Ảnh hưởng của bộ lọc đến biên độ và hình dạng xung
 
-Hình 4 theo dõi **cùng một xung** tại ba vị trí: dòng qua cảm biến → điện áp đầu ra TIA → điện áp sau hai tầng RC. Mạch dùng R6 = 10 kΩ, C15 = 100 pF và hai tầng 1 kΩ/10 nF. Xung 10 µA/10 µs là giả định để tính minh họa.
+Hình PL.2.4 theo dõi **cùng một xung** tại ba vị trí: dòng qua cảm biến → điện áp đầu ra TIA → điện áp sau hai tầng RC. Mạch dùng R6 = 10 kΩ, C15 = 100 pF và hai tầng 1 kΩ/10 nF. Xung 10 µA/10 µs là giả định để tính minh họa.
 
 >  ==Phần này sau đo thì lấy ảnh chụp thực nghiệm thực tế điền vào
 
-![Dòng quang, điện áp trước và sau hai tầng lọc RC](hinh_minh_hoa/06_dap_ung_xung_duong_do_quang.png)
+![Dòng quang, điện áp trước và sau hai tầng lọc RC](hinh_phu_luc/06_dap_ung_xung_duong_do_quang.png)
 
-*Hình 4. Đáp ứng tính toán của đường đo quang, từ hàm truyền (17), (37) và đáp ứng RC [3], [11].*
+*Hình PL.2.4. Đáp ứng tính toán của đường đo quang, từ hàm truyền (17), (37) và đáp ứng RC [3], [11].*
 
-Ở Hình 4b–4c, trục đứng là **mức tăng điện áp so với BIAS 1,65 V**: 0 mV nghĩa là điện áp thực 1,65 V. Hai đồ thị có thang đứng khác nhau.
+Ở Hình PL.2.4b–PL.2.4c, trục đứng là **mức tăng điện áp so với BIAS 1,65 V**: 0 mV nghĩa là điện áp thực 1,65 V. Hai đồ thị có thang đứng khác nhau.
 
-### Dòng quang ban đầu — Hình 4a
+#### Dòng quang ban đầu — Hình PL.2.4a
 
 Dòng quang là **dòng điện một chiều dạng xung**, đi qua D1 (BPW34) từ nút chân 2 (−) U4A xuống GND, không đổi chiều [11]. Trong ví dụ, dòng giữ mức **DC 10 µA trong 10 µs** rồi về 0, nên đồ thị có dạng chữ nhật. Chọn 10 µA để khi qua R6 = 10 kΩ, mức tăng điện áp nếu duy trì đủ lâu là **100 mV**; chọn 10 µs bằng hằng số thời gian của mỗi tầng RC sau TIA để quan sát tác dụng lọc.
 
-### Điện áp trước hai tầng RC — Hình 4b
+#### Điện áp trước hai tầng RC — Hình PL.2.4b
 
 Điện áp tại **chân 1 U4A** thay đổi theo diễn biến sau. Trong mô hình TIA lý tưởng, chân 2 được giữ gần BIAS 1,65 V [11]:
 
@@ -508,9 +570,9 @@ Dòng quang là **dòng điện một chiều dạng xung**, đi qua D1 (BPW34) 
 - **Dòng quang xuất hiện:** Đầu ra cấp dòng bù qua R6 và C15. Điện áp trên tụ không thể đổi tức thời nên đầu ra tăng dần. Khi điện áp tăng, dòng qua R6 tăng, phần dòng nạp C15 giảm, khiến điện áp **ban đầu tăng nhanh, sau tăng chậm dần**. Vì tốc độ tăng thay đổi nên cạnh lên là đường congg [3].
 - **Dòng quang kết thúc tại 10 µs:** C15 xả qua R6; điện áp đầu ra **ban đầu giảm nhanh, sau giảm chậm dần** về BIAS, tạo cạnh xuống cong [3].
 
-Với hằng số thời gian **1 µs**, mức tăng đạt khoảng **63,2 mV sau 1 µs**, **95,0 mV sau 3 µs** và gần **100 mV tại 10 µs**. Do đó, Hình 4b có hai cạnh cong nhưng vẫn giữ được phần đỉnh gần phẳng trước khi xung kết thúc.
+Với hằng số thời gian **1 µs**, mức tăng đạt khoảng **63,2 mV sau 1 µs**, **95,0 mV sau 3 µs** và gần **100 mV tại 10 µs**. Do đó, Hình PL.2.4b có hai cạnh cong nhưng vẫn giữ được phần đỉnh gần phẳng trước khi xung kết thúc.
 
-**Lý do lọc sau TIA:** Trong Hình 4b, xung dòng kéo dài **10 µs**, còn điện áp TIA chỉ cần **3 µs để đạt khoảng 95% mức tăng cuối cùng**; khi dòng ngừng, điện áp cũng giảm nhanh về BIAS. Như vậy, TIA chuyển được sự xuất hiện và kết thúc của xung dòng thành thay đổi điện áp trong thời gian ngắn. Tuy nhiên, đầu ra TIA còn có thể chứa nhiễu cao tần được khuếch đại [13]. Nhóm dùng **hai tầng 1 kΩ/10 nF** để giảm nhiễu mạnh hơn một tầng cùng R, C, đồng thời dùng tụ nhỏ nhằm hạn chế làm chậm xung điện áp này.
+**Lý do lọc sau TIA:** Trong Hình PL.2.4b, xung dòng kéo dài **10 µs**, còn điện áp TIA chỉ cần **3 µs để đạt khoảng 95% mức tăng cuối cùng**; khi dòng ngừng, điện áp cũng giảm nhanh về BIAS. Như vậy, TIA chuyển được sự xuất hiện và kết thúc của xung dòng thành thay đổi điện áp trong thời gian ngắn. Tuy nhiên, đầu ra TIA còn có thể chứa nhiễu cao tần được khuếch đại [13]. Nhóm dùng **hai tầng 1 kΩ/10 nF** để giảm nhiễu mạnh hơn một tầng cùng R, C, đồng thời dùng tụ nhỏ nhằm hạn chế làm chậm xung điện áp này.
 
 Công thức nạp RC gốc là $V_C(t)=V(1-e^{-t/(RC)})$, phương trình (3) trong [3]. Áp dụng cho TIA (37):
 
@@ -522,7 +584,7 @@ $$
 
 Trong đó, **$\Delta V_{\mathrm{TIA}}$** là mức tăng điện áp tại chân 1 U4A; **$I_{\mathrm{ph}}$** là dòng quang; **$t$** tính từ lúc xung bắt đầu, **$T$** là độ rộng xung; $R_f=R6$, $C_f=C15$. $t$ và $\tau_f$ dùng cùng đơn vị; $e\approx2{,}718$. Thay số ở cuối xung: $100(1-e^{-10/1})\approx99{,}995$ mV.
 
-### Điện áp sau hai tầng RC — Hình 4c
+#### Điện áp sau hai tầng RC — Hình PL.2.4c
 
 Tín hiệu từ chân 1 U4A đi qua R11/C17 và R12/C18 rồi đến **PA1, đầu vào đo ánh sáng của vi điều khiển (ADC_LIGHT)**. Hai tầng làm dạng xung thay đổi theo ba bước:
 
@@ -545,7 +607,7 @@ $$
 
 **Lý do chọn hai tầng:** Hai tầng giảm nhiễu cao tần mạnh hơn một tầng, giúp hạn chế nhận nhầm nhiễu thành xung sáng [13]. Tại 100 kHz, biên độ còn **2,33%**, so với **15,7%** của một tầng cùng R, C theo (1), (22). Phép đo đồng thời tại chân 1 U4A và PA1 cho biết mức giảm nhiễu, mức giảm đỉnh và sự kéo dài đuôi xung do bộ lọc.
 
-## 3.3. Bộ lọc một tầng của khối dòng
+### 3.3. Bộ lọc một tầng của khối dòng
 
 Khối dòng dùng **R3 = 1 kΩ** nối tiếp tín hiệu và **C12 = 100 nF** từ đầu ra lọc xuống GND, rồi đưa điện áp đến PA0 (ADC_CURRENT). Thành phần chính là **50/60 Hz**; các sóng hài ở bội số của chúng thể hiện dạng sóng méo.
 
@@ -568,7 +630,7 @@ $$
 
 Với hai tầng nối trực tiếp cùng 1 kΩ/100 nF, (22) cho **76,7%** tại 500 Hz, thấp hơn **95,4%** của một tầng. Nhóm giữ một tầng để hạn chế suy giảm sóng hài, trong khi vẫn giảm cao tần: tại 10 kHz chỉ còn **15,7%** theo (1) [2], [6].
 
-## 3.4. Bộ lọc thông thấp hai tầng trong khối quang
+### 3.4. Bộ lọc thông thấp hai tầng trong khối quang
 
 Sau TIA, **R11/C17 và R12/C18**, mỗi tầng **1 kΩ/10 nF**, nối trực tiếp trước PA1, đầu vào đo ánh sáng của vi điều khiển (ADC_LIGHT). Tần số cắt cả hai tầng là **5,96 kHz** theo (34), khác mốc 159 kHz của riêng R6–C15.
 
@@ -592,7 +654,7 @@ Với nhiễu sin giả định 100 mV ở 100 kHz, biên độ tính được c
 
 Nhóm chọn **hai tầng để tăng suy giảm cao tần**, kết hợp **tụ 10 nF để hạn chế làm chậm xung**: tần số cắt cả bộ lọc là 5,96 kHz, giữ 98,6% biên độ tại 1 kHz nhưng chỉ giữ 2,33% tại 100 kHz. Sự suy giảm các thành phần cao tần cũng làm đỉnh xung thấp hơn, sườn chậm hơn và đuôi kéo dài như mục 3.2 [2], [6], [10].
 
-## 3.5. So sánh bộ lọc quang và dòng
+### 3.5. So sánh bộ lọc quang và dòng
 
 | Nội dung | Khối dòng | Khối quang |
 |---|---|---|
@@ -606,7 +668,7 @@ Nhóm chọn **hai tầng để tăng suy giảm cao tần**, kết hợp **tụ
 
 Phép đo **trước và sau lọc trên nguyên mạch hai tầng đã lắp** xác định mức giảm đỉnh, độ trễ vượt ngưỡng và phần đuôi xung. Ba kết quả này là cơ sở đặt ngưỡng phát hiện và đánh giá khả năng phân biệt hai xung gần nhau.
 
-# Tài liệu tham khảo
+## Tài liệu tham khảo
 
 [1] Analog Devices, [A Beginner’s Guide to Filter Topologies](https://www.analog.com/en/resources/technical-articles/a-beginners-guide-to-filter-topologies.html). Công thức tần số cắt và độ dốc suy giảm của bộ lọc RC một tầng.
 
@@ -633,3 +695,168 @@ Phép đo **trước và sau lọc trên nguyên mạch hai tầng đã lắp** 
 [12] Vishay Semiconductors, [BPW34, BPW34S — Silicon PIN Photodiode](https://www.vishay.com/docs/81521/bpw34.pdf), bảng “Basic Characteristics”, thông số “Diode capacitance”. Căn cứ điện dung điển hình 70 pF tại VR = 0 V và 25 pF tại VR = 3 V, với tần số thử 1 MHz.
 
 [13] Luis Orozco, Analog Devices, [Optimizing Precision Photodiode Sensor Circuit Design](https://www.analog.com/en/resources/technical-articles/optimizing-precision-photodiode-sensor-circuit-design.html), mục “AC Considerations”. Quan hệ giữa điện dung đầu vào, tụ hồi tiếp, băng thông và nhiễu TIA; không xác nhận riêng giá trị C15 = 100 pF của đồ án.
+
+<a id="phu-luc-3"></a>
+
+# Phụ lục 3. Điện áp BIAS
+
+## 1. Khái niệm và tác dụng của điện áp BIAS
+
+**Điện áp BIAS** là mức điện áp một chiều (DC) dùng để đặt điểm làm việc của mạch. Trong mạch đo tín hiệu xoay chiều, BIAS tạo mức nền để tín hiệu nằm trong dải điện áp đầu vào cho phép [1], [2]:
+
+$$
+v_{\mathrm{đo}}(t)=V_{\mathrm{BIAS}}+v_{\mathrm{tín\ hiệu}}(t)
+$$
+
+Sau khi cộng BIAS, tín hiệu dao động quanh mức nền mới, còn **biên độ và hình dạng sóng giữ nguyên**.
+
+## 2. Ảnh hưởng của BIAS đến dạng sóng
+
+![Tín hiệu xoay chiều trước và sau khi cộng điện áp nền DC](hinh_phu_luc/04_tin_hieu_AC_truoc_va_sau_BIAS.png)
+
+*Hình PL.3.1. Ví dụ tín hiệu AC trước và sau khi cộng DC bias [2, trang 13].*
+
+**Trong hình này, DC bias và DC offset cùng chỉ mức nền DC 2 V được cộng vào tín hiệu**, nên có thể hiểu tương đương [2]. “Bias” nhấn mạnh điện áp dùng để đặt điểm làm việc của mạch; “offset” nhấn mạnh mức lệch của tín hiệu so với 0 V. Vì vậy, “AC signal with DC offset” là tín hiệu AC có thêm mức nền DC, còn biên độ sóng giữ nguyên [1], [2].
+
+Trong Hình PL.3.1, tín hiệu ban đầu từ **−1 đến +1 V**. Sau khi cộng BIAS = 2 V, tín hiệu từ **1 đến 3 V**. Với $V_H$, $V_L$ là điện áp lớn nhất và nhỏ nhất, biên độ $A$ được tính bằng:
+
+$$
+A=\frac{V_H-V_L}{2};\qquad
+A_{\mathrm{trước}}=\frac{1-(-1)}{2}=1\,\mathrm{V};\qquad
+A_{\mathrm{sau}}=\frac{3-1}{2}=1\,\mathrm{V}
+$$
+
+Như vậy, **biên độ vẫn là 1 V, điện áp đỉnh–đỉnh vẫn là 2 V**. Sóng dưới trông thấp hơn vì trục đứng trải từ 0 đến 3 V, còn đồ thị trên chỉ trải từ −1 đến +1 V. Sự khác biệt nằm ở thang hiển thị, không phải biên độ tín hiệu.
+
+*Trục ngang trong ảnh ghi “Frequency [Hz]” chưa phù hợp với hình minh họa dạng sóng; không dùng nhãn này để suy tần số tín hiệu.*
+
+## 3. Lựa chọn và tạo điện áp BIAS
+
+**Nhóm lựa chọn đặt BIAS ở giữa dải đo dựa trên tính toán khoảng dao động của tín hiệu và hướng dẫn thiết kế mạch nguồn đơn trong AN-581 của Analog Devices** [1]. Để tín hiệu có cùng khoảng dao động về hai phía, đặt $V_{\mathrm{BIAS}}-V_{\min}=V_{\max}-V_{\mathrm{BIAS}}$; giải phương trình này thu được công thức bên dưới. Nhóm sử dụng cầu chia áp kết hợp bộ đệm để tạo mức nền, dựa trên nguyên lý chia áp [2] và cấu hình bộ đệm op-amp [3].
+
+Để tín hiệu đối xứng có khoảng dao động bằng nhau ở hai phía, chọn BIAS tại giữa dải điện áp sử dụng được [1]:
+
+$$
+V_{\mathrm{BIAS}}=\frac{V_{\min}+V_{\max}}{2}
+$$
+
+Ví dụ, dải 0–3,3 V cho $V_{\mathrm{BIAS}}=(0+3{,}3)/2=1{,}65$ V. Biên độ tín hiệu phải được giới hạn để điện áp sau khi cộng nền không vượt dải này.
+
+Mức nền có thể được tạo bằng cầu chia áp: R1 nối từ nguồn đến điểm giữa, R2 nối từ điểm giữa xuống GND. Khi chưa có tải [2]:
+
+$$
+V_M=V_{\mathrm{CC}}\frac{R2}{R1+R2}
+$$
+
+Với R1 = R2, mức nền bằng nửa nguồn. Nếu tải làm sụt điện áp cầu chia, dùng **bộ đệm op-amp** để hạn chế ảnh hưởng của tải [3]; tụ lọc giúp giảm nhiễu nguồn tại mức nền [1]. Mức nền ổn định giúp giảm sai lệch khi đo và khi trừ BIAS khỏi kết quả.
+
+**Tài liệu tham khảo**
+
+[1] Charles Kitchin, Analog Devices, [AN-581: Biasing and Decoupling Op Amps in Single Supply Applications](https://www.analog.com/en/resources/app-notes/an-581.html). Đặt điểm làm việc giữa nguồn và lọc nhiễu mức nền.
+
+[2] Anyes Taffard, University of California, Irvine, [Voltage Divider, Capacitor, RC Circuits](https://cpb-us-e2.wpmucdn.com/sites.uci.edu/dist/b/1759/files/2017/12/Week1_VoltageDivider_Cap_RC.pdf), trang 2–3 và 13–14. Cầu chia áp, ảnh hưởng của tải và tín hiệu AC có mức lệch DC.
+
+[3] Microchip, [MCP6001/1R/1U/2/4 — DS20001733L](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf), mục 4.7.1 “Unity Gain Buffer”. Nguyên lý sử dụng op-amp làm bộ đệm.
+
+<a id="phu-luc-4"></a>
+
+# Phụ lục 4. Hồi tiếp âm trong mạch dùng op-amp
+
+## 1. Hồi tiếp âm trong mạch đệm điện áp
+
+Op-amp khuếch đại chênh lệch giữa điện áp chân (+) và chân (−). Trong vùng tuyến tính:
+
+$$
+V_{\mathrm{out}}=A\times(V_+-V_-)
+$$
+
+$V_{\mathrm{out}}$ là điện áp đầu ra; $V_+$ và $V_-$ là điện áp tại chân không đảo và chân đảo; $A$ là hệ số khuếch đại vòng hở (open-loop gain), tức độ lợi khi chưa có hồi tiếp. Ở tần số thấp, độ lợi này có thể đạt cỡ $10^5$–$10^6$ lần, tùy op-amp và điều kiện hoạt động. Ví dụ, MCP6002 có độ lợi DC điển hình **112 dB**, tương ứng $A=10^{112/20}\approx4\times10^5$ lần trong điều kiện thử của hãng [3]. Với độ lợi lớn như vậy, chênh lệch đầu vào nhỏ cũng có thể làm đầu ra bão hòa [1].
+
+**Hồi tiếp âm** được thực hiện bằng cách đưa điện áp đầu ra trở về **đầu vào đảo (−)** để giảm chênh lệch với **đầu vào không đảo (+)** [1]. Cách hoạt động này được minh họa bằng mạch đệm điện áp dưới đây.
+
+![Mạch khuếch đại không đảo và cấu hình bộ đệm điện áp](hinh_phu_luc/05_hoi_tiep_am_mach_dem_op_amp.png)
+
+*Hình PL.4.1. Từ mạch khuếch đại không đảo (trái) đến mạch đệm điện áp (phải). Ảnh do người dùng cung cấp.*
+
+Ở mạch bên trái, R1 đưa điện áp đầu ra về chân (−), còn R2 nối chân này xuống GND. Khi thay R1 bằng dây nối và bỏ nhánh R2, ta được mạch đệm bên phải: đầu ra nối trực tiếp về chân (−), tín hiệu $V_{\mathrm{in}}$ đưa vào chân (+) [2]. Ký hiệu $V_{\mathrm{OUT}}$ trong hình tương ứng với $V_{\mathrm{out}}$ trong công thức.
+
+Trong mạch đệm, $V_-=V_{\mathrm{out}}$. Nếu điện áp chân (−) cao hơn chân (+), đầu ra giảm; nếu thấp hơn, đầu ra tăng. Nhờ hồi tiếp này, khi mạch ổn định và hoạt động tuyến tính, $V_-\approx V_+$ [1]. Thay $V_-=V_{\mathrm{out}}$ vào công thức op-amp:
+
+$$
+V_{\mathrm{out}}=A\times(V_+-V_{\mathrm{out}})
+$$
+
+Thu gọn được:
+
+$$
+\frac{V_{\mathrm{out}}}{V_+}=\frac{A}{1+A}\approx1
+$$
+
+Bộ đệm **giữ điện áp đầu ra gần bằng đầu vào**. Do op-amp có **trở kháng đầu vào rất lớn**, dòng từ nguồn tín hiệu đi vào chân (+) rất nhỏ; với op-amp lý tưởng, dòng này bằng 0 [1]. Dòng cấp cho tải được cung cấp từ đầu ra op-amp trong giới hạn IC, giúp hạn chế tải làm sụt điện áp của nguồn tín hiệu nối vào **chân không đảo (+)** [2].
+
+## 2. Vai trò trong sơ đồ nguyên lý của đồ án
+
+| Kênh                        | Cách hồi tiếp                                    | Tác dụng                                                                   |
+| --------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
+| **U3B — đệm BIAS**          | Chân 7 nối chân 6; chân 5 nhận mức giữa cầu chia | Hạn chế tải làm sụt điện áp cầu chia BIAS, giữ nền gần 1,65 V.             |
+| **U3A — đệm tín hiệu dòng** | Chân 1 nối chân 2; chân 3 nhận tín hiệu          | Hạn chế đường đo phía sau ảnh hưởng tín hiệu đầu vào.                      |
+| **U4B — kênh không dùng**   | Chân 7 nối chân 6; chân 5 nhận BIAS              | Giữ kênh ở trạng thái xác định, hạn chế nhiễu chéo [3].                    |
+| **U4A — TIA quang**         | Điện trở và tụ hồi tiếp từ đầu ra về chân (−)    | Giữ chân (−) gần BIAS; đầu ra thay đổi để bù dòng quang qua mạng hồi tiếp. |
+
+**U4A chuyển dòng quang của BPW34 thành điện áp.** Với cách nối trong đồ án, khi mạch hoạt động tuyến tính, dòng quang càng lớn thì điện áp đầu ra càng cao so với mức BIAS. Điện áp này qua **hai tầng lọc thông thấp** rồi tới **PA1 (ADC_LIGHT)** để bộ ADC trong MCU chuyển thành giá trị số, phục vụ nhận biết thay đổi ánh sáng.
+
+Xem thêm: [Điện áp BIAS](#phu-luc-3).
+
+## 3. Bản chất dòng quang và phân cực Photodiode BPW34 trong mạch TIA
+
+- **Chiều dòng quang:** Ánh sáng hấp thụ tạo ra cặp electron–lỗ trống; điện trường vùng tiếp giáp phân tách hạt mang điện tạo dòng quang $I_{\mathrm{ph}}$ có chiều quy ước từ **cathode (K) sang anode (A)**.
+- **Điều kiện phân cực:** Mạch đo giữ photodiode ở trạng thái không phân cực ($V_K = V_A$) hoặc phân cực ngược ($V_K > V_A$) để tránh dòng dẫn thuận lấn át dòng quang vốn rất nhỏ (mức $\mu\mathrm{A}$). Trong mạch TIA U4A, $V_K \approx 1{,}65\,\mathrm{V}$ và $V_A = 0\,\mathrm{V}$ nên BPW34 luôn phân cực ngược.
+- **Điện dung tiếp giáp:** Cấu trúc bán dẫn PIN của BPW34 có điện dung tiếp giáp điển hình **70 pF** khi không phân cực và **25 pF** khi phân cực ngược 3 V (tại 1 MHz), kết hợp với điện dung ký sinh tạo trễ pha trong vòng hồi tiếp — là lý do cần mắc tụ bù pha C15 = `100 pF` song song R6 = `10 kΩ`.
+
+## Tài liệu tham khảo
+
+[1] Analog Devices, [MT-032: Ideal Voltage Feedback Op Amp](https://www.analog.com/media/en/training-seminars/tutorials/MT-032.pdf). Nguyên lý op-amp và hồi tiếp âm.
+
+[2] Microchip, [Voltage Follower](https://developerhelp.microchip.com/xwiki/bin/view/products/amplifiers-linear/operational-amplifier-ics/introduction/basic-configurations/closed-loop/voltage-follower/). Nguyên lý bộ đệm điện áp và quan hệ với cấu hình khuếch đại không đảo.
+
+[3] Microchip, [MCP6001/1R/1U/2/4 — DS20001733L](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf), mục 4.5 và 4.7.1. Kênh không dùng và cấu hình đệm.
+
+<a id="phu-luc-5"></a>
+
+# Phụ lục 5. So sánh các loại tụ điện SMD phổ biến
+
+| Đặc tính / Thông số                          | Tụ gốm (MLCC) <br><img src="hinh_phu_luc/09_tu_gom_smd.png" alt="Tụ gốm SMD" height="90"> [1]                   | Tụ hóa nhôm <br><img src="hinh_phu_luc/12_tu_hoa_nhom_smd.png" alt="Tụ hóa nhôm SMD" height="90"> [2]                      | Tụ tantalum <br><img src="hinh_phu_luc/07_tantalum_smd.png" alt="Tụ tantalum SMD" height="90"> [3]                                   |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dải điện dung**                            | **Nhỏ đến trung bình**, từ cỡ pF đến hàng chục µF. Có nhiều trị số nhỏ để lọc và xử lý tín hiệu. [1], [4], [9]   | **Lớn**, từ cỡ µF đến hàng nghìn µF. Phù hợp khi cần nhiều điện dung để giữ điện áp nguồn. [2], [5]                         | **Trung bình đến lớn**, từ dưới 1 µF đến hàng trăm µF. Cho điện dung lớn trong vỏ nhỏ hơn tụ hóa nhôm cùng trị số. [3], [9]           |
+| **Dải điện áp**                              | **Rộng**. Có cả loại vài vôn cho mạch điện áp thấp và loại hàng trăm vôn trở lên. [1], [9]                       | **Rộng**. Có loại vài vôn cho đầu ra nguồn và loại hàng trăm vôn cho mạch nguồn điện áp cao. [2], [10]                      | **Hẹp hơn**, chủ yếu từ vài vôn đến vài chục vôn. Thường dùng ở các đường nguồn DC điện áp thấp. [3], [9]                             |
+| **Độ ổn định nhiệt độ**                      | Có loại giữ điện dung rất ổn định. Các loại ưu tiên điện dung lớn thường biến thiên theo nhiệt độ nhiều hơn. [4] | **Kém hơn khi làm việc ở nhiệt độ thấp**. Chất điện phân dẫn điện kém đi, làm giảm điện dung và tăng trở kháng. [5], [9]    | **Ổn định hơn tụ hóa nhôm thông dụng**, nhất là ở nhiệt độ thấp, nhờ dùng chất điện phân rắn. [9]                                     |
+| **Điện trở ESR** <br> (Tương đương nối tiếp) | **Rất thấp** trong so sánh điển hình, phù hợp lọc cao tần. [6], [9]                                              | **Thường cao hơn** hai loại còn lại, đặc biệt ở nhiệt độ thấp. Có các dòng ESR thấp chuyên dùng cho bộ nguồn. [2], [5], [9] | **Thường ở giữa** tụ gốm và tụ hóa nhôm thông dụng, với ESR ít thay đổi theo nhiệt độ hơn tụ hóa nhôm. [9]                            |
+| **Chịu dòng gợn sóng**                       | **Hiệu quả ở tần số cao**. ESR thấp giúp tụ ít nóng lên ở cùng mức dòng gợn. [6], [7]                            | **Phù hợp lọc gợn nguồn có dòng lớn**, nhất là ở tần số thấp. Dòng gợn cao làm tăng nhiệt và rút ngắn tuổi thọ. [2], [5]    | **Có giới hạn về nhiệt và dòng xung**. ESR cao hơn tụ gốm làm tụ tỏa nhiều nhiệt hơn ở cùng dòng gợn. [3], [9]                        |
+| **Phân cực**                                 | **Không phân cực**. Có thể lắp theo cả hai chiều. [9]                                                            | **Có phân cực** ở loại thông dụng. Vạch mang dấu “−” thường chỉ **cực âm**. [2], [5]                                        | **Có phân cực**. Vạch trên vỏ tụ tantalum rắn dạng khối thường chỉ **cực dương (+)**. [3]                                             |
+| **Tuổi thọ & Độ tin cậy**                    | Điện môi rắn bền khi vận hành trong định mức. Rủi ro đặc trưng là nứt thân gốm do uốn PCB. [8], [9]              | Chất điện phân lỏng hao hụt theo thời gian, làm giảm điện dung và tăng ESR. Nhiệt độ cao làm tụ lão hóa nhanh hơn. [5], [9] | Chất điện phân rắn tránh cơ chế khô dung dịch của tụ hóa nhôm. Tụ nhạy với quá áp, điện áp ngược và dòng xung khi cấp nguồn. [3], [9] |
+| **Giá thành**                                | **Thường thấp với các trị số nhỏ và phổ thông**, phù hợp khi cần nhiều tụ lọc sát IC. [9]                        | **Kinh tế khi cần điện dung lớn** để lọc nguồn hoặc dự trữ điện tích. [9]                                                   | **Thường cao hơn tụ gốm và tụ hóa nhôm phổ thông**. Ưu điểm là điện dung tương đối lớn trong kích thước nhỏ. [9]                      |
+| **Ứng dụng**                                 | Lọc nguồn sát chân IC, lọc nhiễu cao tần, ghép tín hiệu và làm tụ trong mạch cộng hưởng. [4], [6]                | San phẳng điện áp sau chỉnh lưu, lọc gợn ở đầu vào và đầu ra bộ nguồn, dự trữ điện tích cho tải. [2], [5]                   | Lọc và dự trữ điện tích trên nguồn DC ở nơi cần tụ SMD nhỏ gọn nhưng vẫn cần điện dung tương đối lớn. [3], [9]                        |
+
+*Bảng PL.5.1. So sánh tụ gốm, tụ hóa nhôm và tụ tantalum dạng SMD.*
+
+### Tài liệu tham khảo
+
+[1] Vishay, [VJ Commercial Series](https://www.vishay.com/docs/45199/vjcommercialseries.pdf), trang 1–2.
+
+[2] Vishay, [142 CVZ — Aluminum Electrolytic Capacitors SMD](https://www.vishay.com/docs/28577/142cvz.pdf), trang 1, 5–6.
+
+[3] Vishay, [293D — Solid Tantalum Surface Mount Chip Capacitors](https://www.vishay.com/docs/40002/293d.pdf), trang 1, 3–11.
+
+[4] Murata, [Đặc tính và ứng dụng của các nhóm điện môi gốm](https://www.murata.com/en-eu/support/faqs/capacitor/ceramiccapacitor/char/0017).
+
+[5] Nichicon, [General Descriptions of Aluminum Electrolytic Capacitors](https://www.nichicon.co.jp/english/products/pdf/aluminum-e.pdf).
+
+[6] Analog Devices, [MT-101: Decoupling Techniques](https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf#page=4).
+
+[7] Murata, [Dòng gợn cho phép đối với tụ gốm](https://www.murata.com/en-global/support/faqs/capacitor/ceramiccapacitor/char/0001).
+
+[8] Murata, [Nứt tụ gốm đa lớp do uốn PCB](https://article.murata.com/en-eu/article/layout-helps-prevent-chip-mlcc-from-cracking).
+
+[9] Texas Instruments, [So sánh tụ gốm, tụ hóa nhôm và tụ tantalum rắn — SLVA759](https://www.ti.com/lit/an/slva759/slva759.pdf#page=3), mục 2.1–2.4 và Bảng 1.
+
+[10] Nichicon, [Danh mục tụ hóa nhôm SMD điện áp cao](https://www.nichicon.co.jp/english/_assets/images/products/catalog/corporate/digital/e-chip.pdf#page=49).
