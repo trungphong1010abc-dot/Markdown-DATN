@@ -1,4 +1,3 @@
-
 # Phụ lục 1. Dòng điện hiệu dụng RMS
 
 ## 1. Khái niệm

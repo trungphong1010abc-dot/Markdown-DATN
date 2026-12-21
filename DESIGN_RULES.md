@@ -1,4 +1,4 @@
-# Quy tắc ưu tiên
+﻿# Quy tắc ưu tiên
 
 - **Giải thích thiết kế bằng câu khẳng định, nêu thẳng lý do chọn và tác dụng trong mạch.** Áp dụng cho toàn bộ tài liệu module và PCB. Không chèn câu phủ định hoặc tự bình luận về mức độ chứng minh như “chưa phải yêu cầu tốc độ”, “không phải căn cứ lựa chọn”, “chỉ là khả năng cấu hình” vào đoạn giải thích. Viết rõ linh kiện đáp ứng yêu cầu nào, thông số hoặc phép tính dẫn đến tác dụng gì và tác dụng đó phục vụ hệ thống ra sao. Khi kết luận phụ thuộc điều kiện, nêu trực tiếp điều kiện bằng cấu trúc “Với… thì…”. Chỉ trình bày kết luận có căn cứ; nội dung thiếu căn cứ xử lý theo quy tắc tính chính xác bên dưới.
 
@@ -46,11 +46,12 @@ Khi viết yêu cầu, đồng thời xác định cách xác nhận. Khi viết
 - Một node ở giai đoạn thử module: Blue Pill STM32F103, CT, BPW34, hai MCP6002 và module MAX13487E. Node phát qua PA9 → RXD/DI; module tự chuyển chiều, PB0 và TXD/RO để hở trong bài thử chỉ phát.
 - PCB node dùng cấu hình trong BOM/schematic hiện hành; không tự đổi mã, giá trị, chân hoặc footprint.
 - **Tên phần cứng của đồ án:** Ghi đầy đủ **STM32F103C8T6** khi nói về vi điều khiển trên Node và **ESP32 DevKit V1** khi nói về bo Gateway. Dùng thống nhất các tên này trong nội dung, tiêu đề, bảng, chú thích và nhãn sơ đồ. Khi nói về họ vi điều khiển hoặc tên tài liệu tham khảo, giữ tên của họ hoặc tên tài liệu gốc. Khi sửa tên bo, đối chiếu bo thực và tài liệu đúng phiên bản trước khi ghi biến thể mô-đun và đặc tính phần cứng.
-- Bài thử module chỉ dùng node → USB–RS485 CH340 → laptop, giữ đủ bốn trường hợp và sáu cột CSV. Cấu hình gateway của hệ thống PCB giữ nguyên ESP32 DevKit V1 và module MAX13487E.
+- Bài thử module chỉ dùng node → USB–RS485 CH340 → laptop, giữ đủ bốn trường hợp và sáu cột CSV.
+- **Gateway của hệ thống PCB dùng bo ESP32 DevKit V1 và module RS-485 MAX3485, theo xác nhận của người dùng.** Kết nối UART2 và chân điều khiển chiều GPIO21 theo Hình 3.7 của Chương 3.
 - Node dùng adapter 5 V riêng; gateway lấy nguồn USB laptop.
 - Trong hệ thống PCB, node–gateway dùng RS485; gateway–laptop dùng USB. Trong bài thử module, USB–RS485 nhận trực tiếp từ node. Không tự bổ sung LoRa, pin, cloud hoặc chức năng ngắt điện.
 - **Cáp RS485 RBTF 2P22L2 có trở kháng đặc trưng 120 Ω, đã chốt theo xác nhận của người dùng.** Dùng giá trị này khi giải thích lựa chọn điện trở kết thúc đường truyền. Nguồn chốt thông số cáp là người dùng; không gọi là kết quả đo hoặc thông số đã kiểm chứng từ datasheet hãng. Cơ sở nguyên tắc kết thúc đường truyền là Texas Instruments, *The RS-485 Design Guide — SLLA272D*, mục 6 “Bus Termination and Stub Length”.
-- Mạch thực của module MAX13487E chưa được xác nhận; không đoán header hoặc mặc định mức UART tương thích ESP32.
+- Mạch thực của module MAX13487E dùng trong bài thử Node chưa được xác nhận. Không suy ra chân đầu nối hoặc mức logic UART từ ảnh.
 
 # Lưu trữ phụ lục
 
@@ -62,7 +63,7 @@ Khi viết yêu cầu, đồng thời xác định cách xác nhận. Khi viết
 
 - **Viết phần giải thích nguyên lý trong báo cáo theo đường đi của tín hiệu.** Mở đầu bằng tín hiệu đầu vào và yêu cầu cụ thể của khối nhận. Sau đó trình bày các bước theo thứ tự trong mạch. Mỗi bước nêu linh kiện hoặc khối làm gì, tín hiệu thay đổi ra sao và kết quả đó dẫn đến bước kế tiếp như thế nào.
 - Đặt công thức ngay sau thao tác mà nó mô tả. Sau công thức, dùng lời ngắn gọn để người đọc hình dung tín hiệu trước và sau khi xử lý. Nêu mốc tham chiếu, giá trị và đơn vị khi chúng giúp hiểu nguyên lý. Nếu kết quả phụ thuộc vào biên độ hoặc dải đo, nói rõ điều kiện ngay tại chỗ.
-- Dùng mục 2.2.1.3 trong [Chương 2 Cơ sở lý thuyết.md](<Báo cáo đồ án tốt nghiệp/Chương 2 Cơ sở lý thuyết.md>) làm mẫu. Đoạn mở đầu nêu dải ADC 0–3,3 V so với GND. Bước điện trở gánh giải thích cách đổi dòng thứ cấp thành điện áp xoay chiều. Bước DC Bias giải thích vì sao dạng sóng chuyển từ quanh 0 V sang quanh 1,65 V và ADC đọc được cả hai nửa chu kỳ khi cả hai đỉnh nằm trong dải đo. Với đoạn chỉ trình bày nguyên lý, giữ phần giải thích gọn như mẫu. Thêm ví dụ tính hoặc thuật toán phần mềm khi nội dung của mục yêu cầu.
+- Dùng mục 2.3.1.3 trong [Chương 2 Cơ sở lý thuyết.md](<Báo cáo đồ án tốt nghiệp/Chương 2 Cơ sở lý thuyết.md>) làm mẫu. Đoạn mở đầu nêu dải ADC 0–3,3 V so với GND. Bước điện trở gánh giải thích cách đổi dòng thứ cấp thành điện áp xoay chiều. Bước DC Bias giải thích vì sao dạng sóng chuyển từ quanh 0 V sang quanh 1,65 V và ADC đọc được cả hai nửa chu kỳ khi cả hai đỉnh nằm trong dải đo. Với đoạn chỉ trình bày nguyên lý, giữ phần giải thích gọn như mẫu. Thêm ví dụ tính hoặc thuật toán phần mềm khi nội dung của mục yêu cầu.
 
 - **Chương 2 chỉ trình bày lý thuyết và chức năng linh kiện.** Mô tả nguyên lý, thông số và chức năng các chân theo cách tổng quát. Trình bày vai trò của linh kiện tại Node, Gateway và cách kết nối trong hệ thống ở Chương 3.
 - **Chương 2 gọi linh kiện theo chức năng.** Dùng các tên như điện trở hồi tiếp, tụ hồi tiếp, bộ đệm mức nền và đầu nối nạp. Trong công thức, dùng ký hiệu tổng quát như $R_{\mathrm{f}}$ và $C_{\mathrm{f}}$ và giải thích theo chức năng. Các mã định danh linh kiện trên schematic và PCB như R6, C15, U3A và H1 dùng ở Chương 3 khi trình bày thiết kế phần cứng.
