@@ -24,6 +24,8 @@ Bên cạnh đó, 1S23 còn có cơ chế tự kiểm tra để hạn chế tác
 
 ### 2.1.1.3. Thông số chính
 
+*Bảng 2.1. Thông số 1S23 được mô tả trong tài liệu sản phẩm KMET đã lưu. [37]*
+
 | Đặc tính             | Giá trị mô tả                                                              |
 | -------------------- | -------------------------------------------------------------------------- |
 | Cảm biến kết nối     | Một hoặc hai cảm biến quang điểm 1S30                                      |
@@ -35,8 +37,6 @@ Bên cạnh đó, 1S23 còn có cơ chế tự kiểm tra để hạn chế tác
 | Nguồn phụ trợ        | Các mức danh định 24, 32, 48, 110, 125, 220, 240 và 250 VDC, tùy phiên bản |
 | Lắp đặt              | Thanh DIN 35 mm                                                            |
 | Nhiệt độ hoạt động   | −10 đến +55 °C                                                             |
-
-*Bảng 2.1. Thông số 1S23 được mô tả trong tài liệu sản phẩm KMET đã lưu. [37]*
 
 Các thông số vận hành của mô-đun 1S23 đóng vai trò là cơ sở thực tế để đồ án đặt ra các yêu cầu kỹ thuật cho hệ thống nhúng cần thiết kế. Trong đó, thời gian tác động dưới 2 ms là tiêu chí then chốt để xây dựng khối mạch cảm biến quang có tốc độ đáp ứng tức thời, kịp thời nhận biết chớp hồ quang bùng phát trong tủ điện hạ thế và trung thế. Ngoài ra, cơ chế duy trì xung đầu ra và kiểm soát phơi sáng liên tục (> 500 ms) của thiết bị thương mại cũng gợi mở định hướng xử lý tín hiệu cho vi điều khiển, nhằm đảm bảo nhận diện sự cố tin cậy và ngăn ngừa hiện tượng báo giả do ánh sáng môi trường. [37], [38]
 
@@ -104,6 +104,8 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 **Ký hiệu dùng chung trong các sơ đồ:**
 
+*Bảng 2.2. Ký hiệu trên sơ đồ bảo vệ hồ quang trong tủ điện.*
+
 | Ký hiệu                            | Ý nghĩa                                                    |
 | ---------------------------------- | ---------------------------------------------------------- |
 | Đường đen ngang và dọc             | Thanh cái và đường điện chính các ngăn lộ                  |
@@ -115,8 +117,6 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 | Overcurrent Relay                  | Rơ-le bảo vệ quá dòng, nhận tín hiệu và ra lệnh cắt CB     |
 | Đường xanh                         | Kết nối từ cảm biến 1S30 về mô-đun 1S23                    |
 | Đường đỏ                           | Đường tín hiệu từ 1S23 đến rơ-le và lệnh cắt (Trip) đến CB |
-
-*Bảng 2.2. Ký hiệu trên sơ đồ bảo vệ hồ quang trong tủ điện.*
 
 ### 2.1.3.1. Khoang đầu cáp và biến dòng
 
@@ -160,24 +160,24 @@ Khi kết hợp mô-đun phát hiện chớp quang 1S23 cùng biến dòng CT, h
 
 Trong tủ điện công nghiệp, sự cố hồ quang có thể xảy ra ở khoang đầu cáp, máy cắt hoặc thanh cái. Hồ quang phát ra chớp sáng tại khoang xảy ra sự cố và có thể làm dòng điện tăng. Vì vậy, đồ án dùng thiết bị đo để thu tín hiệu dòng điện và ánh sáng tại khoang tủ cần theo dõi, sau đó gửi số liệu đo và bản tin cảnh báo đến bộ thu tại nơi giám sát. [38], [39]
 
-![Mô hình truyền trực tiếp từ Node đến Gateway](hinh_chuong_2/2_38a_truyen_truc_tiep.png)
+![Mô hình truyền trực tiếp từ Node đến Gateway](hinh_chuong_2/2_10_truyen_truc_tiep.png)
 
-*Hình 2.10a. Truyền tin trực tiếp theo cấu trúc hình sao.*
+*Hình 2.10. Truyền tin trực tiếp theo cấu trúc hình sao.*
 
-![Mô hình truyền gián tiếp qua nút trung gian](hinh_chuong_2/2_38b_truyen_gian_tiep.png)
+![Mô hình truyền gián tiếp qua nút trung gian](hinh_chuong_2/2_11_truyen_gian_tiep.png)
 
-*Hình 2.10b. Truyền tin gián tiếp theo cấu trúc hình cây.*
+*Hình 2.11. Truyền tin gián tiếp theo cấu trúc hình cây.*
 
 Xét theo đường đi của bản tin từ thiết bị đo đến bộ thu, có hai phương án truyền tin trực tiếp và truyền tin gián tiếp. [65]
 
-Với mô hình truyền tin trực tiếp, dữ liệu từ Node được gửi thẳng đến Gateway. Khi nhiều Node có đường nối riêng về cùng một Gateway, các đường nối tạo thành mạng hình sao như Hình 2.10a. Sau khi nhận bản tin, Gateway chuyển dữ liệu đến máy tính hoặc giao diện giám sát. Cách bố trí này có hai ưu điểm. [65]
+Với mô hình truyền tin trực tiếp, dữ liệu từ Node được gửi thẳng đến Gateway. Khi nhiều Node có đường nối riêng về cùng một Gateway, các đường nối tạo thành mạng hình sao như Hình 2.10. Sau khi nhận bản tin, Gateway chuyển dữ liệu đến máy tính hoặc giao diện giám sát. Cách bố trí này có hai ưu điểm. [65]
 
 - Mỗi Node có đường nối riêng đến Gateway. Khi một nhánh bị gián đoạn, các nhánh còn lại vẫn có thể gửi dữ liệu nếu Gateway hoạt động.
 - Bản tin đi qua một chặng từ Node đến Gateway, nên tránh được thời gian chờ nhận và phát lại tại nút trung gian.
 
 Hạn chế của mô hình trực tiếp là từng Node phải có đường nối tới Gateway. Khi tăng số Node trên mạng hình sao có dây, số nhánh nối về Gateway cũng tăng.
 
-Với mô hình truyền tin gián tiếp, bản tin từ Node đi qua một hoặc nhiều nút trung gian trước khi đến Gateway. Trong cấu trúc hình cây ở Hình 2.10b, Gateway nằm ở gốc. Mỗi nút trung gian nhận bản tin từ các Node ở nhánh dưới rồi chuyển tiếp lên nút ở nhánh trên hoặc đến Gateway. Cách bố trí này có hai ưu điểm. [65]
+Với mô hình truyền tin gián tiếp, bản tin từ Node đi qua một hoặc nhiều nút trung gian trước khi đến Gateway. Trong cấu trúc hình cây ở Hình 2.11, Gateway nằm ở gốc. Mỗi nút trung gian nhận bản tin từ các Node ở nhánh dưới rồi chuyển tiếp lên nút ở nhánh trên hoặc đến Gateway. Cách bố trí này có hai ưu điểm. [65]
 
 - Có thể thu dữ liệu từ các vị trí khó kết nối trực tiếp với Gateway nếu các Node tại đó kết nối được với một nút trung gian.
 - Một nút trung gian có thể chuyển tiếp bản tin cho nhiều Node, qua đó giảm số kết nối trực tiếp về Gateway.
@@ -199,9 +199,9 @@ RS-485 (tên đầy đủ là *Recommended Standard 485*) là tiêu chuẩn truy
 - **Cự ly truyền xa:** Khoảng cách truyền có thể đạt tới 1200 m (hoặc xa hơn) tùy thuộc vào tốc độ baud và chất lượng dây dẫn.
 - **Phạm vi tầng vật lý:** RS-485 chỉ quy định đặc tính điện và cách truyền tín hiệu ở tầng vật lý (*Physical Layer*); các giao thức ở tầng ứng dụng (*Application Layer*) như Modbus RTU hoặc khung bản tin tự định nghĩa của đồ án sẽ chạy phía trên RS-485 để định dạng và trao đổi dữ liệu.
 
-![Các thiết bị kết nối vào một tuyến bus chung](hinh_chuong_2/2_39a_mang_bus.png)
+![Các thiết bị kết nối vào một tuyến bus chung](hinh_chuong_2/2_12_mang_bus.png)
 
-*Hình 2.11a. Mạng bus đa điểm với một tuyến cáp dùng chung.*
+*Hình 2.12. Mạng bus đa điểm với một tuyến cáp dùng chung.*
 
 Đồ án lựa chọn RS-485 cho chặng nối giữa Node và Gateway vì đây là chuẩn công nghiệp phổ biến trong tủ điện: truyền vi sai giúp chống nhiễu điện từ tốt, khoảng cách truyền xa, dễ ghép nối trực tiếp với UART của vi điều khiển thông qua IC thu phát MAX3485 và thuận tiện mở rộng thêm nhiều Node trên cùng một tuyến cáp mà không cần đi lại dây riêng [13], [14].
 
@@ -211,9 +211,9 @@ RS-485 (tên đầy đủ là *Recommended Standard 485*) là tiêu chuẩn truy
 
 Về mặt kỹ thuật, chuẩn RS-485 cho phép ghép nối nhiều thiết bị trên cùng một tuyến cáp duy nhất, đáp ứng tốt nhu cầu truyền dữ liệu tốc độ cao và độ tin cậy lớn. Nhờ hỗ trợ truyền thông đa điểm, đây là giải pháp phù hợp cho các hệ thống cần truyền tin qua khoảng cách dài mà vẫn ít chịu tác động của nhiễu điện từ.
 
-![Cấu tạo cáp RS-485 Belden 9841](hinh_chuong_2/2_39b_cap_rs485_belden_9841.png)
+![Cấu tạo cáp RS-485 Belden 9841](hinh_chuong_2/2_13_cap_rs485_belden_9841.png)
 
-*Hình 2.11b. Cặp dây xoắn, lớp chắn nhiễu và vỏ cáp RS-485 Belden 9841.*
+*Hình 2.13. Cặp dây xoắn, lớp chắn nhiễu và vỏ cáp RS-485 Belden 9841.*
 
 ### 2.2.2.3. Nguyên lý hoạt động
 
@@ -224,9 +224,9 @@ RS-485 hỗ trợ hai chế độ truyền thông là bán song công (*Half-Dup
 - **Bán song công (*Half-Duplex*, 1 cặp dây):** Tại mỗi thời điểm, thiết bị chỉ thực hiện truyền hoặc nhận trên cùng cặp dây A/B. Đây là cấu hình phổ biến nhất trong thực tế vì giúp tiết kiệm dây dẫn.
 - **Toàn song công (*Full-Duplex*, 2 cặp dây):** Cho phép truyền và nhận dữ liệu đồng thời nhưng cần dùng thêm dây nên ít gặp hơn so với cấu hình chuẩn.
 
-![Cấu trúc bus RS-485 bán song công và toàn song công](hinh_chuong_2/2_40_rs485_ti.png)
+![Cấu trúc bus RS-485 bán song công và toàn song công](hinh_chuong_2/2_14_rs485_ti.png)
 
-*Hình 2.11c. Cấu hình đường truyền RS-485 bán song công và toàn song công.*
+*Hình 2.14. Cấu hình đường truyền RS-485 bán song công và toàn song công.*
 
 Trong mạng đa điểm, nhiều thiết bị cùng đấu chung trên một cặp dây RS-485, nhưng tại một thời điểm chỉ có một thiết bị được phép phát dữ liệu theo cơ chế phân quyền đường truyền (*bus arbitration*), trong khi các thiết bị còn lại ở trạng thái lắng nghe. Vì vậy, RS-485 rất phù hợp với các mô hình truyền thông kiểu chủ–tớ (*Master–Slave*). Trong đồ án, đường truyền sử dụng cấu hình bán song công với Node đảm nhiệm vai trò phát bản tin và Gateway đóng vai trò nhận [13], [14].
 
@@ -257,15 +257,15 @@ Trong mạng đa điểm, nhiều thiết bị cùng đấu chung trên một c�
 
 Hầu hết các vi điều khiển hiện nay đều tích hợp sẵn bộ truyền thông nối tiếp **UART** (*Universal Asynchronous Receiver/Transmitter*) hoặc **USART** (*Universal Synchronous/Asynchronous Receiver/Transmitter*). Trong đó, UART là bộ truyền/nhận nối tiếp không đồng bộ (truyền theo tốc độ baud đã thống nhất mà không cần dây xung nhịp riêng), còn USART là phiên bản mở rộng hỗ trợ cả hai chế độ đồng bộ và không đồng bộ. Do **RS-485** chỉ quy định mức điện áp vi sai trên hai dây A và B, nên trong thực tế người ta thường kết hợp RS-485 với bộ UART/USART sẵn có này của vi điều khiển để gửi dữ liệu. Khi truyền, hai phần này phối hợp theo hai cấp độ:
 
-1. **Khung ký tự ở mức bit (do UART/USART đảm nhiệm):** Bộ UART/USART gói từng byte dữ liệu thành một khung nối tiếp rồi đưa sang bộ thu phát RS-485 để chuyển thành tín hiệu vi sai truyền đi trên cặp dây A–B [14], [67]. Với cấu hình chuẩn **8N1** minh họa trên Hình 2.12, mỗi ký tự gồm:
+1. **Khung ký tự ở mức bit (do UART/USART đảm nhiệm):** Bộ UART/USART gói từng byte dữ liệu thành một khung nối tiếp rồi đưa sang bộ thu phát RS-485 để chuyển thành tín hiệu vi sai truyền đi trên cặp dây A–B [14], [67]. Với cấu hình chuẩn **8N1** minh họa trên Hình 2.15, mỗi ký tự gồm:
    - **1 bit bắt đầu (Start bit):** Báo hiệu bắt đầu truyền một ký tự mới.
    - **8 bit dữ liệu (Data bits):** Mang nội dung của một byte dữ liệu (thường là mã ký tự ASCII).
    - **Không có bit chẵn lẻ (No parity):** Không chèn thêm bit kiểm tra parity trong từng ký tự.
    - **1 bit dừng (Stop bit):** Đánh dấu kết thúc một ký tự trước khi chuyển sang ký tự tiếp theo.
 
-![Định dạng khung ký tự truyền nối tiếp qua USART](hinh_chuong_2/2_41_khung_ky_tu_microchip.png)
+![Định dạng khung ký tự truyền nối tiếp qua USART](hinh_chuong_2/2_15_khung_ky_tu_microchip.png)
 
-*Hình 2.12. Cấu trúc khung ký tự UART/USART 8N1 ở mức bit.*
+*Hình 2.15. Cấu trúc khung ký tự UART/USART 8N1 ở mức bit.*
 
 2. **Khung bản tin ở mức dữ liệu (do giao thức đảm nhiệm):** Một bản tin hoàn chỉnh gồm nhiều ký tự UART/USART ghép liên tiếp nhau. Để bên nhận đọc đúng và phát hiện lỗi đường truyền, giao thức sẽ quy định rõ hai yếu tố:
    - **Ranh giới bản tin:** Dùng một ký tự kết thúc cố định (ví dụ ký tự xuống dòng LF) để bên nhận biết bản tin đã kết thúc ở đâu.
@@ -277,15 +277,15 @@ Internet vạn vật (*Internet of Things*, IoT) là hạ tầng mạng kết n�
 
 ### 2.2.3.1. Kiến trúc hệ thống IoT
 
-Trong tài liệu học thuật, kiến trúc IoT thường được mô tả theo mô hình tham khảo phổ biến gồm ba lớp chức năng như minh họa trên Hình 2.13 [77], [78]:
+Trong tài liệu học thuật, kiến trúc IoT thường được mô tả theo mô hình tham khảo phổ biến gồm ba lớp chức năng như minh họa trên Hình 2.16 [77], [78]:
 
 - **Lớp cảm nhận (*Perception Layer*):** Gồm cảm biến và cơ cấu chấp hành làm việc trực tiếp với môi trường. Trong đồ án, Node đo dòng điện và ánh sáng, xử lý tại chỗ và tạo bản tin cảnh báo.
 - **Lớp kết nối (*Network Layer*):** Đảm nhiệm việc truyền dữ liệu từ thiết bị đo về nơi tiếp nhận. Node gửi bản tin qua RS-485 tới Gateway, sau đó Gateway kiểm tra khung và chuyển dữ liệu lên mạng qua Wi-Fi.
 - **Lớp ứng dụng (*Application Layer*):** Tiếp nhận, lưu trữ và hiển thị số liệu đo cũng như sự kiện cảnh báo trên giao diện giám sát.
 
-![Kiến trúc ba lớp của hệ thống IoT](hinh_chuong_2/2_42_kien_truc_iot_moi.png)
+![Kiến trúc ba lớp của hệ thống IoT](hinh_chuong_2/2_16_kien_truc_iot_moi.png)
 
-*Hình 2.13. Kiến trúc ba lớp của hệ thống IoT.*
+*Hình 2.16. Kiến trúc ba lớp của hệ thống IoT.*
 
 ### 2.2.3.2. Mô hình TCP/IP
 
@@ -296,7 +296,9 @@ Mô hình TCP/IP là bộ quy tắc chuẩn mô tả cách dữ liệu được 
 - **Tầng Internet (*Internet Layer*):** Định địa chỉ và chọn đường đi cho gói tin qua nhiều mạng khác nhau. Tầng này dùng hai phiên bản giao thức phổ biến là IPv4 và IPv6; trong đó IPv4 dùng địa chỉ 32 bit phổ biến trong mạng nội bộ hiện nay, còn IPv6 dùng địa chỉ 128 bit để mở rộng không gian địa chỉ.
 - **Tầng truy nhập mạng (*Link Layer*):** Truyền các bit dữ liệu thực tế trên đường truyền vật lý giữa thiết bị và bộ định tuyến gần nhất. Các công nghệ phổ biến gồm Ethernet (cáp mạng có dây, ổn định) và Wi-Fi IEEE 802.11 (kết nối không dây, thuận tiện khi lắp đặt).
 
-Trong đồ án này, mô hình TCP/IP được áp dụng trên chặng truyền dữ liệu từ Gateway lên máy chủ MQTT (Hình 2.14 và Bảng 2.3):
+Trong đồ án này, mô hình TCP/IP được áp dụng trên chặng truyền dữ liệu từ Gateway lên máy chủ MQTT (Hình 2.17 và Bảng 2.3):
+
+*Bảng 2.3. Các tầng TCP/IP trên chặng Gateway–máy chủ MQTT.*
 
 | Tầng                   | Vai trò trên chặng Gateway–máy chủ                                                                         |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -305,11 +307,9 @@ Trong đồ án này, mô hình TCP/IP được áp dụng trên chặng truyề
 | Internet               | IPv4 xác định địa chỉ nguồn và đích để các bộ định tuyến chuyển gói tin qua mạng.                          |
 | Truy nhập mạng (Link)  | Gateway gửi khung Wi-Fi IEEE 802.11 đến điểm truy cập ở chặng đầu tiên.                                    |
 
-*Bảng 2.3. Các tầng TCP/IP trên chặng Gateway–máy chủ MQTT.*
+![Bốn tầng của mô hình TCP/IP](hinh_chuong_2/2_17_tcpip_giao_thuc.png)
 
-![Bốn tầng của mô hình TCP/IP](hinh_chuong_2/2_43_tcpip_giao_thuc.png)
-
-*Hình 2.14. Bốn tầng của mô hình TCP/IP.*
+*Hình 2.17. Bốn tầng của mô hình TCP/IP.*
 
 Cụ thể, khi Node gửi bản tin qua RS-485, Gateway nhận và kiểm tra lỗi trước khi đưa dữ liệu vào bản tin MQTT. Từ đây, TCP chuyển bản tin đến máy chủ qua mạng IP, trong đó Wi-Fi đảm nhiệm chặng kết nối không dây đầu tiên từ Gateway tới điểm truy cập [60], [62].
 
@@ -326,9 +326,9 @@ Một số phương thức yêu cầu chính trong HTTP gồm:
 - **HEAD:** Tương tự `GET` nhưng chỉ nhận lại phần tiêu đề (*header*) của phản hồi, không tải nội dung.
 - **TRACE:** Phản hồi lại nguyên vẹn nội dung yêu cầu mà máy chủ nhận được, thường phục vụ kiểm tra và gỡ lỗi.
 
-![Mô hình kết nối HTTP](hinh_chuong_2/2_44_http_connection.png)
+![Mô hình kết nối HTTP](hinh_chuong_2/2_18_http_connection.png)
 
-*Hình 2.15. Mô hình yêu cầu–phản hồi trong kết nối HTTP.*
+*Hình 2.18. Mô hình yêu cầu–phản hồi trong kết nối HTTP.*
 
 Bản tin HTTP gồm hai loại chính là **HTTP Request** (yêu cầu từ máy khách) và **HTTP Response** (phản hồi từ máy chủ):
 
@@ -350,9 +350,9 @@ MQTT là giao thức truyền thông nhẹ (*lightweight*) chạy trên nền **
 - **MQTT Client:** Là thiết bị hoặc ứng dụng kết nối tới *broker* để gửi (*publish*) hoặc nhận (*subscribe*) bản tin theo các chủ đề (*topic*), ví dụ như cảm biến IoT gửi số liệu hoặc ứng dụng giám sát nhận cảnh báo.
 - **MQTT Broker:** Là máy chủ trung tâm điều phối toàn bộ giao tiếp giữa các *client*. *Broker* nhận bản tin gửi lên, lọc theo *topic* và chuyển tiếp đến đúng các *client* đã đăng ký nhận chủ đề đó.
 
-![Mô hình phát và đăng ký nhận MQTT](hinh_chuong_2/2_45_mqtt_pubsub.png)
+![Mô hình phát và đăng ký nhận MQTT](hinh_chuong_2/2_19_mqtt_pubsub.png)
 
-*Hình 2.16. Mô hình phát và đăng ký nhận trong MQTT.*
+*Hình 2.19. Mô hình phát và đăng ký nhận trong MQTT.*
 
 Một phiên làm việc MQTT thường đi qua bốn giai đoạn: **kết nối, xác thực, giao tiếp và kết thúc**. Trước tiên, *client* mở kết nối TCP/IP tới *broker* qua cổng chuẩn (`1883` cho kết nối không mã hóa hoặc `8883` cho kết nối bảo mật SSL/TLS). Nếu dùng SSL/TLS, *client* thực hiện xác thực máy chủ. Khi kết nối sẵn sàng, *client* gửi hoặc nhận bản tin tùy theo vai trò *Publisher* hay *Subscriber*, và lặp lại cho tới khi chủ động đóng phiên.
 
@@ -367,9 +367,9 @@ Các phương thức chính trong CoAP gồm:
 - **PUT:** Cập nhật hoặc thay thế nội dung một tài nguyên trên máy chủ.
 - **DELETE:** Xóa tài nguyên được chỉ định trên máy chủ.
 
-![Mô hình giao thức CoAP](hinh_chuong_2/2_46_coap_protocol.png)
+![Mô hình giao thức CoAP](hinh_chuong_2/2_20_coap_protocol.png)
 
-*Hình 2.17. Mô hình giao tiếp trong giao thức CoAP.*
+*Hình 2.20. Mô hình giao tiếp trong giao thức CoAP.*
 
 Bản tin CoAP được tổ chức gọn nhẹ với phần đầu cố định tối thiểu 4 byte:
 
@@ -402,22 +402,22 @@ Cấu tạo của cảm biến DL-CT08CL6-1000/1 gồm:
 - **Cuộn thứ cấp ($N_2 = 1000$):** Quấn đều quanh lõi từ, đưa dòng cảm ứng ra hai dây dẫn mềm nối vào bo mạch.
 - **Vỏ bảo vệ:** Vỏ nhựa đúc kín cách điện, bảo vệ cuộn dây và định hình lỗ luồn dây. [20], [40]
 
-![Biến dòng DL-CT08CL6-1000/1](hinh_chuong_2/2_10_ct_thuc_te.png)
+![Biến dòng DL-CT08CL6-1000/1](hinh_chuong_2/2_21_ct_thuc_te.png)
 
-*Hình 2.18. Biến dòng DL-CT08CL6-1000/1.*
+*Hình 2.21. Biến dòng DL-CT08CL6-1000/1.*
 
 ### 2.3.1.2. Nguyên lý cảm ứng điện từ
 
-![Nguyên lý hoạt động của biến dòng kiểu luồn dây](hinh_chuong_2/2_11_working_principle_of_current_transformer.png)
+![Nguyên lý hoạt động của biến dòng kiểu luồn dây](hinh_chuong_2/2_22_working_principle_of_current_transformer.png)
 
-*Hình 2.19. Sơ đồ nguyên lý biến dòng kiểu luồn dây.*
+*Hình 2.22. Sơ đồ nguyên lý biến dòng kiểu luồn dây.*
 
-Trong Hình 2.19, dòng điện xoay chiều sơ cấp $i_1(t)$, ký hiệu $I_P$ trên hình, chạy qua dây màu vàng luồn một lượt qua tâm lõi. Dòng điện này tạo ra từ thông biến thiên trong lõi từ. Đường đi của từ thông được thể hiện bằng các mũi tên xanh. Cuộn thứ cấp được thể hiện bằng các vòng dây màu cam quấn quanh lõi.
+Trong Hình 2.22, dòng điện xoay chiều sơ cấp $i_1(t)$, ký hiệu $I_P$ trên hình, chạy qua dây màu vàng luồn một lượt qua tâm lõi. Dòng điện này tạo ra từ thông biến thiên trong lõi từ. Đường đi của từ thông được thể hiện bằng các mũi tên xanh. Cuộn thứ cấp được thể hiện bằng các vòng dây màu cam quấn quanh lõi.
 
 Từ thông biến thiên qua các vòng dây màu cam làm xuất hiện sức điện động cảm ứng trong cuộn thứ cấp:
 
 $$
-e_2(t)=-N_2\frac{d\Phi(t)}{dt}
+e_2(t)=-N_2\frac{d\Phi(t)}{dt}\tag{2-1}
 $$
 
 Trong đó:
@@ -432,7 +432,7 @@ Dấu trừ thể hiện định luật Lenz: sức điện động cảm ứng 
 Trong mô hình lý tưởng, độ lớn sức từ động của hai phía gần bằng nhau, $N_1I_1 \approx N_2I_2$. Với biến dòng DL-CT08CL6-1000/1 đã chọn, khi dây sơ cấp luồn qua lõi một lượt, tỷ số dòng điện danh định là 1000:1. Do đó, dòng thứ cấp danh định được tính theo:
 
 $$
-I_2=\frac{I_1}{1000}
+I_2=\frac{I_1}{1000}\tag{2-2}
 $$
 
 Ví dụ, dòng sơ cấp 10 A tương ứng với dòng thứ cấp danh định 10 mA.
@@ -445,7 +445,7 @@ ADC của vi điều khiển chỉ đo được điện áp dương, trong dải
    Mắc $R_L$ ở hai đầu cuộn thứ cấp. Dòng $i_2(t)$ chạy qua tạo ra điện áp xoay chiều trên $R_L$ theo định luật Ohm:
 
    $$
-   v_{R_L}(t) = i_2(t) \times R_L
+   v_{R_L}(t) = i_2(t) \times R_L\tag{2-3}
    $$
 
    Lúc này tín hiệu vẫn dao động quanh 0 V (có cả phần âm), ADC chưa đọc được.
@@ -454,7 +454,7 @@ ADC của vi điều khiển chỉ đo được điện áp dương, trong dải
    Mạch tạo mức điện áp nền $V_{\mathrm{BIAS}} = V_{\mathrm{ref}}/2 \approx 1{,}65\,\mathrm{V}$ rồi cộng vào tín hiệu xoay chiều. Điện áp mà ADC đọc được là:
 
    $$
-   v_{\mathrm{ADC}}(t) = V_{\mathrm{BIAS}} + v_{R_L}(t)
+   v_{\mathrm{ADC}}(t) = V_{\mathrm{BIAS}} + v_{R_L}(t)\tag{2-4}
    $$
 
 Toàn bộ dạng sóng được đẩy lên cao thêm 1,65 V. Phần trước đây dao động quanh 0 V giờ dao động quanh 1,65 V — nằm giữa dải đo. Nửa chu kỳ âm (trước đây dưới 0 V) giờ thành điện áp dương, ADC đọc được cả hai nửa chu kỳ. Tín hiệu hợp lệ khi đỉnh trên ($1{,}65 + V_{\mathrm{peak}}$) không vượt 3,3 V và đỉnh dưới ($1{,}65 - V_{\mathrm{peak}}$) không xuống dưới 0 V.
@@ -469,9 +469,9 @@ Trong đó:
 
 Đề tài dùng photodiode silicon cấu trúc PIN **BPW 34 S-Z** của ams OSRAM để thu ánh sáng phát ra khi xảy ra hồ quang trong tủ điện. Chip được bọc trong vỏ nhựa epoxy trong suốt để ánh sáng đi tới vùng nhạy sáng. Hai chân anode (A) và cathode (K) nằm ở hai phía đối diện của vỏ và được hàn trực tiếp lên bề mặt PCB. Vùng nhạy sáng có diện tích hiệu dụng 7,02 mm². [6]
 
-![Photodiode BPW 34 S-Z](hinh_chuong_2/2_12_bpw34s_thuc_te.png)
+![Photodiode BPW 34 S-Z](hinh_chuong_2/2_23_bpw34s_thuc_te.png)
 
-*Hình 2.20. Photodiode BPW 34 S-Z.*
+*Hình 2.23. Photodiode BPW 34 S-Z.*
 
 Trong **photodiode silicon PIN**, chữ **PIN** chỉ ba vùng bán dẫn bên trong linh kiện:
 
@@ -479,22 +479,22 @@ Trong **photodiode silicon PIN**, chữ **PIN** chỉ ba vùng bán dẫn bên t
 - **I** là vùng silicon gần như không pha tạp (*intrinsic*), nằm giữa P và N.
 - **N** là vùng silicon loại N, nối với cathode (K).
 
-Trên Hình 2.21, dấu ⁺ trong **P⁺** và **N⁺** chỉ hai vùng pha tạp mạnh. Lớp **I** màu cam nằm giữa hai vùng này. Các mũi tên xanh chỉ hướng ánh sáng đi vào chip. Phần màu xanh lam có nhãn *Depletion layer* là **vùng nghèo**, nơi có rất ít electron và lỗ trống tự do.
+Trên Hình 2.24, dấu ⁺ trong **P⁺** và **N⁺** chỉ hai vùng pha tạp mạnh. Lớp **I** màu cam nằm giữa hai vùng này. Các mũi tên xanh chỉ hướng ánh sáng đi vào chip. Phần màu xanh lam có nhãn *Depletion layer* là **vùng nghèo**, nơi có rất ít electron và lỗ trống tự do.
 
 Khi cathode (K) có điện thế cao hơn anode (A), photodiode được **phân cực ngược**. Lúc đó, vùng nghèo mở rộng vào lớp I. Khi một photon đủ năng lượng được hấp thụ trong vùng này, nó có thể giải phóng một electron khỏi liên kết và để lại một vị trí thiếu electron gọi là **lỗ trống**. Điện trường đưa electron về vùng N ở phía cathode và lỗ trống về vùng P ở phía anode.
 
 Electron mang điện âm nên phần dòng điện quy ước do electron tạo ra ngược chiều chuyển động của nó. Lỗ trống mang điện tích dương hiệu dụng nên phần dòng điện quy ước do lỗ trống tạo ra cùng chiều chuyển động của nó. Vì vậy, cả hai đều góp vào **dòng quang điện theo chiều từ cathode (K) sang anode (A)** bên trong photodiode. Khi mạch kín, dòng quang điện là phần dòng ngược tăng thêm do ánh sáng, còn dòng nhỏ có thể tồn tại khi không có ánh sáng gọi là **dòng tối**. [5]
 
-![Mặt cắt photodiode PIN với lớp I nằm giữa hai vùng P và N](hinh_chuong_2/2_13_photodiode_pin_hinh_4.png)
+![Mặt cắt photodiode PIN với lớp I nằm giữa hai vùng P và N](hinh_chuong_2/2_24_photodiode_pin_hinh_4.png)
 
-*Hình 2.21. Mặt cắt minh họa cấu tạo chung của photodiode PIN và ký hiệu mạch.*
+*Hình 2.24. Mặt cắt minh họa cấu tạo chung của photodiode PIN và ký hiệu mạch.*
 
 ### 2.3.2.2. Nguyên lý quang – điện
 
 Khi ánh sáng hồ quang chiếu vào vùng nhạy sáng của photodiode, linh kiện chuyển tín hiệu ánh sáng thành dòng quang điện $I_{\mathrm{ph}}$. Với ánh sáng có bước sóng $\lambda$ và photodiode làm việc trong vùng đáp ứng tuyến tính, độ lớn của dòng quang điện được tính theo [5]:
 
 $$
-I_{\mathrm{ph}} = S_\lambda P_{\mathrm{opt}}
+I_{\mathrm{ph}} = S_\lambda P_{\mathrm{opt}}\tag{2-5}
 $$
 
 Trong đó:
@@ -508,6 +508,8 @@ Trong đó:
 
 Các thông số kỹ thuật cốt lõi của BPW 34 S-Z phục vụ bài toán phát hiện hồ quang được tổng hợp trong Bảng 2.4. [6]
 
+*Bảng 2.4. Đặc tính kỹ thuật của photodiode BPW 34 S-Z tại nhiệt độ 25 °C. [6]*
+
 | Đặc tính kỹ thuật                                          | Giá trị điển hình | Điều kiện thử nghiệm                                                    | Ý nghĩa                                                                                                                                                                                                        |
 | ---------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Diện tích nhạy sáng ($A$)                                  | 7,02 mm²          |                                                                         | Diện tích vùng nhạy sáng trên chip.                                                                                                                                                                            |
@@ -516,8 +518,6 @@ Các thông số kỹ thuật cốt lõi của BPW 34 S-Z phục vụ bài toán
 | Dòng quang ($I_P$)                                         | 80 µA             | $E_v = 1000\,\mathrm{lx}$, nguồn sáng chuẩn A, $V_R = 5\,\mathrm{V}$    | Dòng điện do ánh sáng tạo ra. Hãng chiếu nguồn sáng chuẩn A ở độ rọi 1000 lx và đặt điện áp phân cực ngược 5 V. Độ rọi cho biết lượng ánh sáng chiếu tới trên mỗi đơn vị diện tích bề mặt, tính bằng lux (lx). |
 | Thời gian lên và thời gian xuống ($t_r$, $t_f$)            | 20 ns mỗi giá trị | $V_R = 5\,\mathrm{V}$, $R_L = 50\,\Omega$, $\lambda = 850\,\mathrm{nm}$ | Thời gian tín hiệu tăng và giảm khi nhận xung ánh sáng. Hãng dùng ánh sáng 850 nm, điện áp phân cực ngược 5 V và điện trở tải 50 Ω.                                                                            |
 | Điện dung ($C_0$)                                          | 72 pF             | $V_R = 0\,\mathrm{V}$, $f = 1\,\mathrm{MHz}$, trong tối                 | Điện dung giữa hai chân photodiode. Hãng đo trong tối, với điện áp một chiều giữa hai chân bằng 0 V và tín hiệu đo có tần số 1 MHz.                                                                            |
-
-*Bảng 2.4. Đặc tính kỹ thuật của photodiode BPW 34 S-Z tại nhiệt độ 25 °C. [6]*
 
 BPW 34 S-Z được chọn làm cảm biến thu ánh sáng hồ quang dựa trên ba thông số sau:
 
@@ -533,9 +533,11 @@ BPW 34 S-Z được chọn làm cảm biến thu ánh sáng hồ quang dựa tr�
 
 Trong mạch, MCP6002 được dùng để xử lý tín hiệu trước khi đưa vào ADC. Ở kênh quang, op-amp chuyển dòng quang điện từ BPW 34 S-Z thành điện áp. Ở kênh dòng, các op-amp đệm mức nền và điện áp đo từ biến dòng.
 
-![MCP6002 dạng PDIP và sơ đồ chân](hinh_chuong_2/2_14_mcp6002_thuc_te.png)
+![MCP6002 dạng PDIP và sơ đồ chân](hinh_chuong_2/2_25_mcp6002_thuc_te.png)
 
-*Hình 2.22. MCP6002 dạng PDIP và sơ đồ chân.*
+*Hình 2.25. MCP6002 dạng PDIP và sơ đồ chân.*
+
+*Bảng 2.5. Các thông số làm việc chính của MCP6002. [7]*
 
 | Đặc tính kỹ thuật                          | Giá trị hoặc đặc tính | Ý nghĩa                                                                                  |
 | ------------------------------------------ | --------------------- | ---------------------------------------------------------------------------------------- |
@@ -546,7 +548,7 @@ Trong mạch, MCP6002 được dùng để xử lý tín hiệu trước khi đ�
 | Tốc độ thay đổi điện áp đầu ra (Slew Rate) | 0,6 V/µs điển hình    | Cho biết tốc độ điện áp đầu ra có thể thay đổi khi tín hiệu biến thiên nhanh.            |
 | Dòng tiêu thụ tĩnh                         | 100 µA/kênh điển hình | Dòng nguồn của mỗi kênh ở trạng thái tĩnh.                                               |
 
-*Bảng 2.5. Các thông số làm việc chính của MCP6002. [7]*
+*Bảng 2.6. Chức năng các chân MCP6002. [7]*
 
 | Số chân | Ký hiệu | Loại chân | Chức năng |
 | ------- | ------- | --------- | --------- |
@@ -559,8 +561,6 @@ Trong mạch, MCP6002 được dùng để xử lý tín hiệu trước khi đ�
 | 7 | VOUTB | Đầu ra | Đầu ra của bộ khuếch đại kênh B. |
 | 8 | VDD | Nguồn | Chân nguồn dương, cao hơn VSS từ 1,8 đến 6,0 V. |
 
-*Bảng 2.6. Chức năng các chân MCP6002. [7]*
-
 MCP6002 được chọn vì có thể dùng trực tiếp nguồn 3,3 V của mạch, làm việc với mức nền 1,65 V và đưa tín hiệu điện áp quanh mức nền này đến ADC. Hai kênh trong IC của khối dòng lần lượt đệm mức nền và đệm tín hiệu đo. Băng thông và tốc độ thay đổi điện áp của toàn kênh quang còn phụ thuộc vào mạng hồi tiếp TIA và bộ lọc phía sau. [7], [9], [10]
 
 Hai mục 2.3.3.2 và 2.3.3.3 trình bày lần lượt nguyên lý của mạch đệm điện áp và mạch TIA dùng MCP6002. Cách triển khai hai mạch này được trình bày trong phần thiết kế sơ đồ nguyên lý ở Chương 3.
@@ -569,14 +569,14 @@ Hai mục 2.3.3.2 và 2.3.3.3 trình bày lần lượt nguyên lý của mạch
 
 Mạch đệm điện áp là mạch lặp lại điện áp đầu vào ở đầu ra để giảm ảnh hưởng của tải lên nguồn tín hiệu. Đầu vào (+) của op-amp lấy rất ít dòng từ nguồn tín hiệu, còn đầu ra cấp dòng cho tải từ nguồn nuôi của op-amp. Do đó, khi tải lấy dòng, dòng này được cấp từ đầu ra op-amp, nên điện áp của nguồn tín hiệu ở đầu vào (+) ít bị sụt. 
 
-![Sơ đồ mạch đệm điện áp dùng op-amp](hinh_chuong_2/2_15_mach_dem_dien_ap.png)
+![Sơ đồ mạch đệm điện áp dùng op-amp](hinh_chuong_2/2_26_mach_dem_dien_ap.png)
 
-*Hình 2.23. Sơ đồ nguyên lý mạch đệm điện áp.*
+*Hình 2.26. Sơ đồ nguyên lý mạch đệm điện áp.*
 
 Op-amp khuếch đại chênh lệch điện áp giữa đầu vào không đảo (+) và đầu vào đảo (−) để tạo ra điện áp đầu ra. Trong mô hình tuyến tính, quan hệ này được viết như sau:
 
 $$
-V_{\mathrm{out}} = A_{\mathrm{OL}}(V_+ - V_-)
+V_{\mathrm{out}} = A_{\mathrm{OL}}(V_+ - V_-)\tag{2-6}
 $$
 
 Trong đó:
@@ -585,32 +585,32 @@ Trong đó:
 - $V_+$ và $V_-$ lần lượt là điện áp ở đầu vào không đảo (+) và đầu vào đảo (−) (V).
 - $A_{\mathrm{OL}}$ là hệ số khuếch đại vòng hở của op-amp (V/V). Hệ số này thường rất lớn. Ở DC, hệ số khuếch đại vòng hở của MCP6002 khoảng $4\times10^5$ V/V. [7]
 
-Trong Hình 2.23, tín hiệu $V_{\mathrm{in}}$ được đưa vào chân (+), nên $V_+ = V_{\mathrm{in}}$. Do chân (−) nối trực tiếp với đầu ra để tạo hồi tiếp âm, hai điểm này cùng một nút mạch nên $V_- = V_{\mathrm{out}}$. [7], [8]
+Trong Hình 2.26, tín hiệu $V_{\mathrm{in}}$ được đưa vào chân (+), nên $V_+ = V_{\mathrm{in}}$. Do chân (−) nối trực tiếp với đầu ra để tạo hồi tiếp âm, hai điểm này cùng một nút mạch nên $V_- = V_{\mathrm{out}}$. [7], [8]
 
 Thay $V_+ = V_{\mathrm{in}}$ và $V_- = V_{\mathrm{out}}$ vào mô hình tuyến tính của op-amp:
 
 $$
 V_{\mathrm{out}} = A_{\mathrm{OL}}(V_{\mathrm{in}} - V_{\mathrm{out}})
 \quad\Rightarrow\quad
-V_{\mathrm{out}} = \frac{A_{\mathrm{OL}}}{1 + A_{\mathrm{OL}}}V_{\mathrm{in}}
+V_{\mathrm{out}} = \frac{A_{\mathrm{OL}}}{1 + A_{\mathrm{OL}}}V_{\mathrm{in}}\tag{2-7}
 $$
 
 Vì $A_{\mathrm{OL}}$ rất lớn nên hệ số $\frac{A_{\mathrm{OL}}}{1 + A_{\mathrm{OL}}}$ gần bằng 1. Do đó, $V_{\mathrm{out}} \approx V_{\mathrm{in}}$ trong vùng làm việc tuyến tính và $V_{\mathrm{out}} = V_{\mathrm{in}}$ trong mô hình op-amp lý tưởng.
 
 ### 2.3.3.3. Mạng hồi tiếp TIA
 
-![Mạch TIA với điện trở và tụ hồi tiếp mắc song song](hinh_chuong_2/2_16_tia_hoi_tiep_rc.png)
+![Mạch TIA với điện trở và tụ hồi tiếp mắc song song](hinh_chuong_2/2_27_tia_hoi_tiep_rc.png)
 
-*Hình 2.24. Sơ đồ nguyên lý mạch TIA với mạng hồi tiếp điện trở–tụ điện.*
+*Hình 2.27. Sơ đồ nguyên lý mạch TIA với mạng hồi tiếp điện trở–tụ điện.*
 
 **Mạng hồi tiếp TIA** (thường là một điện trở hoặc mạng linh kiện hồi tiếp trong **Bộ khuếch đại chuyển đổi trở kháng** - *Transimpedance Amplifier - TIA*) là phần mạch nối từ đầu ra trở về đầu vào của bộ khuếch đại nhằm thực hiện chức năng chuyển đổi dòng điện đầu vào (thường từ cảm biến quang, photodiode) thành tín hiệu điện áp ở đầu ra.
 
-Trong Hình 2.24, đầu vào (+) nối GND nên hồi tiếp âm giữ nút đảo (−) gần 0 V khi op-amp làm việc trong vùng tuyến tính. Do đầu vào op-amp có trở kháng cao, ở tần số thấp dòng $I_s$ chủ yếu đi từ nút đảo qua điện trở hồi tiếp $R_{\mathrm{f}}$ về đầu ra. Theo định luật Ohm, $V_- - V_{\mathrm{out}} \approx I_sR_{\mathrm{f}}$. Vì $V_- \approx 0$, ta có $V_{\mathrm{out}} \approx -I_sR_{\mathrm{f}}$. Với chiều dòng trên hình, $I_s$ càng tăng thì điện áp đầu ra càng giảm. [8], [9]
+Trong Hình 2.27, đầu vào (+) nối GND nên hồi tiếp âm giữ nút đảo (−) gần 0 V khi op-amp làm việc trong vùng tuyến tính. Do đầu vào op-amp có trở kháng cao, ở tần số thấp dòng $I_s$ chủ yếu đi từ nút đảo qua điện trở hồi tiếp $R_{\mathrm{f}}$ về đầu ra. Theo định luật Ohm, $V_- - V_{\mathrm{out}} \approx I_sR_{\mathrm{f}}$. Vì $V_- \approx 0$, ta có $V_{\mathrm{out}} \approx -I_sR_{\mathrm{f}}$. Với chiều dòng trên hình, $I_s$ càng tăng thì điện áp đầu ra càng giảm. [8], [9]
 
 Dòng đi qua điện trở hay tụ phụ thuộc vào dung kháng của tụ hồi tiếp:
 
 $$
-X_{C_{\mathrm{f}}} = \frac{1}{2\pi f C_{\mathrm{f}}}
+X_{C_{\mathrm{f}}} = \frac{1}{2\pi f C_{\mathrm{f}}}\tag{2-8}
 $$
 
 Trong đó:
@@ -629,9 +629,11 @@ Tóm lại, điện trở hồi tiếp xác định mức chuyển đổi từ d
 
 **STM32F103C8T6** là vi điều khiển của STMicroelectronics, dùng lõi xử lý Arm Cortex-M3 32 bit (vỏ LQFP-48), đảm nhiệm vai trò **node** trong đồ án. Vi điều khiển thu nhận đồng thời điện áp từ kênh đo dòng và kênh đo quang, xử lý các mẫu đo theo thời gian thực rồi gửi kết quả về Gateway qua giao tiếp nối tiếp. [11]
 
-![Vi điều khiển STM32F103C8T6 dạng LQFP-48|700](hinh_chuong_2/2_17_stm32f103c8t6_thuc_te.png)
+![Vi điều khiển STM32F103C8T6 dạng LQFP-48|700](hinh_chuong_2/2_28_stm32f103c8t6_thuc_te.png)
 
-*Hình 2.25. STM32F103C8T6 dạng LQFP-48.*
+*Hình 2.28. STM32F103C8T6 dạng LQFP-48.*
+
+*Bảng 2.7. Tóm tắt thông số kỹ thuật của vi điều khiển STM32F103C8T6. [11]*
 
 | Đặc tính kỹ thuật               | Giá trị hoặc đặc tính               | Vai trò tại node                                                            |
 | ------------------------------- | ----------------------------------- | --------------------------------------------------------------------------- |
@@ -644,8 +646,6 @@ Tóm lại, điện trở hồi tiếp xác định mức chuyển đổi từ d
 | Bộ điều khiển DMA               | 7 kênh                              | Tự động chuyển mẫu từ ADC vào SRAM, giảm tải cho CPU.                       |
 | Giao tiếp nối tiếp              | USART, SPI, I²C, CAN, USB           | Dùng USART giao tiếp với IC MAX3485 để truyền dữ liệu qua RS-485.           |
 | Giao diện nạp và gỡ lỗi         | SWD (Serial Wire Debug)             | Nạp chương trình và gỡ lỗi trực tiếp cho node.                              |
-
-*Bảng 2.7. Tóm tắt thông số kỹ thuật của vi điều khiển STM32F103C8T6. [11]*
 
 **Cơ chế lấy mẫu Timer–ADC–DMA:** Trong node, ba ngoại vi này phối hợp thu nhận mẫu tự động để giảm tải CPU và giữ chu kỳ lấy mẫu đồng đều: [11], [12]
 
@@ -661,9 +661,9 @@ Tóm lại, điện trở hồi tiếp xác định mức chuyển đổi từ d
 
 MAX3485 là IC thu phát RS-485 bán song công (dùng chung cặp dây A/B, luân phiên phát và nhận) hoạt động ở nguồn 3,3 V. IC chuyển đổi hai chiều giữa tín hiệu UART của vi điều khiển và tín hiệu vi sai trên đường truyền A/B. [13]
 
-![IC thu phát MAX3485ESA](hinh_chuong_2/2_18_max3485esa_sop8.png)
+![IC thu phát MAX3485ESA](hinh_chuong_2/2_29_max3485esa_sop8.png)
 
-*Hình 2.26. IC MAX3485ESA dạng SOIC-8.*
+*Hình 2.29. IC MAX3485ESA dạng SOIC-8.*
 
 **Ngưỡng phân biệt bit:** Khi /RE ở mức 0, bộ thu được bật. Bit đưa ra chân RO được xác định từ hiệu điện áp $V_{\mathrm{AB}} = V_{\mathrm{A}} - V_{\mathrm{B}}$. [13]
 
@@ -676,6 +676,8 @@ MAX3485 là IC thu phát RS-485 bán song công (dùng chung cặp dây A/B, lu�
 - **Mức 0 – Nhận:** DE ở mức 0 nên bộ phát nhả đường dây A/B để thiết bị bên kia phát. /RE ở mức 0 nên bộ thu đọc tín hiệu A/B và đưa dữ liệu ra RO.
 - **Mức 1 – Phát:** DE ở mức 1 nên bộ phát đưa dữ liệu từ DI lên A/B. /RE ở mức 1 nên bộ thu tắt, tránh nhận lại dữ liệu do chính IC đang phát.
 
+*Bảng 2.8. Chức năng các chân của IC thu phát MAX3485. [13]*
+
 | Chân IC | Tên tín hiệu | Tên đầy đủ tiếng Anh         | Chức năng                                                   |
 | ------- | ------------ | ---------------------------- | ----------------------------------------------------------- |
 | 1       | RO           | Receiver Output              | Đầu ra dữ liệu của bộ thu, đưa về chân RX của UART.         |
@@ -687,15 +689,15 @@ MAX3485 là IC thu phát RS-485 bán song công (dùng chung cặp dây A/B, lu�
 | 7       | B            | Inverting Bus Terminal       | Đầu tín hiệu vi sai đảo, dùng chung khi phát và nhận.       |
 | 8       | VCC          | Positive Supply Voltage      | Chân cấp nguồn 3,3 V.                                       |
 
-*Bảng 2.8. Chức năng các chân của IC thu phát MAX3485. [13]*
-
 ### 2.3.5.2. Module MAX3485
 
 Module MAX3485 là bo chuyển đổi UART–RS-485 dùng để kết nối cổng UART của vi điều khiển với cặp dây A/B. Ký hiệu RXD/TXD trên bo đặt theo chiều dữ liệu của module và đã được đối chiếu thông mạch với các chân IC theo datasheet (Bảng 2.9). [13]
 
-![Hai mặt của module MAX3485](hinh_chuong_2/2_19_module_max3485_rs485_v205_mat_ic_tren.png)
+![Hai mặt của module MAX3485](hinh_chuong_2/2_30_module_max3485_rs485_v205_mat_ic_tren.png)
 
-*Hình 2.27. Hai mặt của module MAX3485.*
+*Hình 2.30. Hai mặt của module MAX3485.*
+
+*Bảng 2.9. Đối chiếu chân module MAX3485 với chân IC và chức năng.*
 
 | Chân module | Chân tương ứng trên IC MAX3485 | Chức năng                              |
 | ----------- | ------------------------------ | -------------------------------------------------- |
@@ -707,15 +709,15 @@ Module MAX3485 là bo chuyển đổi UART–RS-485 dùng để kết nối cổ
 | A           | A (6)                          | Nối với dây A của đường truyền RS-485.             |
 | B           | B (7)                          | Nối với dây B của đường truyền RS-485.             |
 
-*Bảng 2.9. Đối chiếu chân module MAX3485 với chân IC và chức năng.*
-
 ## 2.3.6. ESP32 DevKit V1
 
 ESP32 DevKit V1 là bo phát triển sử dụng vi điều khiển ESP32, đảm nhiệm vai trò **bên nhận (Gateway)** trong đồ án. Vi điều khiển ESP32 dùng lõi xử lý Xtensa LX6 32 bit. [15] Bo nhận bản tin từ node qua cổng UART nối với module MAX3485, xử lý và đẩy dữ liệu lên máy tính giám sát qua cổng USB–UART tích hợp. [15], [24]
 
-![Bo ESP32 DevKit V1 dùng cổng USB Type-C](hinh_chuong_2/2_20_esp32_devkit_v1_thuc_te.png)
+![Bo ESP32 DevKit V1 dùng cổng USB Type-C](hinh_chuong_2/2_31_esp32_devkit_v1_thuc_te.png)
 
-*Hình 2.28. ESP32 DevKit V1 với cổng USB Type-C.*
+*Hình 2.31. ESP32 DevKit V1 với cổng USB Type-C.*
+
+*Bảng 2.10. Tóm tắt thông số kỹ thuật của ESP32 DevKit V1 và vai trò tại bên nhận. [15], [24]*
 
 | Đặc tính kỹ thuật | Giá trị / Đặc tính | Vai trò tại bên nhận (Gateway) |
 | --- | --- | --- |
@@ -726,16 +728,16 @@ ESP32 DevKit V1 là bo phát triển sử dụng vi điều khiển ESP32, đả
 | Cổng USB–UART tích hợp | USB Type-C | Cấp nguồn cho bo và truyền dữ liệu trực tiếp lên máy tính giám sát. |
 | Kết nối không dây | Wi-Fi 802.11 b/g/n, Bluetooth | Sẵn sàng mở rộng gửi cảnh báo hoặc giám sát từ xa. |
 
-*Bảng 2.10. Tóm tắt thông số kỹ thuật của ESP32 DevKit V1 và vai trò tại bên nhận. [15], [24]*
-
 **Cơ chế xử lý tại Gateway:** ESP32 DevKit V1 dùng một bộ UART phần cứng để nhận gói tin từ module MAX3485 (đồng thời điều khiển chân chọn chiều thu/phát), kiểm tra tính toàn vẹn dữ liệu trong bộ đệm SRAM rồi chuyển tiếp qua cổng USB–UART lên máy tính giám sát. Nhờ tách riêng hai giao diện nối tiếp và có sẵn kết nối không dây, hệ thống vừa đảm bảo truyền nhận ổn định tại chỗ vừa sẵn sàng mở rộng giám sát từ xa. [15], [24]
 
 ## 2.3.7. IC ổn áp LD1117S33TR
 
-![IC ổn áp LD1117S33TR dạng SOT-223](hinh_chuong_2/2_21_ld1117s33tr.png)
-*Hình 2.29. IC ổn áp LD1117S33TR.*
+![IC ổn áp LD1117S33TR dạng SOT-223](hinh_chuong_2/2_32_ld1117s33tr.png)
+*Hình 2.32. IC ổn áp LD1117S33TR.*
 
 LD1117S33TR là IC ổn áp tuyến tính sụt áp thấp (LDO) của STMicroelectronics. Với đầu vào 5 V, IC hạ điện áp xuống 3,3 V và giữ đầu ra ổn định khi dòng tải thay đổi.
+
+*Bảng 2.11. Thông số kỹ thuật của IC ổn áp LD1117S33TR.*
 
 | Thông số                                    | Giá trị                                         | Ý nghĩa áp dụng trong đồ án                                                                                                                                                    |
 | ------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -745,12 +747,12 @@ LD1117S33TR là IC ổn áp tuyến tính sụt áp thấp (LDO) của STMicroel
 | Dòng ra tối đa ($I_{\mathrm{OUT}}$)         | 800 mA                                          | Dòng điện tối đa IC có thể cấp cho tải. Dòng sử dụng thực tế phụ thuộc vào khả năng tản nhiệt.                                                                                 |
 | Bảo vệ tích hợp                             | Quá dòng & quá nhiệt ($\sim 150^\circ\text{C}$) | Tự ngắt khi sự cố quá tải hoặc quá nhiệt.                                                                                                                                      |
 
-*Bảng 2.11. Thông số kỹ thuật của IC ổn áp LD1117S33TR.*
-
 
 Công suất tỏa nhiệt trên IC ổn áp được ước tính theo công thức:
 
-$$P_{\mathrm{tỏa\ nhiệt}} \approx (V_{\mathrm{in}} - V_{\mathrm{out}})I_{\mathrm{tải}}$$
+$$
+P_{\mathrm{tỏa\ nhiệt}} \approx (V_{\mathrm{in}} - V_{\mathrm{out}})I_{\mathrm{tải}}\tag{2-9}
+$$
 
 Trong đó:
 
@@ -761,7 +763,9 @@ Trong đó:
 
 **Giới hạn công suất tỏa nhiệt.** Theo datasheet của STMicroelectronics, nhiệt độ mối nối bên trong chip LD1117S33TR khi hoạt động không được vượt quá 125 °C. Từ giới hạn nhiệt độ này, có thể ước tính công suất tỏa nhiệt tối đa theo công thức:
 
-$$P_{\max} \approx \frac{T_{\mathrm{J,max}}-T_{\mathrm{A}}}{R_{\theta\mathrm{JA}}}$$
+$$
+P_{\max} \approx \frac{T_{\mathrm{J,max}}-T_{\mathrm{A}}}{R_{\theta\mathrm{JA}}}\tag{2-10}
+$$
 
 Trong đó:
 
@@ -774,9 +778,9 @@ Ví dụ, với môi trường 25 °C và điện trở nhiệt tham khảo 110 
 
 Theo datasheet của STMicroelectronics, cần mắc tụ tối thiểu 10 µF giữa chân $V_{\mathrm{OUT}}$ và GND. Tụ nạp hoặc xả khi dòng tải thay đổi đột ngột, giúp điện áp đầu ra ít dao động trong lúc IC điều chỉnh. 
 
-![Mạch ứng dụng LD1117](hinh_chuong_2/2_22_mach_ung_dung_ld1117.png)
+![Mạch ứng dụng LD1117](hinh_chuong_2/2_33_mach_ung_dung_ld1117.png)
 
-*Hình 2.30. Mạch ứng dụng LD1117 phiên bản điện áp đầu ra cố định.*
+*Hình 2.33. Mạch ứng dụng LD1117 phiên bản điện áp đầu ra cố định.*
 
 ## 2.3.8. Linh kiện phụ trợ
 
@@ -790,9 +794,9 @@ Theo datasheet của STMicroelectronics, cần mắc tụ tối thiểu 10 µF g
 - **Đặt mức logic mặc định:** Điện trở kéo xuống giữ các chân cấu hình và điều khiển ở mức logic thấp khi chưa có tín hiệu điều khiển.
 - **Ổn định đường truyền RS-485:** Các điện trở phân cực tạo mức chờ trên hai dây A/B khi không có bộ phát hoạt động. Điện trở kết thúc giúp giảm phản xạ tín hiệu. [17], [36]
 
-![Điện trở](hinh_chuong_2/2_23_dien_tro.png)
+![Điện trở](hinh_chuong_2/2_34_dien_tro.png)
 
-*Hình 2.31. Điện trở SMD*
+*Hình 2.34. Điện trở SMD*
 
 ### 2.3.8.2. Tụ điện
 
@@ -800,11 +804,11 @@ Tụ điện là linh kiện thụ động tích trữ năng lượng dưới d�
 
 Trong đồ án, **tụ gốm nhiều lớp (MLCC)** dùng để lọc nhiễu nguồn, tạo mạch lọc RC cho tín hiệu đo và làm tụ tải cho thạch anh. **Tụ tantalum** giúp ổn định điện áp ở đầu vào và đầu ra của IC ổn áp LDO. [19], [20], [26]
 
-![Các loại tụ điện SMD](hinh_chuong_2/2_24_tu_dien_smd.png)
+![Các loại tụ điện SMD](hinh_chuong_2/2_35_tu_dien_smd.png)
 
-*Hình 2.32. Một số dạng tụ điện dán (SMD) và ký hiệu trên sơ đồ.*
+*Hình 2.35. Một số dạng tụ điện dán (SMD) và ký hiệu trên sơ đồ.*
 
-Từ trái sang phải trong Hình 2.32:
+Từ trái sang phải trong Hình 2.35:
 
 - **Tụ gốm MLCC:** Gồm nhiều lớp gốm cách điện xen kẽ các điện cực kim loại. Tụ nhỏ, không phân cực và lọc nhiễu cao tần tốt. Một số loại giảm điện dung khi đặt điện áp một chiều. Ký hiệu trong hình gồm hai bản thẳng song song.
 - **Tụ điện phân nhôm:** Gồm lá nhôm, lớp oxit cách điện và chất điện phân. Tụ có điện dung lớn, thường dùng để lọc gợn nguồn. Tụ có phân cực và tuổi thọ giảm khi làm việc ở nhiệt độ cao. Trong hình, bản thẳng là cực dương và bản cong là cực âm.
@@ -821,25 +825,25 @@ Thạch anh YXC YSX531SL 8 MHz là linh kiện cộng hưởng thụ động. Ti
 - **Giúp giữ chu kỳ lấy mẫu ổn định:** Xung nhịp hệ thống là cơ sở để định thời bộ Timer. Xung nhịp ổn định giúp Timer kích ADC đều đặn theo chu kỳ đã đặt. [11], [12]
 - **Phù hợp để gắn trên PCB:** Vỏ dán SMD 5,0 × 3,2 mm có kích thước gọn và hàn trực tiếp lên bề mặt bo.
 
-![Thạch anh YXC YSX531SL](hinh_chuong_2/2_25_thach_anh_ysx531sl.png)
+![Thạch anh YXC YSX531SL](hinh_chuong_2/2_36_thach_anh_ysx531sl.png)
 
-*Hình 2.33. Thạch anh thụ động YXC YSX531SL 8 MHz.*
+*Hình 2.36. Thạch anh thụ động YXC YSX531SL 8 MHz.*
 
 ### 2.3.8.4. Nút nhấn 2 chân 3 × 6 × 2,5 mm
 
 Nút nhấn là công tắc cơ khí thường hở, chỉ đóng tiếp điểm khi có lực nhấn. Trong đồ án, nút nhấn 2 chân kích thước nhỏ gọn **3 × 6 × 2,5 mm** được dùng cho mạch **Reset** của STM32F103C8T6 (kéo chân NRST xuống mức thấp để khởi động lại vi điều khiển khi cần), đồng thời có thể mở rộng làm nút thao tác người dùng hoặc kích hoạt chế độ kiểm thử. [2], [34]
 
-![Nút nhấn hai chân](hinh_chuong_2/2_26_nut_nhan.png)
+![Nút nhấn hai chân](hinh_chuong_2/2_37_nut_nhan.png)
 
-*Hình 2.34. Nút nhấn 2 chân 3 × 6 × 2,5 mm.*
+*Hình 2.37. Nút nhấn 2 chân 3 × 6 × 2,5 mm.*
 
 ### 2.3.8.5. Adapter 5 V DC, 2 A
 
 Adapter AC–DC là bộ nguồn chuyển điện xoay chiều thành điện một chiều. Đồ án dùng adapter 5 V DC, 2 A để cấp nguồn cho PCB Node qua jack DC 5,5 × 2,1 mm.
 
-![Adapter 5 V DC, 2 A](hinh_chuong_2/2_27_adapter_5v_2a.png)
+![Adapter 5 V DC, 2 A](hinh_chuong_2/2_38_adapter_5v_2a.png)
 
-*Hình 2.35. Adapter 5 V DC, 2 A.*
+*Hình 2.38. Adapter 5 V DC, 2 A.*
 
 ### 2.3.8.6. Jack DC cái 5,5 × 2,1 mm
 
@@ -848,74 +852,82 @@ Jack DC cái là đầu nối tiếp nhận phích nguồn DC. Kích thước 5,
 - **PCB Node** dùng jack DC cái ba chân hàn trực tiếp lên bo để nhận nguồn 5 V DC từ adapter.
 - **Bộ tải thử** dùng jack DC cái có cầu đấu Domino hai cực để nối đầu ra 12 V AC của biến áp với dây mạch tải.
 
-![Jack DC cái ba chân gắn PCB](hinh_chuong_2/2_28_jack_dc_55x21.png)
+![Jack DC cái ba chân gắn PCB](hinh_chuong_2/2_39_jack_dc_55x21.png)
 
-*Hình 2.36. Jack DC cái ba chân dùng trên PCB Node.*
+*Hình 2.39. Jack DC cái ba chân dùng trên PCB Node.*
 
-![Jack DC cái có đầu nối Domino hai cực](hinh_chuong_2/2_29_jack_dc_domino.png)
+![Jack DC cái có đầu nối Domino hai cực](hinh_chuong_2/2_40_jack_dc_domino.png)
 
-*Hình 2.37. Jack DC cái có cầu đấu Domino dùng cho bộ tải thử.*
+*Hình 2.40. Jack DC cái có cầu đấu Domino dùng cho bộ tải thử.*
 
 ### 2.3.8.7. Header
 
 Header là đầu nối dạng hàng chân tiêu chuẩn (2,54 mm) dùng để kết nối bo mạch với cáp hoặc thiết bị ngoại vi bên ngoài. Trong đồ án, header được dùng làm **cổng nạp và gỡ lỗi SWD** (đưa các chân SWDIO, SWCLK, GND, 3V3 ra ngoài để kết nối với mạch nạp ST-Link V2) và dự phòng mở rộng giao tiếp khi thử nghiệm. [35]
 
-![Header SWD](hinh_chuong_2/2_30_header_swd.png)
+![Header SWD](hinh_chuong_2/2_41_header_swd.png)
 
-*Hình 2.38. Đầu nối hàng chân header 2,54 mm.*
+*Hình 2.41. Đầu nối hàng chân header 2,54 mm.*
 
-### 2.3.8.8. Cầu đấu
-
-Cầu đấu (terminal block) là đầu nối kẹp vít giúp cố định dây dẫn chắc chắn và dễ tháo lắp trên bo mạch. Đồ án sử dụng dòng **cầu đấu KF128**, gồm **loại 2 cực** để đấu hai dây thứ cấp của biến dòng CT và **loại 3 cực** để đấu các dây A, B, GND của đường truyền RS-485. [33]
-
-![Cầu đấu KF128](hinh_chuong_2/2_31_cau_dau_kf128.png)
-
-*Hình 2.39. Cầu đấu dây KF128 (terminal block).*
-
-### 2.3.8.9. ST-Link V2
+### 2.3.8.8. ST-Link V2
 
 ST-Link V2 (ST-LINK/V2) là thiết bị nạp chương trình và gỡ lỗi cho các vi điều khiển STM32. Thiết bị kết nối với máy tính qua USB và giao tiếp với STM32F103C8T6 qua SWD (Serial Wire Debug). SWD dùng hai đường tín hiệu chính là SWDIO để trao đổi dữ liệu hai chiều và SWCLK để đồng bộ quá trình truyền.
 
 Khi nạp, ST-Link V2 chuyển chương trình từ máy tính vào bộ nhớ Flash của vi điều khiển. Khi gỡ lỗi, thiết bị cho phép dừng chương trình tại điểm đặt trước, chạy từng bước và kiểm tra giá trị thanh ghi hoặc bộ nhớ.
-![Thiết bị nạp và gỡ lỗi ST-Link V2](hinh_chuong_2/2_32_st_link_v2.png)
+![Thiết bị nạp và gỡ lỗi ST-Link V2](hinh_chuong_2/2_42_st_link_v2.png)
 
-*Hình 2.40. Thiết bị nạp và gỡ lỗi ST-Link V2.*
+*Hình 2.42. Thiết bị nạp và gỡ lỗi ST-Link V2.*
 
-### 2.3.8.10. Bộ chuyển đổi USB–RS-485 CH340
+### 2.3.8.9. Cầu đấu
+
+Cầu đấu (terminal block) là đầu nối kẹp vít giúp cố định dây dẫn chắc chắn và dễ tháo lắp trên bo mạch. Đồ án sử dụng dòng **cầu đấu KF128**, gồm **loại 2 cực** để đấu hai dây thứ cấp của biến dòng CT và **loại 3 cực** để đấu các dây A, B, GND của đường truyền RS-485. [33]
+
+![Cầu đấu KF128](hinh_chuong_2/2_43_cau_dau_kf128.png)
+
+*Hình 2.43. Cầu đấu dây KF128 (terminal block).*
+
+### 2.3.8.10. Cáp tín hiệu xoắn cặp RS-485
+
+Cáp tín hiệu RS-485 dùng cấu trúc cặp dây xoắn giúp giảm nhiễu điện từ trên hai đường tín hiệu vi sai A/B, kết hợp lớp chống nhiễu bên ngoài để hạn chế nhiễu xuyên từ môi trường. Trong đồ án, cáp RS-485 mã RBTF-2P22L2 (2 cặp xoắn / 4 lõi, cỡ dây 22 AWG, tiết diện 0,32 mm², hai lớp chống nhiễu gồm màng nhôm và lưới bện, đường kính ngoài 7,6 mm, trở kháng đặc trưng 120 Ω) được dùng để truyền cặp tín hiệu vi sai A/B và nối dây GND tham chiếu giữa Node và Gateway.
+
+![Cáp tín hiệu xoắn cặp RS-485 RBTF-2P22L2](hinh_chuong_2/2_44_cap_tin_hieu_rs485_rbtf_2p22l2.png)
+
+*Hình 2.44. Cáp tín hiệu xoắn cặp RS-485 RBTF-2P22L2.*
+
+### 2.3.8.11. Bộ chuyển đổi USB–RS-485 CH340
 
 Bộ chuyển đổi USB–RS-485 cho phép máy tính gửi và nhận dữ liệu trên đường RS-485. CH340 chuyển đổi giữa USB và UART, còn mạch thu phát RS-485 chuyển đổi giữa UART và tín hiệu vi sai trên cặp dây A/B.
 
 Đồ án dùng bộ chuyển đổi này để nối laptop trực tiếp với cổng RS-485 của Node khi kiểm tra truyền thông.
 
-![Bộ chuyển đổi USB–RS-485 CH340](hinh_chuong_2/2_33_usb_rs485_ch340.png)
+![Bộ chuyển đổi USB–RS-485 CH340](hinh_chuong_2/2_45_usb_rs485_ch340.png)
 
-*Hình 2.41. Bộ chuyển đổi USB–RS-485 CH340.*
+*Hình 2.45. Bộ chuyển đổi USB–RS-485 CH340.*
 
-### 2.3.8.11. Adapter AC–AC Jameco ReliaPro 12VAC15A
+### 2.3.8.12. Adapter AC–AC Jameco ReliaPro 12VAC15A
 
 Adapter AC–AC là bộ nguồn dùng biến áp để hạ điện áp xoay chiều. Đồ án dùng adapter Jameco ReliaPro 12VAC15A để cấp nguồn cho bộ tải thử biến dòng CT. Đầu ra danh định ghi trên nhãn là 12 V AC, 1,5 A.
 
-![Adapter AC–AC Jameco ReliaPro 12VAC15A](hinh_chuong_2/2_34_jameco_12vac.png)
+![Adapter AC–AC Jameco ReliaPro 12VAC15A](hinh_chuong_2/2_46_jameco_12vac.png)
 
-*Hình 2.42. Adapter AC–AC Jameco ReliaPro 12VAC15A.*
+*Hình 2.46. Adapter AC–AC Jameco ReliaPro 12VAC15A.*
 
-### 2.3.8.12. Điện trở sứ 50 Ω, 25 W
+### 2.3.8.13. Điện trở sứ 50 Ω, 25 W
 
 Điện trở sứ công suất chuyển điện năng thành nhiệt khi có dòng chạy qua. Đồ án dùng điện trở sứ 50 Ω, 25 W cho các nhánh tải để tạo các mức dòng AC khi kiểm thử biến dòng CT.
 
-![Điện trở sứ 50 Ω, 25 W](hinh_chuong_2/2_35_dien_tro_su_50ohm.png)
+![Điện trở sứ 50 Ω, 25 W](hinh_chuong_2/2_47_dien_tro_su_50ohm.png)
 
-*Hình 2.43. Điện trở sứ 50 Ω, 25 W.*
+*Hình 2.47. Điện trở sứ 50 Ω, 25 W.*
 
-### 2.3.8.13. Dây điện bọc silicone
+### 2.3.8.14. Dây điện bọc silicone
 
 Dây điện bọc silicone có lớp cách điện mềm, phù hợp khi cần đi dây gần nguồn nhiệt. AWG là thang cỡ dây dẫn. Số AWG càng nhỏ thì tiết diện lõi dẫn càng lớn.
 
 Đồ án dùng dây silicone 20 AWG để nối các nhánh điện trở trong bộ tải thử 12 V AC.
 
-![Dây điện bọc silicone](hinh_chuong_2/2_36_day_silicone_awg.png)
+![Dây điện bọc silicone](hinh_chuong_2/2_48_day_silicone_awg.png)
 
-*Hình 2.44. Dây điện bọc silicone.*
+*Hình 2.48. Dây điện bọc silicone.*
 
 # 2.4. Giới thiệu phần mềm thiết kế mạch Altium Designer
 
@@ -923,9 +935,9 @@ Dây điện bọc silicone có lớp cách điện mềm, phù hợp khi cần 
 
 Altium Designer là phần mềm thiết kế mạch điện tử do Altium Limited phát triển. Công ty này do Nick Martin thành lập năm 1985 tại Hobart, Australia. Sản phẩm ban đầu của công ty là Protel PCB, một công cụ thiết kế mạch in và là tiền thân của Altium Designer. [45]
 
-![Biểu trưng Altium Designer](hinh_chuong_2/2_37_altium-designer-21.png)
+![Biểu trưng Altium Designer](hinh_chuong_2/2_49_altium-designer-21.png)
 
-*Hình 2.45. Biểu trưng Altium Designer.*
+*Hình 2.49. Biểu trưng Altium Designer.*
 
 Phần mềm tích hợp vẽ sơ đồ nguyên lý, quản lý thư viện linh kiện, bố trí và đi dây PCB, kiểm tra luật thiết kế và xuất dữ liệu gia công. Chương 3 trình bày quá trình thiết kế PCB Node hai lớp trên Altium Designer **21.3.2**, từ sơ đồ nguyên lý đến bộ tệp Gerber và NC Drill. [46]
 
@@ -1047,7 +1059,7 @@ Những nội dung này là cơ sở trực tiếp để triển khai thiết k�
 
 [65] *Phân tích phương án và lựa chọn công nghệ truyền tin*, mục 2.5.1 của báo cáo mẫu về giám sát sạt lở, Hình 2.7 và Hình 2.8, ảnh trích do người dùng cung cấp.
 
-[66] *TCP/IP Layers – Protocols (Examples)*, ảnh đính kèm do người dùng cung cấp cho Hình 2.14.
+[66] *TCP/IP Layers – Protocols (Examples)*, ảnh đính kèm do người dùng cung cấp cho Hình 2.17.
 
 [67] Microchip Technology, [*Getting Started – USART*](https://ww1.microchip.com/downloads/en/DeviceDoc/USART.pdf#page=5), 2001, tr. 5, hình dạng sóng truyền nối tiếp 8 bit.
 
@@ -1063,10 +1075,10 @@ Những nội dung này là cơ sở trực tiếp để triển khai thiết k�
 
 [74] Arm, [*An Open Approach to IoT for Cortex-M*](https://www.arm.com/-/media/arm%20developer%20community/pdf/iot/arm-open-iot-platform-approach.pdf#page=2), 2020, Hình 1.
 
-[75] NDLA, [*Bussnettverk*](https://ndla.no/r/energi--og-styresystemer-el-ele-vg1/bussnettverk/c5741cff73), nguồn Hình 2.11a.
+[75] NDLA, [*Bussnettverk*](https://ndla.no/r/energi--og-styresystemer-el-ele-vg1/bussnettverk/c5741cff73), nguồn Hình 2.12.
 
-[76] Belden, [*9841 – Industrial Protocol / Data Bus Cable*](https://catalog.belden.com/index.cfm?event=pd&p=PF_9841&tab=downloads), nguồn Hình 2.11b.
+[76] Belden, [*9841 – Industrial Protocol / Data Bus Cable*](https://catalog.belden.com/index.cfm?event=pd&p=PF_9841&tab=downloads), nguồn Hình 2.13.
 
 [77] P. Sethi và S. R. Sarangi, [*Internet of Things: Architectures, Protocols, and Applications*](https://doi.org/10.1155/2017/9324035), *Journal of Electrical and Computer Engineering*, 2017, mục 2.1, mô hình IoT ba lớp.
 
-[78] mPython, [*Tài liệu mPython 2.0.1*](https://mpython.readthedocs.io/zh-cn/v2.0.1/tutorials/advance/iot/index.html), mục 8.1.3 về kiến trúc IoT, nguồn Hình 2.13.
+[78] mPython, [*Tài liệu mPython 2.0.1*](https://mpython.readthedocs.io/zh-cn/v2.0.1/tutorials/advance/iot/index.html), mục 8.1.3 về kiến trúc IoT, nguồn Hình 2.16.

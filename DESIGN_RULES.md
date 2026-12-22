@@ -86,7 +86,7 @@ Khi viết yêu cầu, đồng thời xác định cách xác nhận. Khi viết
 - Trong Node/Gateway, nhóm theo khối nguồn nếu có, MCU, dòng, quang và truyền thông. Không tạo khối không có trong thiết bị.
 - Phần bên ngoài gồm nguồn cấp, dây, tải thử, nguồn sáng, dụng cụ và dự phòng; ghi trực tiếp chức năng trong hệ thống hoặc phép kiểm thử.
 - Tài liệu báo cáo trình bày độc lập với giai đoạn dựng thử module; tài liệu module nháp không đưa vào báo cáo. Không mô tả linh kiện hoặc thiết bị trong báo cáo bằng các cụm “dùng lại”, “tái sử dụng”, “vẫn dùng”, “tiếp tục dùng” từ giai đoạn module; chỉ nêu cấu hình, chức năng và kết nối hiện tại.
-- Mỗi bảng trong báo cáo có số và tên đặt ngay dưới bảng, viết nghiêng theo mẫu *Bảng 3.1. Tên bảng.* Đánh số theo chương và thứ tự xuất hiện, bắt đầu từ 1 ở mỗi chương. Khi chèn, xóa hoặc di chuyển bảng, cập nhật số các bảng liên quan và mọi dẫn chiếu đến chúng trong báo cáo.
+- Mỗi bảng trong báo cáo có số và tên đặt ngay trên bảng, viết nghiêng theo mẫu *Bảng 3.1. Tên bảng.* Đánh số theo chương và thứ tự xuất hiện, bắt đầu từ 1 ở mỗi chương. Khi chèn, xóa hoặc di chuyển bảng, cập nhật số các bảng liên quan và mọi dẫn chiếu đến chúng trong báo cáo.
 - Ghi chú trong bảng phải ngắn, dùng từ dễ hiểu. Không lặp lại cả hướng dẫn đấu dây trong ô ghi chú.
 - Giữ đủ linh kiện phụ trợ; phân biệt lắp cố định, có điều kiện và dự phòng. Không cộng trùng linh kiện đã có trên bo hoặc đếm một thiết bị nhiều lần.
 - Khi yêu cầu bảng mua bổ sung, dùng bốn cột: **Linh kiện cần bổ sung | Giai đoạn phục vụ | Số lượng mua mới | Lý do**.

@@ -4,6 +4,8 @@
 
 Bảng 4.1 tổng hợp các yêu cầu đối với phần mềm, từ thu tín hiệu đo đến hiển thị và lưu kết quả. Mỗi yêu cầu đi kèm phương thức xác nhận khi kiểm thử [37].
 
+*Bảng 4.1. Yêu cầu thiết kế, phương thức xác nhận và kết quả cần đạt.*
+
 | Tính năng             | Yêu cầu thiết kế                                         | Phương thức xác nhận                                                                           | Kết quả cần đạt                                              |
 | --------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | Lấy mẫu               | Node thu một mẫu dòng và một mẫu quang trong mỗi lượt.   | Dùng máy hiện sóng kiểm tra tần số lấy mẫu. Kiểm số mẫu từng kênh trong bản ghi trên máy tính. | Hai kênh được lấy mẫu đúng tần số, đủ mẫu và đúng thứ tự.    |
@@ -12,8 +14,6 @@ Bảng 4.1 tổng hợp các yêu cầu đối với phần mềm, từ thu tín
 | Cảnh báo              | Phát cảnh báo khi đủ điều kiện dòng và quang.            | Dùng tải thử và LED để tạo từng điều kiện riêng rồi thử kết hợp. Xem cảnh báo trên máy tính.   | Cảnh báo xuất hiện đúng ở các ca đủ điều kiện.               |
 | Truyền và lưu dữ liệu | Gateway chuyển bản tin đo và bản tin sự kiện từ Node đến máy tính để lưu. | Dùng phần mềm trên máy tính thu dữ liệu qua USB và so với bản tin Node gửi. | Máy tính lưu đủ và đúng các bản tin hợp lệ. |
 | Giám sát IoT          | Hiển thị số liệu và cảnh báo qua mạng.                   | Ngắt rồi khôi phục Wi-Fi hoặc máy chủ MQTT. So dashboard và số thứ tự bản tin ghi qua USB.   | USB tiếp tục ghi. Dashboard báo mất cập nhật rồi hiển thị đúng dữ liệu mới. |
-
-*Bảng 4.1. Yêu cầu thiết kế, phương thức xác nhận và kết quả cần đạt.*
 
 Các yêu cầu về thu nhận tín hiệu, cảnh báo và giám sát ở Bảng 4.1 được cụ thể hóa trong kiến trúc Node–Gateway ở mục 4.2. Kiến trúc này xác định nhiệm vụ của từng thiết bị và đường đi của dữ liệu, làm cơ sở cho thiết kế chi tiết, lập trình và kiểm thử ở các mục sau.
 
@@ -66,12 +66,12 @@ Mũi tên hai chiều giữa các lớp trong Hình 4.1 biểu diễn hướng t
 
 Hệ thống Node–Gateway sử dụng kiến trúc Super Loop thay vì FreeRTOS do luồng xử lý tuần tự, ít tác vụ và không tranh chấp tài nguyên. FreeRTOS là hệ điều hành thời gian thực phổ biến trên vi điều khiển, phù hợp khi hệ thống có nhiều tác vụ chạy đồng thời cần lập lịch và đồng bộ [50]. Ngược lại, Super Loop chạy các bước lần lượt trong một vòng lặp mà không cần bộ lập lịch, nên đáp ứng đủ yêu cầu của hệ thống mà gọn hơn, không tốn thêm bộ nhớ và độ phức tạp cho lập lịch.
 
+*Bảng 4.2. Lựa chọn cách tổ chức chương trình cho Node và Gateway.*
+
 | Thiết bị | Phương án | Lý do lựa chọn |
 |---|---|---|
 | Node | Super Loop kết hợp ngắt | Việc lấy mẫu do phần cứng ngoại vi đảm nhiệm và báo ngắt khi có dữ liệu mới. Vòng lặp chính chỉ xử lý tín hiệu và xét điều kiện cảnh báo lần lượt trên dữ liệu đó. Các bước nối tiếp nhau trên cùng một luồng dữ liệu, không tranh chấp tài nguyên nên phù hợp với Super Loop. |
 | Gateway | Super Loop | Hai tác vụ đưa dữ liệu ra là lưu về máy tính và giám sát qua mạng đều ngắn. Phần truyền qua mạng do thư viện đảm nhiệm, vòng lặp chỉ bàn giao bản tin rồi quay lại nhận dữ liệu từ Node. Hai tác vụ không tranh chấp tài nguyên nên không cần cơ chế đồng bộ của RTOS; khi mạng gián đoạn, Gateway vẫn nhận bản tin và lưu về máy tính. |
-
-*Bảng 4.2. Lựa chọn cách tổ chức chương trình cho Node và Gateway.*
 
 # 4.3. Tổ chức phần mềm
 
@@ -87,6 +87,8 @@ Phần mềm cho cả Node và Gateway được phát triển trên Visual Studi
 
 Tệp `platformio.ini` dùng để khai báo cách biên dịch và nạp chương trình cho Node và Gateway, gồm các thông số trong Bảng 4.3.
 
+*Bảng 4.3. Cấu hình biên dịch và nạp firmware của Node và Gateway.*
+
 | Thuộc tính | `[env:node]` | `[env:gateway]` | Ý nghĩa |
 |---|---|---|---|
 | `platform` | `ststm32` | `espressif32` | Nền tảng vi điều khiển |
@@ -96,9 +98,7 @@ Tệp `platformio.ini` dùng để khai báo cách biên dịch và nạp chươ
 | `monitor_speed` | 115200 baud | 115200 baud | Tốc độ cổng nối tiếp trong Serial Monitor |
 | `build_src_filter` | `-<*> +<node/> +<common/>` | `-<*> +<gateway/> +<common/>` | Thư mục mã được biên dịch |
 
-*Bảng 4.3. Cấu hình biên dịch và nạp firmware của Node và Gateway.*
-
-Gateway mở cổng UART0 nối với bộ chuyển USB–UART ở 115200 baud, nên `monitor_speed` phải đặt cùng tốc độ để máy tính đọc đúng dữ liệu. Đường RS-485 được cấu hình riêng trong `config.h` ở cả hai đầu và cũng dùng 115200 baud, 8N1. Theo (4.13), một khung dài tối đa 128 byte truyền hết khoảng 11,1 ms, chiếm khoảng 11% chu kỳ gửi bản tin đo 100 ms. Nếu dùng 9600 baud, khung cùng kích thước mất khoảng 133 ms, dài hơn một chu kỳ báo cáo. Mức 115200 baud chừa thời gian trên đường truyền để gửi thêm bản tin cảnh báo.
+Gateway mở cổng UART0 nối với bộ chuyển USB–UART ở 115200 baud, nên `monitor_speed` phải đặt cùng tốc độ để máy tính đọc đúng dữ liệu. Đường RS-485 được cấu hình riêng trong `config.h` ở cả hai đầu và cũng dùng 115200 baud, 8N1. Theo (4-14), một khung dài tối đa 128 byte truyền hết khoảng 11,1 ms, chiếm khoảng 11% chu kỳ gửi bản tin đo 100 ms. Nếu dùng 9600 baud, khung cùng kích thước mất khoảng 133 ms, dài hơn một chu kỳ báo cáo. Mức 115200 baud chừa thời gian trên đường truyền để gửi thêm bản tin cảnh báo.
 
 ## 4.3.3. Các tệp mã nguồn
 
@@ -127,6 +127,8 @@ src/
 
 *Hình 4.3. Cây thư mục mã nguồn của Node và Gateway.*
 
+*Bảng 4.4. Vai trò của các tệp mã nguồn.*
+
 | Thư mục | Tệp | Vai trò |
 |---|---|---|
 | `src/node/` | `main.cpp` | Điều phối vòng lặp chính của Node |
@@ -143,8 +145,6 @@ src/
 | `src/gateway/` | `usb_output.h` / `usb_output.cpp` | Chuyển bản tin hợp lệ qua USB |
 | `src/gateway/` | `mqtt_link.h` / `mqtt_link.cpp` | Duy trì Wi-Fi và gửi bản tin qua MQTT |
 
-*Bảng 4.4. Vai trò của các tệp mã nguồn.*
-
 Trong mỗi khối, tệp `.h` khai báo kiểu dữ liệu và tên hàm để các tệp khác gọi, còn tệp `.cpp` chứa phần cài đặt thuật toán.
 
 ## 4.3.4. Định dạng bản tin
@@ -157,6 +157,8 @@ Mỗi bản tin là một dòng ASCII, các trường cách nhau bằng dấu ph
 M,node,seq,t_mau_us,rms_mA,dinh_quang_mV,co*CRC
 E,node,seq,t_qd_us,t_I_us,t_Q_us,do_rong_us,dinh_quang_mV,co*CRC
 ```
+
+*Bảng 4.5. Các trường của bản tin đo và bản tin sự kiện.*
 
 | Trường | Có trong | Kiểu dữ liệu | Ý nghĩa |
 |---|---|---|---|
@@ -172,8 +174,6 @@ E,node,seq,t_qd_us,t_I_us,t_Q_us,do_rong_us,dinh_quang_mV,co*CRC
 | `dinh_quang_mV` | Cả hai | `uint32_t` | Đỉnh điện áp quang so với nền (mV). Bản tin `M` lấy đỉnh trong kỳ báo cáo, còn `E` lấy đỉnh của xung đã xác nhận. |
 | `co` | Cả hai | `uint8_t` | Cờ chất lượng. Bit 0 báo kênh dòng chạm biên ADC, bit 1 báo kênh quang chạm biên ADC. |
 | `CRC` | Cả hai | `uint16_t` | Mã kiểm lỗi để Gateway phát hiện dữ liệu bị thay đổi khi truyền. |
-
-*Bảng 4.5. Các trường của bản tin đo và bản tin sự kiện.*
 
 Các mốc thời gian trong bản tin tính từ lúc Node bắt đầu lấy mẫu. Nhờ dùng chung mốc này, có thể đối chiếu thời điểm dòng đạt ngưỡng, cạnh lên của xung quang và thời điểm Node quyết định cảnh báo.
 
@@ -265,7 +265,7 @@ flowchart TD
 1. **Bật bộ lấy mẫu.** Khi Node khởi động, chương trình cấu hình ADC1, DMA và TIM3 rồi trả kết quả khởi tạo. Với $f_s=10\,\mathrm{kHz}$, khoảng thời gian giữa hai lượt quét là [38]
 
    $$
-   T_s=\frac{1}{f_s}=100\,\mu\mathrm{s}\tag{4.1}
+   T_s=\frac{1}{f_s}=100\,\mu\mathrm{s}\tag{4-1}
    $$
 
    Mỗi chu kỳ dòng 50 Hz dài 20 ms và có 200 mẫu. Xung quang dài 1 ms có khoảng 10 mẫu để xác định hai cạnh.
@@ -273,7 +273,7 @@ flowchart TD
 2. **Quét và ghi mẫu.** Mỗi nhịp TIM3 kích ADC1 đọc dòng ở PA0 rồi đọc quang ở PA1. Hai lần chuyển đổi phải hoàn tất trong cùng một nhịp 100 µs. DMA lưu kết quả thành một cặp mẫu. Khi đầy một nửa bộ đệm, ngắt ghi vị trí và số thứ tự khối. Với $B=16$ cặp trong mỗi nửa, thời gian trước khi DMA quay lại vùng đệm đó là
 
    $$
-   T_{\mathrm{đệm}}=BT_s=16\cdot100\,\mu\mathrm{s}=1{,}6\,\mathrm{ms}\tag{4.2}
+   T_{\mathrm{đệm}}=BT_s=16\cdot100\,\mu\mathrm{s}=1{,}6\,\mathrm{ms}\tag{4-2}
    $$
 
 3. **Kiểm tra trước khi sao chép.** Khi chương trình chính yêu cầu đọc, Node kiểm tra lỗi DMA trước rồi kiểm tra có khối mới hay chưa. Khối mới được sao chép khi đúng thứ tự và DMA đã chuyển sang nửa đệm còn lại. Mẫu có mã ADC bằng 0 hoặc 4095 được gắn cờ chạm biên.
@@ -306,36 +306,36 @@ flowchart TD
 1. **Nhận mẫu và xác định cửa sổ đo.** Node xử lý từng mẫu dòng liên tục. Cửa sổ RMS dài $T_{cs}=20\,\mathrm{ms}$, tương ứng một chu kỳ dòng 50 Hz. Với tần số lấy mẫu $f_s=10\,\mathrm{kHz}$, số mẫu trong cửa sổ là
 
    $$
-   N=f_sT_{cs}=10\,000\cdot0{,}020=200\ \text{mẫu}\tag{4.3}
+   N=f_sT_{cs}=10\,000\cdot0{,}020=200\ \text{mẫu}\tag{4-3}
    $$
 
 2. **Tính dòng tức thời khi đã có nền.** Với $a_k$ là mã ADC 12 bit của mẫu thứ $k$, điện áp tại đầu vào ADC tính bằng V là
 
    $$
-   v_k=\frac{a_k}{4095}\cdot3{,}3\tag{4.4}
+   v_k=\frac{a_k}{4095}\cdot3{,}3\tag{4-4}
    $$
 
    Mức nền của một cửa sổ được tính bằng trung bình các điện áp trong cửa sổ đó
 
    $$
-   V_{\mathrm{nền}}=\frac{1}{N}\sum_{k=1}^{N}v_k\tag{4.5}
+   V_{\mathrm{nền}}=\frac{1}{N}\sum_{k=1}^{N}v_k\tag{4-5}
    $$
 
    Dòng tức thời được tính từ nền của cửa sổ hoàn chỉnh gần nhất có tất cả mẫu nằm trong biên ADC. Gọi $k_{hc}$ là hệ số hiệu chỉnh ở mục 5.2. Với CT 1000:1 cho một lượt dây sơ cấp và điện trở gánh 150 Ω, dòng sơ cấp tính bằng A là
 
    $$
-   i_k=\frac{v_k-V_{\mathrm{nền}}}{150}\cdot1000\cdot k_{hc}\tag{4.6}
+   i_k=\frac{v_k-V_{\mathrm{nền}}}{150}\cdot1000\cdot k_{hc}\tag{4-6}
    $$
 
    Với $k_{hc}=1$, điện áp lệch nền 150 mV tương ứng dòng sơ cấp có độ lớn 1 A. Sau khi khởi động hoặc mất mẫu, nhánh tính dòng tức thời chờ cửa sổ đủ điều kiện để có nền.
 
-3. **Tích lũy mẫu và tính RMS khi đủ cửa sổ.** Node cộng mã ADC, bình phương mã và cờ chất lượng của từng mẫu. Khi đủ $N$ mẫu, dòng RMS được tính theo (4.7) với $i_k$ xác định từ nền của chính cửa sổ đang xét.
+3. **Tích lũy mẫu và tính RMS khi đủ cửa sổ.** Node cộng mã ADC, bình phương mã và cờ chất lượng của từng mẫu. Khi đủ $N$ mẫu, dòng RMS được tính theo (4-7) với $i_k$ xác định từ nền của chính cửa sổ đang xét.
 
    $$
-   I_{\mathrm{RMS}}=\sqrt{\frac{1}{N}\sum_{k=1}^{N}i_k^2}\tag{4.7}
+   I_{\mathrm{RMS}}=\sqrt{\frac{1}{N}\sum_{k=1}^{N}i_k^2}\tag{4-7}
    $$
 
-   Trong chương trình, với $S_1=\sum_{k=1}^{N}a_k$ và $S_2=\sum_{k=1}^{N}a_k^2$, độ lệch RMS tính theo mã ADC là $\sqrt{NS_2-S_1^2}/N$. Nhân kết quả với hệ số đổi mã ADC sang dòng sơ cấp cho cùng kết quả với (4.7).[Phụ lục 1](Phụ%20lục.md#phu-luc-1)) trình bày phép tính RMS từ mẫu rời rạc.
+   Trong chương trình, với $S_1=\sum_{k=1}^{N}a_k$ và $S_2=\sum_{k=1}^{N}a_k^2$, độ lệch RMS tính theo mã ADC là $\sqrt{NS_2-S_1^2}/N$. Nhân kết quả với hệ số đổi mã ADC sang dòng sơ cấp cho cùng kết quả với (4-7).[Phụ lục 1](Phụ%20lục.md#phu-luc-1)) trình bày phép tính RMS từ mẫu rời rạc.
 
 4. **Cập nhật nền và trả kết quả.** Node trả RMS cùng mốc mẫu cuối và cờ chất lượng. Mẫu chạm biên được phản ánh trong cờ RMS. Node chỉ cập nhật nền khi cả cửa sổ nằm trong biên ADC, sau đó xóa phần tích lũy để bắt đầu cửa sổ mới. Cửa sổ bị gián đoạn được hủy theo mục 4.4.2.
 
@@ -394,13 +394,13 @@ flowchart TD
 2. **Tìm cạnh lên.** Khi có nền, Node tính mức tăng của từng mẫu PA1. Nếu mức tăng đạt ngưỡng trên, Node lưu chỉ số cạnh lên và chuyển sang chờ cạnh xuống.
 
    $$
-   \Delta_k=q_k-q_{\mathrm{nền}}\tag{4.8}
+   \Delta_k=q_k-q_{\mathrm{nền}}\tag{4-8}
    $$
 
 3. **Theo dõi đỉnh và tìm cạnh xuống.** Node cập nhật giá trị đỉnh trong lúc chờ. Khi tín hiệu giảm tới ngưỡng dưới, Node lấy chỉ số cạnh xuống $n_{\mathrm{xuống}}$ và tính độ rộng từ chỉ số cạnh lên $n_{\mathrm{lên}}$.
 
    $$
-   T_{\mathrm{xung}}=(n_{\mathrm{xuống}}-n_{\mathrm{lên}})T_s\tag{4.9}
+   T_{\mathrm{xung}}=(n_{\mathrm{xuống}}-n_{\mathrm{lên}})T_s\tag{4-9}
    $$
 
    Với $T_s=100\,\mu\mathrm{s}$, cạnh lên ở mẫu 1000 và cạnh xuống ở mẫu 1030 cho độ rộng 3,0 ms.
@@ -408,7 +408,7 @@ flowchart TD
 4. **Trả xung hoặc chờ tín hiệu giảm.** Nếu độ rộng nằm trong dải cho phép, Node trả mốc cạnh lên, độ rộng và điện áp đỉnh so với nền. Với $\Delta_{\mathrm{đỉnh}}$ là mã ADC tăng lớn nhất trong xung, điện áp đỉnh tính bằng mV là
 
    $$
-   \Delta V_{\mathrm{đỉnh}}=1000\cdot\frac{3{,}3}{4095}\,\Delta_{\mathrm{đỉnh}}
+   \Delta V_{\mathrm{đỉnh}}=1000\cdot\frac{3{,}3}{4095}\,\Delta_{\mathrm{đỉnh}}\tag{4-10}
    $$
 
    Nếu tín hiệu còn cao khi đã quá độ rộng tối đa, Node chờ tín hiệu giảm về ngưỡng dưới rồi mới xét xung tiếp theo. Hai ngưỡng giúp tránh đếm lặp khi tín hiệu dao động gần ngưỡng.
@@ -446,26 +446,26 @@ flowchart TD
 1. **Cập nhật mốc dòng đạt ngưỡng.** Node so độ lớn dòng tức thời với ngưỡng $I_{\mathrm{ng}}$ ở từng mẫu. Mẫu thỏa $|i_k|\ge I_{\mathrm{ng}}$ được đánh dấu và có thể cung cấp mốc $t_I$ khi ghép với một xung quang. Cách xét này bao gồm trường hợp dòng đã cao từ trước và còn đạt ngưỡng trong cửa sổ. Nguyên tắc phối hợp ánh sáng và quá dòng dựa trên [39]–[41]. Thời điểm ứng với chỉ số mẫu $n$ được tính bằng
 
    $$
-   t=nT_s\tag{4.10}
+   t=nT_s\tag{4-11}
    $$
 
 2. **Tiếp nhận xung và tìm mốc ghép.** Khi có xung hợp lệ, Node đưa xung vào hàng chờ với mốc cạnh lên $t_Q$. Nếu có xung chờ, Node tìm mẫu dòng đạt ngưỡng có mốc gần $t_Q$ nhất trong các mẫu đã xử lý. Điều kiện ghép dùng nửa độ rộng cửa sổ $T_c$ và xét được cả hai thứ tự xuất hiện của dòng và quang.
 
    $$
-   \left|t_I-t_Q\right|\leq T_c\tag{4.11}
+   \left|t_I-t_Q\right|\leq T_c\tag{4-12}
    $$
 
 3. **Tạo sự kiện khi đủ điều kiện.** Node ghi thời điểm quyết định $t_{qd}$, lấy xung đã xét ra khỏi hàng chờ và bàn giao sự kiện để phát bản tin.
 
    $$
-   \Delta t_{\mathrm{Node}}=t_{qd}-t_Q\tag{4.12}
+   \Delta t_{\mathrm{Node}}=t_{qd}-t_Q\tag{4-13}
    $$
 
 4. **Chờ thêm mẫu hoặc bỏ xung hết hạn.** Nếu chưa có mốc dòng phù hợp, Node giữ xung đến khi xử lý hết mẫu tại $t_Q+T_c$. Xung hết hạn được loại khỏi hàng chờ để xét xung tiếp theo.
 
-Công thức (4.12) tính độ trễ tại Node. Chương 5 đánh giá riêng độ trễ truyền bản tin và cập nhật giao diện.
+Công thức (4-13) tính độ trễ tại Node. Chương 5 đánh giá riêng độ trễ truyền bản tin và cập nhật giao diện.
 
-Node xử lý tuần tự từng cặp mẫu trong khối DMA. Bộ đệm lịch sử dòng lưu giữ ít nhất các mẫu từ thời điểm $t_Q-T_c$ đến lúc xác nhận xong cạnh xuống của xung quang (tương ứng khoảng thời gian tối đa bằng tổng độ rộng xung quang lớn nhất cộng $T_c$), bao gồm cả mẫu tại biên cửa sổ. Với mỗi xung, thuật toán tìm mẫu dòng đạt ngưỡng có mốc gần $t_Q$ nhất trong tập mẫu đã xử lý; nếu chưa có mẫu phù hợp, xung được giữ lại chờ cho đến khi xử lý hết mẫu tại $t_Q+T_c$. Ví dụ, nếu quang lên ở 100 ms, xuống ở 103 ms và có mẫu dòng đạt ngưỡng ở 101 ms, độ lệch đưa vào (4.11) là 1 ms. Do mốc $t_{qd}$ được lấy tại thời điểm tạo sự kiện trên cùng cơ sở thời gian với $t_Q$, giá trị (4.12) phản ánh tổng thời gian chờ cạnh xuống, chờ nhận khối DMA và xử lý.
+Node xử lý tuần tự từng cặp mẫu trong khối DMA. Bộ đệm lịch sử dòng lưu giữ ít nhất các mẫu từ thời điểm $t_Q-T_c$ đến lúc xác nhận xong cạnh xuống của xung quang (tương ứng khoảng thời gian tối đa bằng tổng độ rộng xung quang lớn nhất cộng $T_c$), bao gồm cả mẫu tại biên cửa sổ. Với mỗi xung, thuật toán tìm mẫu dòng đạt ngưỡng có mốc gần $t_Q$ nhất trong tập mẫu đã xử lý; nếu chưa có mẫu phù hợp, xung được giữ lại chờ cho đến khi xử lý hết mẫu tại $t_Q+T_c$. Ví dụ, nếu quang lên ở 100 ms, xuống ở 103 ms và có mẫu dòng đạt ngưỡng ở 101 ms, độ lệch đưa vào (4-12) là 1 ms. Do mốc $t_{qd}$ được lấy tại thời điểm tạo sự kiện trên cùng cơ sở thời gian với $t_Q$, giá trị (4-13) phản ánh tổng thời gian chờ cạnh xuống, chờ nhận khối DMA và xử lý.
 
 Để chọn ngưỡng dòng $I_{\mathrm{ng}}$, cần đối chiếu đỉnh $|i_k|$ của các ca tải bình thường với đỉnh thấp nhất của các ca dòng sự cố cần nhận sau hiệu chỉnh, từ đó chọn ngưỡng nằm trong khoảng tách biệt hai nhóm và chừa biên dự phòng theo dao động đo. Tương tự, để chọn $T_c$, cần thay đổi độ lệch giữa kích dòng và kích quang ở cả hai thứ tự, chốt $T_c$ theo độ lệch đo được rồi kiểm tra lại bằng các ca sát biên và ngoài biên trên lượt thử riêng. Các tham số chốt được ghi tại mục 5.2.
 
@@ -510,9 +510,9 @@ flowchart TD
 
    Với khung dài $L$ byte và mỗi byte truyền bằng 10 bit, thời gian phát ở tốc độ $R_b$ là
 
-   $
-   T_{\mathrm{khung}}=\frac{10L}{R_b}\tag{4.13}
-   $
+   $$
+   T_{\mathrm{khung}}=\frac{10L}{R_b}\tag{4-14}
+   $$
 
    Ở tốc độ 115200 baud, một khung dài 40 byte mất khoảng 3,47 ms để truyền (tính cả bit bắt đầu và bit dừng của từng byte). Chu kỳ gửi bản tin đo đề xuất ban đầu là 100 ms nhằm chừa đủ băng thông cho việc phát bản tin cảnh báo khi có sự cố; khoảng thời gian này sẽ được kiểm chứng lại với kích thước khung thực tế và trường hợp phát sinh nhiều sự kiện liên tiếp.
 
@@ -559,6 +559,8 @@ Các ca kiểm thử 1–5 trong Bảng 4.6 lần lượt đánh giá các mô-�
 
 Các phép tính và nhánh quyết định được kiểm chứng trước trên máy tính với dữ liệu biết trước. Khi thử nghiệm trên bo mạch thực tế, tín hiệu từ bộ tạo mẫu được đưa vào Node để đối chiếu dấu thời gian, cờ trạng thái hoặc bản tin đầu ra; quá trình này có thể thực hiện độc lập với thiết bị thu hoặc bộ cấp dữ liệu giả lập thay cho Gateway.
 
+*Bảng 4.6. Ca kiểm thử riêng Node.*
+
 | STT | Nội dung kiểm | Dữ liệu thử và kết quả cần xác nhận | Tệp, hàm và biến đối chiếu |
 |---|---|---|---|
 | 1 | Lấy mẫu và chất lượng dữ liệu | Cấp hai tín hiệu dễ phân biệt để kiểm thứ tự PA0 và PA1. Đo chu kỳ kích 100 µs khi UART đang phát. Làm chậm vòng lặp để kiểm phát hiện mất khối và việc xóa trạng thái. Cấp mẫu chạm biên để kiểm cờ của từng kênh. | `sampling.cpp` → `layNuaBoDem()`, `soThuTuKhoi` và `coChamBien`. |
@@ -566,8 +568,6 @@ Các phép tính và nhánh quyết định được kiểm chứng trước tr�
 | 3 | Nhận xung quang | Thử nền khi LED tắt, xung dưới ngưỡng, xung đúng dải và xung sát hai giới hạn độ rộng. Đổi pha kích LED so với nhịp lấy mẫu để đối chiếu biên độ, độ rộng và số xung với dạng sóng PA1. Thử chiếu sáng kéo dài rồi giảm về nền để kiểm khả năng nhận lại. | `optical.cpp` → `thuNenQuang()`, `nhanXungQuang()` và chỉ số hai cạnh. |
 | 4 | Quyết định cảnh báo | Thử chỉ dòng, chỉ quang và hai tín hiệu ở cả hai thứ tự. Cặp ở đúng biên được nhận, cặp ngoài biên bị loại. Thử dòng đã cao trước cửa sổ và còn đạt ngưỡng trong cửa sổ, cùng ca mất mẫu giữa hai mốc. Mỗi xung đủ điều kiện tạo một sự kiện. | `arc_detection.cpp` → `duDieuKienCanhBao()`, `mocDongUs`, `mocQuangUs` và `nuaCuaSoPhoiHopUs`. |
 | 5 | Tạo và phát bản tin | Kiểm CRC bằng chuỗi chuẩn và khung mẫu ở mục 4.4.6. Tạo sự kiện khi đang gửi bản tin đo và khi hàng đợi đầy để kiểm thứ tự và bộ đếm bỏ bản tin. Đo PB0 và TX để kiểm thời điểm đổi chiều sau bit dừng cuối. | `rs485_tx.cpp` → `chonKhung()`, `dangPhat` và `soBanTinBiBo`. `protocol.cpp` → `tinhCrc16()`. |
-
-*Bảng 4.6. Ca kiểm thử riêng Node.*
 
 # 4.5. Thuật toán Gateway
 
@@ -589,7 +589,7 @@ flowchart TD
 
 *Hình 4.11. Lưu đồ khởi động Gateway.*
 
-1. **Bật cổng nhận RS-485.** Gateway đưa GPIO21 xuống mức thấp để đặt module MAX3485 ở chiều nhận rồi mở UART2. Hình 3.7 trình bày kết nối chân.
+1. **Bật cổng nhận RS-485.** Gateway đưa GPIO21 xuống mức thấp để đặt module MAX3485 ở chiều nhận rồi mở UART2. Hình 3.12 trình bày kết nối chân.
 2. **Mở cổng USB.** Gateway khởi tạo cổng nối tiếp để chuyển bản tin sang máy tính.
 3. **Kiểm tra cấu hình mạng.** Nếu có cấu hình đầy đủ, Gateway chuẩn bị bộ giao tiếp MQTT và bắt đầu kết nối Wi-Fi.
 4. **Vào vòng lặp Gateway.** Sau khi khởi tạo, Gateway nhận RS-485 và cập nhật USB. Với cấu hình mạng hợp lệ, vòng lặp cũng theo dõi kết nối để gửi bản tin qua MQTT.
@@ -649,7 +649,7 @@ flowchart TD
 2. **Kiểm tra khả năng gửi.** Khi có khung chờ và cổng còn chỗ ghi, Gateway gửi phần dữ liệu tiếp theo. Với $L$ là độ dài khung, $S$ là số byte đã gửi và $C$ là số byte cổng còn nhận được, số byte tối đa gửi trong lượt là
 
    $$
-   N_{\mathrm{gửi}}=\min(L-S,C)
+   N_{\mathrm{gửi}}=\min(L-S,C)\tag{4-15}
    $$
 
 3. **Cập nhật vị trí gửi.** Gateway giữ vị trí cho lượt sau nếu còn dữ liệu hoặc lấy khung ra khỏi hàng đợi khi đã gửi hết. Máy tính có thể dùng trường `seq` để đối chiếu bản tin. Khi đo độ trễ từ Node đến máy tính, hai mốc phải có chung cơ sở thời gian.
@@ -714,6 +714,8 @@ flowchart TD
 3. **Cập nhật MQTT.** Gateway bàn giao khung mới nếu có. Khi lượt đó chưa có khung hợp lệ hoặc hàng đợi USB đã đầy, Gateway vẫn cập nhật kết nối mạng.
 4. **Hoàn tất lượt.** Gateway cập nhật USB thêm một lần rồi trở về đầu vòng lặp chính ở lượt kế tiếp.
 
+*Bảng 4.7. Các bước trong chương trình tổng của Gateway.*
+
 | Khối trên lưu đồ | Hàm phụ trách | Dữ liệu và điều kiện chuyển bước |
 |---|---|---|
 | Gửi tiếp dữ liệu USB | `capNhatUsb()` | Gửi phần còn lại của khung ở đầu hàng đợi khi cổng còn chỗ ghi. |
@@ -721,13 +723,13 @@ flowchart TD
 | Chuyển bản tin qua USB | `usbGhiKhung()` | Đưa khung hợp lệ vào hàng đợi sau khi kiểm định dạng và CRC. |
 | Cập nhật MQTT | `capNhatMang()` | Nhận khung ASCII của lượt hiện tại nếu có. Khi chưa có khung, hàm vẫn cập nhật trạng thái kết nối. |
 
-*Bảng 4.7. Các bước trong chương trình tổng của Gateway.*
-
 ## 4.5.6. Kiểm thử Gateway
 
 Các ca kiểm thử 1 và 2 trong Bảng 4.8 đánh giá khả năng ghép khung và kiểm tra lỗi của `src/gateway/rs485_rx.cpp` cùng `src/common/protocol.cpp`. Ca 3 kiểm tra đường truyền dữ liệu qua USB do `src/gateway/usb_output.cpp` phụ trách, còn ca 4 kiểm chứng việc `src/gateway/main.cpp` vẫn duy trì song song hai ngõ ra USB và MQTT khi `mqtt_link.cpp` xử lý sự cố mất kết nối.
 
 Quá trình kiểm thử sử dụng các khung mẫu đã chuẩn bị sẵn hoặc luồng byte giả lập đưa vào đầu nhận để xác minh từng bước xử lý của Gateway. Khi cần kiểm tra đồng bộ trên đường USB và giao diện IoT, việc đối chiếu được thực hiện thông qua cùng một số thứ tự bản tin `seq`.
+
+*Bảng 4.8. Ca kiểm thử riêng Gateway.*
 
 | STT | Nội dung kiểm | Dữ liệu thử và kết quả cần xác nhận | Tệp, hàm và biến đối chiếu |
 |---|---|---|---|
@@ -735,8 +737,6 @@ Quá trình kiểm thử sử dụng các khung mẫu đã chuẩn bị sẵn ho
 | 2 | Kiểm tra khung | Gửi khung mẫu có CRC đúng, khung đổi một chữ số nhưng giữ CRC cũ, và khung thiếu trường có CRC được tính lại. Gateway chuyển khung đúng, đếm riêng lỗi CRC và lỗi định dạng. | `protocol.cpp` → `kiemTraKhung()`, `crcNhan` và `crcTinh`. `rs485_rx.cpp` → `soLoiDinhDang` và `soLoiCrc`. |
 | 3 | Chuyển USB | Cấp một bản tin đo và một bản tin sự kiện. Đối chiếu loại bản tin, số thứ tự, nội dung và thời điểm có trong bản ghi máy tính. | `usb_output.cpp` → `usbGhiKhung()`, `khungHopLe` và `doDaiKhung`. |
 | 4 | Mạng gián đoạn | Cấp khung liên tục khi ngắt Wi-Fi, rồi lặp lại khi Wi-Fi còn hoạt động nhưng MQTT gián đoạn. Đối chiếu dãy số thứ tự qua USB trong cả phiên và bản tin mới trên giao diện sau khi phục hồi. | `mqtt_link.cpp` → `capNhatMang()`, `wifiCoIp`, `mqttDaKetNoi` và `mocThuLaiMs`. |
-
-*Bảng 4.8. Ca kiểm thử riêng Gateway.*
 
 # 4.6. Kiểm thử hệ thống
 
@@ -750,6 +750,8 @@ Quy trình thực hiện tuân thủ ba nguyên tắc sau:
 2. Thực hiện một lượt đo riêng để hiệu chỉnh hệ số và ngưỡng, sau đó giữ nguyên cấu hình đã chốt (ghi lại ở mục 5.2) cho lượt đo đánh giá độc lập.
 3. Ghi nhận đầy đủ số thứ tự ca thử trong Bảng 4.9, số thứ tự bản tin `seq` và các mốc thời gian liên quan; riêng độ trễ tại Node phải xác định hai mốc đầu–cuối trên cùng một cơ sở thời gian, tách biệt với thời điểm máy tính nhận và thời điểm giao diện cập nhật.
 
+*Bảng 4.9. Ca kiểm thử hệ thống Node–Gateway.*
+
 | STT | Tình huống | Kết quả cần xác nhận | Tệp, hàm và biến đối chiếu |
 |---|---|---|---|
 | 1 | Đo ở các mức tải thử, LED tắt | Tần số và thứ tự mẫu đúng. Sai số RMS nằm trong giới hạn đã chốt trên lượt đo đánh giá. | `sampling.cpp` → `layNuaBoDem()`, chỉ số và thứ tự cặp mẫu. `current.cpp` → `tinhDongRms()` và `heSoHieuChinhDong`. |
@@ -761,8 +763,6 @@ Quy trình thực hiện tuân thủ ba nguyên tắc sau:
 | 7 | Chèn khung lỗi giữa hai khung hợp lệ | Gateway ghi lỗi, máy tính lưu đúng hai khung hợp lệ theo thứ tự. | `rs485_rx.cpp` → `nhanKhung()`, `doDaiNhan`. `protocol.cpp` → `kiemTraKhung()`, `crcNhan` và `crcTinh`. |
 | 8 | Cảnh báo xuất hiện lúc đang phát bản tin đo | Node gửi hết khung hiện tại rồi ưu tiên sự kiện. Đối chiếu số mẫu, thứ tự khung và độ trễ. | `rs485_tx.cpp` → `chonKhung()`, `dangPhat`, `soThuTuPhat` và cờ USART `TC`. |
 | 9 | Ngắt rồi khôi phục Wi-Fi. Lặp lại với máy chủ MQTT khi Wi-Fi vẫn hoạt động. | Bản ghi USB giữ đủ bản tin hợp lệ. Giao diện báo mất cập nhật khi quá thời gian chờ và hiển thị bản tin mới khi kết nối lại. | `mqtt_link.cpp` → `capNhatMang()`, `wifiCoIp` và `mqttDaKetNoi`. Đối chiếu `seq` trong khung qua `usb_output.cpp` với MQTT. |
-
-*Bảng 4.9. Ca kiểm thử hệ thống Node–Gateway.*
 
 Các ca kiểm thử ở Bảng 4.6 và Bảng 4.8 giúp xác nhận từng thiết bị trước khi ghép nối toàn hệ thống; với các kịch bản phần cứng trong vòng lặp (HIL), có thể sử dụng bộ mô phỏng tín hiệu để lặp lại các trường hợp biên khi điều kiện thiết bị cho phép. Kết quả thực tế của từng ca thử sẽ được tổng hợp theo tình trạng triển khai ở Chương 5.
 
