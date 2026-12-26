@@ -43,8 +43,6 @@ $$
 
 ## 4. Áp dụng trong đồ án
 
-Trong hệ thống của đồ án, STM32F103C8T6 tại Node dùng ADC 12 bit để lấy mẫu điện áp kênh dòng. Tần số lấy mẫu ban đầu là $10\,\mathrm{kHz}$, tương ứng chu kỳ $\Delta t=100\,\mu\mathrm{s}$. Node trừ mức nền dịch khoảng $1{,}65\,\mathrm{V}$ rồi quy đổi điện áp còn lại thành dòng điện $i_k$ (A) tại mẫu thứ $k$.
-
 Theo định nghĩa tích phân Riemann, tích phân là giới hạn của tổng các giá trị hàm nhân với độ rộng từng khoảng khi các khoảng chia nhỏ dần. Với $N$ mẫu dòng cách đều trong cửa sổ $T=N\Delta t$, Node dùng tổng Riemann hữu hạn để xấp xỉ tích phân trong công thức RMS.
 
 $$
