@@ -12,7 +12,7 @@ Bảng 3.1 trình bày yêu cầu thiết kế của từng khối trên Node v�
 | ----------------- | -------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Khối nguồn        | 5 V DC từ adapter                      | 3,3 V DC ±1%                                         | Hạ áp và lọc nguồn cho Node.                                                                                  | Dùng VOM đo điện áp đầu ra khối nguồn khi không tải và có tải; dùng máy hiện sóng đo độ gợn nguồn.                                                                                                    | Xác nhận nguồn 3,3 V ổn định và ít nhiễu để cấp cho vi điều khiển, cảm biến.                                    |
 | Khối dòng         | Dòng sơ cấp qua CT                     | Điện áp kênh dòng dao động quanh 1,65 V, đưa vào ADC | CT có tỷ số 1000:1. Điện trở gánh chuyển dòng thứ cấp thành điện áp. Mạch dịch mức và lọc tín hiệu trước ADC. | Cấp dòng tải mẫu qua biến dòng; dùng máy hiện sóng đo điện áp trên điện trở gánh và tại đầu ra khối đo dòng.                                                                                          | Kiểm tra tỷ lệ chuyển dòng–áp, mức nền 1,65 V và dạng sóng không bị cắt đỉnh.                                   |
-| Khối quang        | Xung ánh sáng chiếu vào cảm biến quang | Điện áp kênh quang sau lọc (1,65–3,3 V), đưa vào ADC | Chuyển dòng quang thành điện áp và lọc tín hiệu để phát hiện xung sáng hồ quang.                              | Chiếu xung sáng mẫu vào cảm biến quang; dùng máy hiện sóng đo điện áp trước và sau mạch lọc.                                                                                                          | Xác nhận mạch phản ứng nhanh với xung sáng và tự trở về mức nền khi tắt sáng.                                   |
+| Khối quang        | Xung ánh sáng chiếu vào cảm biến quang | Điện áp kênh quang sau lọc (1,65–3,3 V), đưa vào ADC | Chuyển dòng quang thành điện áp và lọc tín hiệu để phát hiện xung sáng hồ quang.                              | Dùng bộ tạo hồ quang thử nghiệm làm nguồn chớp sáng. Đo điện áp trước và sau mạch lọc bằng máy hiện sóng.                                                                                             | Xác nhận mạch phản ứng nhanh với xung sáng và tự trở về mức nền khi tắt sáng.                                   |
 | Khối MCU          | Điện áp kênh dòng và kênh quang        | Dữ liệu số qua USART                                 | Lấy mẫu ADC 12 bit, xử lý và đóng gói dữ liệu.                                                                | Dùng VOM đo điện áp tại hai chân đầu vào ADC rồi so sánh với mã số đọc được qua mạch nạp gỡ lỗi ST-Link (ví dụ 1,65 V tương ứng mã ADC khoảng 2048); kiểm tra giá trị dòng, quang trong bản tin UART. | Kiểm tra độ chính xác số hóa ADC và việc đóng gói đúng giá trị dòng, quang.                                     |
 | Khối truyền thông | UART 3,3 V từ STM32F103C8T6            | Tín hiệu vi sai A/B                                  | Truyền nhận bán song công qua RS-485 với Gateway ESP32 DevKit V1.                                             | Đặt cả Node và Gateway ở chế độ nhận (ngừng phát), dùng VOM thang DC đo áp chờ giữa hai dây RS-485 ($\ge +0{,}2\text{ V}$); gửi gói tin mẫu từ Node qua Gateway lên máy tính.                         | Giữ đường truyền ở mức logic 1 ổn định khi rảnh (tránh nhiễu sinh dữ liệu rác) và xác nhận truyền đúng bản tin. |
 
@@ -48,7 +48,7 @@ Khi hệ thống hoạt động, STM32F103C8T6 số hóa tín hiệu từ các k
 
 **Kịch bản kiểm thử hệ thống**
 
-Cấp dòng tải mẫu qua CT và chiếu xung sáng mẫu vào cảm biến. Cho Node gửi dữ liệu qua RS-485 đến Gateway, sau đó kiểm tra dữ liệu nhận trên máy tính qua USB. Phép thử đạt khi bản tin trên máy tính có đủ trường và nội dung khớp với bản tin Node gửi.
+Bộ tạo dòng thử CT cung cấp dòng AC cho kênh dòng. Bộ tạo hồ quang thử nghiệm cung cấp chớp sáng cho kênh quang. Kiểm tra trên máy hiện sóng xem điện áp kênh quang có tăng khi nhận chớp sáng và trở về mức nền sau đó. Node gửi dữ liệu qua RS-485 đến Gateway để chuyển tiếp qua USB. Phần truyền dữ liệu đạt khi bản tin trên máy tính có đủ trường và nội dung khớp với bản tin Node gửi.
 
 # 3.2. Linh kiện và thiết bị sử dụng
 
@@ -141,7 +141,7 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 - **Module MAX3485:** chuyển đổi UART–RS485, nguồn 3,3 V từ bo ESP32 DevKit V1; GPIO21 điều khiển phát/nhận. [4]
 - **Cầu đấu TE 282836-3, 3 cực, bước chân 5 mm: 1 cái**, kẹp cáp A/B/GND phía gateway.
 
-## 3.2.3. Thiết bị ngoại vi và dụng cụ kiểm thử
+## 3.2.3. Thiết bị ngoại vi và bộ tạo tín hiệu thử
 
 ### 3.2.3.1. Biến dòng CT
 
@@ -163,9 +163,9 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 | Bộ ST-Link V2 và dây SWD                      |        1 | Giữa laptop và đầu H1 của node     | Nạp và gỡ lỗi chương trình; node nhận nguồn từ adapter      |
 | USB–RS485 CH340                               |        1 | Giữa laptop và cổng RS485 của node | Gửi, nhận bản tin để kiểm tra giao tiếp RS485               |
 
-### 3.2.3.3. Bộ tải thử CT
+### 3.2.3.3. Bộ tạo dòng thử CT
 
-*Bảng 3.10. Linh kiện của bộ tải thử biến dòng.*
+*Bảng 3.10. Thành phần của bộ tạo dòng thử CT.*
 
 | Linh kiện                                        | Số lượng | Vị trí sử dụng                          | Ghi chú                                          |
 | ------------------------------------------------ | -------- | --------------------------------------- | ------------------------------------------------ |
@@ -173,21 +173,18 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 | Điện trở sứ 50 Ω–25 W                            | 3        | Các nhánh song song của mạch tải 12 VAC | Tạo ba mức dòng thử bằng 1, 2 hoặc 3 nhánh       |
 | Bộ dây silicone 20 AWG, cọc vít và đế chịu nhiệt | 1        | Mạch tải 12 VAC bên ngoài node          | Nối dây tải, cố định đầu nối và đỡ điện trở nóng |
 
-### 3.2.3.4. Nguồn sáng và dụng cụ đo
+### 3.2.3.4. Bộ tạo hồ quang thử nghiệm
 
-*Bảng 3.11. Nguồn sáng và dụng cụ kiểm thử.*
+*Bảng 3.11. Thành phần của bộ tạo hồ quang thử nghiệm.*
 
-| Linh kiện                            | Số lượng | Vị trí sử dụng                                     | Ghi chú                                                 |
-| ------------------------------------ | -------: | -------------------------------------------------- | ------------------------------------------------------- |
-| Đồng hồ AC/DC                        |        1 | Đường nguồn node và mạch tải 12 VAC                | Đo điện áp nguồn và dòng tải 0,24–0,72 A                |
-| Oscilloscope ≥2 kênh, kèm 2 probe    |        1 | Các điểm trước và sau bộ lọc dòng, quang           | So sánh dạng sóng, đo biên độ và thời gian đáp ứng      |
-| Bộ đèn pin, tấm che và thước         |        1 | Trước cảm biến BPW 34 S-Z                          | Tạo ánh sáng liên tục, che sáng và đo khoảng cách chiếu |
-| LED trắng 5 mm                       |        1 | Trước cảm biến BPW 34 S-Z                          | Tạo chớp sáng ngắn để kiểm thử khối quang               |
-| Điện trở 330 Ω, ≥0,125 W             |        1 | Mắc nối tiếp LED thử                               | Hạn dòng qua LED                                        |
-| ESP32 DevKit V1 tạo xung LED            |        1 | GPIO nối LED thử qua điện trở 330 Ω                | Điều chỉnh thời gian LED sáng cỡ ms và chu kỳ nháy      |
-| Củ sạc USB 5 V dự phòng, kèm cáp USB |        1 | Cổng USB của ESP32 DevKit V1 tạo xung LED                    | Cấp nguồn riêng cho bộ tạo chớp sáng                    |
-| Laptop, phần mềm nạp và Excel        |        1 | Kết nối ST-Link khi nạp và gateway khi thu dữ liệu | Nạp chương trình, xem và lưu dữ liệu bằng Excel         |
-
+| Thành phần             | Số lượng trong bộ | Chức năng                        |
+| ---------------------- | ----------------: | -------------------------------- |
+| Module kích điện       |                 1 | Tạo hồ quang làm nguồn chớp sáng |
+| Pin 18650              |                 1 | Cấp nguồn cho bộ thử             |
+| Đế pin 18650           |                 1 | Giữ pin và tạo tiếp điểm         |
+| Mạch sạc TP4056 Type-C |                 1 | Sạc pin                          |
+| Nút nhấn kích          |                 1 | Kích hoạt module bằng tay        |
+| Công tắc bập bênh      |                 1 | Bật, tắt bộ thử                  |
 
 # 3.3. Thiết kế sơ đồ nguyên lý
 

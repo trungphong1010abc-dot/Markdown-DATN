@@ -1,0 +1,117 @@
+[
+  [
+    25,
+    "Chớp hồ quang → mạch đo → kiểm thử",
+    "Em chào anh chị. Em là Nguyễn Trung Phong, sinh viên Đại học Bách khoa Hà Nội. Em xin giới thiệu nguyên mẫu phát hiện chớp hồ quang của nhóm em. Em sẽ bắt đầu từ bài toán trong tủ điện, sau đó trình bày cách nhóm em thiết kế mạch đo và kiểm tra nguyên mẫu."
+  ],
+  [
+    35,
+    "Chỉ ảnh tủ → phóng điện → hậu quả",
+    "Trong ảnh là một tủ phân phối công nghiệp. Các vị trí nhóm em quan tâm là đầu cáp, thanh cái và khoang máy cắt. Khi cách điện suy giảm, dòng điện có thể phóng qua khe hở giữa hai phần dẫn điện và tạo thành hồ quang. Năng lượng giải phóng tạo chớp sáng và nhiệt, có thể làm hỏng thiết bị, gây bỏng cho người ở gần và gián đoạn cấp điện."
+  ],
+  [
+    30,
+    "Đèn thao tác · Đóng thêm tải · Đối chiếu",
+    "Một chớp sáng trong tủ có thể đến từ đèn thao tác. Dòng điện cũng có thể tăng khi đóng thêm tải. Nếu chỉ dựa vào một dấu hiệu thì dễ cảnh báo nhầm. Vì vậy, nhóm em theo dõi xem ánh sáng tăng đột ngột và dòng vượt ngưỡng có xuất hiện cùng lúc hay không."
+  ],
+  [
+    35,
+    "1S30 thu sáng → 1S23 báo rơ-le",
+    "Ở hệ thống công nghiệp mà nhóm em tham khảo, đầu cảm biến 1S30 đặt trong khoang cần giám sát. Nó nhận ánh sáng rồi gửi tín hiệu điện về mô-đun 1S23. Khi tín hiệu vượt ngưỡng, mô-đun gửi xung đến rơ-le bảo vệ. Con số dưới hai mili giây trên slide là thời gian tác động của riêng mô-đun 1S23."
+  ],
+  [
+    35,
+    "CT đo lường → đồng hồ · CT bảo vệ → rơ-le",
+    "Biến dòng, gọi tắt là CT, biến dòng xoay chiều ở sơ cấp thành dòng xoay chiều nhỏ hơn ở thứ cấp. CT đo lường ưu tiên độ chính xác trong dải vận hành bình thường để theo dõi tải. CT bảo vệ được chọn để rơ-le vẫn đọc được dòng khi sự cố làm dòng tăng cao. Hai ảnh là ví dụ cho hai nhiệm vụ đó."
+  ],
+  [
+    40,
+    "Hai điểm quang + một tín hiệu dòng → máy cắt",
+    "Ở sơ đồ này, hai điểm thu ánh sáng nằm tại khoang biến dòng và khoang đầu cáp. Cả hai đi về mô-đun 1S23. Rơ-le nhận dấu hiệu quang từ mô-đun và tín hiệu dòng từ CT của nhánh. Khi đủ điều kiện bảo vệ, rơ-le mở máy cắt để cô lập nhánh sự cố. Nhóm em dùng nguyên tắc đối chiếu hai dấu hiệu để thiết kế nguyên mẫu cảnh báo trong phòng thí nghiệm."
+  ],
+  [
+    35,
+    "CT mini · Photodiode · Hai tín hiệu dòng",
+    "Với nguyên mẫu, nhóm em dùng CT mini. Khi luồn dây sơ cấp một lượt qua lõi, dòng thứ cấp bằng một phần nghìn dòng sơ cấp. Ở kênh quang, linh kiện BPW 34 S-Z tạo dòng quang khi nhận ánh sáng. Hai cảm biến đều cho tín hiệu dòng, nên mỗi kênh cần một mạch chuyển đổi để STM32 đọc được điện áp."
+  ],
+  [
+    35,
+    "MCP6002 → STM32 → MAX3485",
+    "Trên Node, MCP6002 đệm điện áp kênh dòng và chuyển dòng quang thành điện áp. STM32 có hai ADC để đọc hai kênh cùng lúc và xử lý dữ liệu tại điểm đo. Sau đó MAX3485 chuyển tín hiệu UART thành tín hiệu vi sai trên cặp dây A và B để gửi sang Gateway. Ba linh kiện này lần lượt đảm nhiệm khâu chuẩn bị tín hiệu, xử lý và truyền dữ liệu."
+  ],
+  [
+    30,
+    "A/B → MAX3485 → ESP32 → USB hoặc MQTT",
+    "Ở đầu Gateway, module MAX3485 chuyển tín hiệu trên hai dây A và B về UART. ESP32 đọc bản tin và chuyển dữ liệu lên máy tính qua USB để lưu tại chỗ. Với đường giám sát từ xa, ESP32 gửi dữ liệu qua MQTT. Tiếp theo em sẽ chỉ đường đi của hai tín hiệu trên sơ đồ phần cứng."
+  ],
+  [
+    35,
+    "Chỉ sơ đồ trái sang phải · Nguồn · SWD",
+    "Nhìn từ trái sang phải, biến dòng và photodiode đi qua hai mạch đo rồi vào PA0 và PA1 của STM32. Node xử lý và gửi bản tin qua RS-485. Gateway đưa dữ liệu về laptop. Đường màu nâu chỉ nguồn cấp. Nét đứt phía dưới là nhánh nạp và gỡ lỗi, từ laptop qua USB đến ST-Link rồi qua SWD đến STM32."
+  ],
+  [
+    45,
+    "5 V → 3,3 V · 0,196 W · Tj ước tính",
+    "Adapter đưa năm vôn vào LD1117. IC hạ xuống ba phẩy ba vôn để cấp cho Node. Em lấy phần chênh lệch điện áp nhân với dòng tải dự toán để tính công suất tỏa nhiệt, khoảng không phẩy hai oát. Sau đó em nhân công suất với nhiệt trở để tính độ tăng nhiệt, rồi cộng nhiệt độ môi trường. Kết quả trên slide là nhiệt độ ước tính bên trong chip. Để kiểm tra mạch thật, em sẽ đo nhiệt độ mặt trên IC khi tải ổn định."
+  ],
+  [
+    45,
+    "Hai chân ADC · Timer → ADC → DMA · H1",
+    "PA0 đọc kênh dòng, PA1 đọc kênh quang. Điểm quan trọng là hai ADC lấy mẫu cùng lúc, để mỗi cặp số đo ứng với cùng một thời điểm. Timer tạo nhịp đều. ADC đổi điện áp thành số. DMA chuyển kết quả vào bộ nhớ để chương trình xử lý. Trên sơ đồ, VDD cấp phần số và VDDA cấp phần tương tự, có tụ lọc riêng. Đầu H1 nối ST-Link để nạp và xem dữ liệu khi gỡ lỗi."
+  ],
+  [
+    55,
+    "R2 đổi dòng thành áp · U3B tạo nền · PA0",
+    "Em đi từ đầu nối CT bên trái. Dòng thứ cấp chạy qua điện trở gánh R2 và tạo ra điện áp đo. Tín hiệu xoay chiều có cả nửa chu kỳ dương và âm, trong khi ADC chỉ đọc điện áp từ không đến ba phẩy ba vôn. Nhóm em dùng R4 và R5 chia đôi nguồn. U3B giữ mức nền một phẩy sáu lăm vôn để tín hiệu có chỗ dao động lên và xuống. Sau đó U3A đệm tín hiệu. R3 và C12 giảm nhiễu cao tần trước khi đưa điện áp vào PA0."
+  ],
+  [
+    55,
+    "D1 → TIA → hai tầng RC → PA1",
+    "Ở kênh quang, D1 nhận ánh sáng và tạo dòng quang nhỏ. U4A cùng điện trở hồi tiếp R6 biến dòng này thành điện áp. R6 quyết định đầu ra thay đổi bao nhiêu khi dòng quang tăng. Tụ C15 giúp mạch TIA ổn định. Sau TIA, hai tầng RC giảm các đỉnh nhiễu có thể bị nhầm với chớp sáng. Lọc cũng có thể làm xung ngắn thấp đi. Khi có máy hiện sóng, em sẽ quan sát cùng một xung ở đầu ra U4A và tại PA1 để xem bộ lọc ảnh hưởng thế nào."
+  ],
+  [
+    40,
+    "PB0 bật phát · Chờ TC · Về nhận",
+    "Hai đầu dùng chung cặp dây A và B nên phải thay phiên nhau phát. PB0 lên mức một để MAX3485 phát. Khi cờ TC báo đã gửi hết bit cuối, STM32 đưa PB0 về mức không để nhận. R7 giữ chế độ nhận lúc khởi động. Lúc cả hai đầu rảnh, R8 và R10 giữ mức chờ, còn R9 mắc giữa A và B để giảm phản xạ tín hiệu."
+  ],
+  [
+    50,
+    "Hai lớp đồng · Tụ sát chân · Đường hồi GND",
+    "Đây là hai lớp đồng của PCB Node. Hai mạch đo đặt bên trái, STM32 ở giữa, còn bộ thu phát RS-485 ở bên phải. Khi nhìn layout, em theo đường tín hiệu từ đầu nối và cảm biến về STM32. Em chú ý các đường tương tự, nhất là từ photodiode vào op-amp. Sau đó em rà xem tụ lọc có sát chân nguồn không và dòng điện có đường về GND liền mạch bên dưới đường tín hiệu không. Đường hồi ngắn giúp giảm diện tích vòng dòng điện."
+  ],
+  [
+    50,
+    "DRC báo pad sát · Kiểm footprint · Clearance riêng",
+    "Trong lần chạy DRC ngày hai mươi lăm tháng mười một, khoảng hở giữa hai pad U2 là không phẩy hai hai milimét. Luật chung yêu cầu không phẩy hai năm bốn. Ảnh bên trái minh họa luật độ rộng đường mạch quanh U2. Với lỗi khoảng hở pad, em sẽ đối chiếu footprint với bản vẽ chân IC và kiểm tra khả năng gia công. Nếu cả hai phù hợp, em đặt luật Clearance riêng giữa các pad U2, ưu tiên hơn luật chung, rồi chạy lại DRC trên phiên bản cần kiểm tra."
+  ],
+  [
+    35,
+    "Gerber mô tả lớp · NC Drill mô tả lỗ",
+    "Trước khi đặt gia công, em kiểm tra hai nhóm tệp. Gerber mô tả lớp đồng, mặt nạ hàn, chữ in và đường bao mạch. NC Drill mô tả các lỗ. Mạch này có lỗ tròn có mạ cho chân linh kiện, lỗ không mạ để bắt vít và lỗ rãnh cho jack nguồn. Em sẽ đối chiếu các vị trí này với bản thiết kế trước khi gửi."
+  ],
+  [
+    30,
+    "Chỉ ảnh · PCB Node · Gateway mạch đục lỗ",
+    "Đây là nguyên mẫu sau khi hàn. Trên PCB Node, đầu nối CT ở bên trái, photodiode ở góc dưới, STM32 ở giữa và đầu nối RS-485 ở bên phải. Gateway đơn giản hơn, gồm ESP32 và module MAX3485 trên mạch đục lỗ. Từ hai mạch này, em chuyển sang phần kiểm tra sau lắp ráp."
+  ],
+  [
+    45,
+    "Đo nguội → cấp 5 V → đo 3,3 V và nền → SWD",
+    "Trước khi cấp điện, em kiểm tra chiều linh kiện, cực tính tụ và mối hàn. Em dùng đồng hồ vạn năng kiểm tra chập giữa các đường nguồn và mass. Sau đó em cấp năm vôn có giới hạn dòng. Nếu số miliampe trên bộ nguồn tăng bất thường, em ngắt để kiểm tra. Khi mạch ổn định, em đo đầu ra U1 có gần ba phẩy ba vôn và mức nền U3B có gần một phẩy sáu lăm vôn không. Sau đó em mới nạp chương trình qua ST-Link."
+  ],
+  [
+    45,
+    "Thêm tải → xem số đo · Chớp → lấy đỉnh trừ nền",
+    "Em thử riêng hai kênh trước. Với kênh dòng, em thử lần lượt một, hai và ba tải rồi ghi giá trị dòng tính từ mẫu PA0. Em xem giá trị có tăng khi thêm tải không. Với kênh quang, em đọc mã ADC tại PA1 lúc chưa có chớp để lấy nền, rồi ghi mã cao nhất khi có chớp. Phần tăng so với nền là dữ liệu để phân nhóm tín hiệu. Em dùng kết quả từng kênh để chọn ngưỡng cho thử phối hợp."
+  ],
+  [
+    45,
+    "Tình huống giả định · PA1 → mã ADC → bản tin",
+    "Giả sử số đo kênh quang trên máy tính bị sai. Em giữ ánh sáng ổn định và dùng đồng hồ vạn năng đo điện áp tại PA1. Sau đó em đọc mã ADC thô từ STM32 và kiểm tra mã đó có tương ứng với điện áp đã đo không. Nếu lệch, em kiểm tra nguồn VDDA và cấu hình ADC. Nếu mã đúng, em kiểm tra cách chương trình đọc mẫu và đối chiếu dữ liệu Node gửi, Gateway nhận và máy tính hiển thị để tìm nơi bắt đầu sai."
+  ],
+  [
+    25,
+    "Chỉ bảng 3 × 4 · Mức = số kênh đạt ngưỡng · Kết",
+    "Bảng này có ba mức tải và bốn trạng thái quang, tổng cộng mười hai trường hợp. Mức mong đợi bằng số kênh đạt ngưỡng. Chẳng hạn ba tải kết hợp chớp vừa thì mong đợi mức hai. Em sẽ đối chiếu mức Node báo với từng ô. Em cảm ơn anh chị."
+  ]
+]

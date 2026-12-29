@@ -207,13 +207,13 @@ RS-485 (tên đầy đủ là *Recommended Standard 485*) là tiêu chuẩn truy
 
 ### 2.2.2.2. Cấu tạo phần cứng của RS-485
 
-Đường cáp tín hiệu RS-485 được thiết kế chuyên dụng để hoạt động ổn định trong môi trường công nghiệp nhiều nhiễu. Nhờ sử dụng cấu trúc cặp dây xoắn đôi (*twisted pair*), cáp RS-485 vừa có độ bền cơ học cao vừa hạn chế tốt nhiễu điện từ bên ngoài. Các điểm đấu nối ở hai đầu đường truyền cũng được tối ưu hóa nhằm đảm bảo quá trình phát và thu tín hiệu chính xác, giữ cho kết nối luôn ổn định.
+Trong tủ điện công nghiệp, đường truyền RS-485 dùng cặp dây xoắn để mang tín hiệu vi sai. Hai dây trong cặp thu nhiễu từ môi trường ở mức gần nhau, nhờ đó bộ thu giảm được thành phần nhiễu chung khi lấy hiệu điện áp giữa hai dây. Cáp có lớp chắn giúp giảm nhiễu ghép vào đường truyền. Trở kháng đặc trưng của cáp là cơ sở để chọn điện trở kết thúc, giúp giảm phản xạ tín hiệu tại đầu tuyến. [14], [76]
 
-Về mặt kỹ thuật, chuẩn RS-485 cho phép ghép nối nhiều thiết bị trên cùng một tuyến cáp duy nhất, đáp ứng tốt nhu cầu truyền dữ liệu tốc độ cao và độ tin cậy lớn. Nhờ hỗ trợ truyền thông đa điểm, đây là giải pháp phù hợp cho các hệ thống cần truyền tin qua khoảng cách dài mà vẫn ít chịu tác động của nhiễu điện từ.
+Đồ án dùng cáp RBTF 2P22L2 gồm hai cặp dây xoắn 22 AWG, có trở kháng đặc trưng 120 Ω. Một cặp dây mang tín hiệu vi sai A/B. Dây GND tham chiếu giữa Node và Gateway đi trên một lõi của cặp còn lại. 
 
-![Cấu tạo cáp RS-485 Belden 9841](hinh_chuong_2/2_13_cap_rs485_belden_9841.png)
+![Cáp tín hiệu xoắn cặp RS-485 RBTF 2P22L2](hinh_chuong_2/2_44_cap_tin_hieu_rs485_rbtf_2p22l2.png)
 
-*Hình 2.13. Cặp dây xoắn, lớp chắn nhiễu và vỏ cáp RS-485 Belden 9841.*
+*Hình 2.13. Cáp tín hiệu xoắn cặp RS-485 RBTF 2P22L2.*
 
 ### 2.2.2.3. Nguyên lý hoạt động
 
@@ -782,152 +782,100 @@ Theo datasheet của STMicroelectronics, cần mắc tụ tối thiểu 10 µF g
 
 *Hình 2.33. Mạch ứng dụng LD1117 phiên bản điện áp đầu ra cố định.*
 
-## 2.3.8. Linh kiện phụ trợ
+## 2.3.8. Linh kiện khác
 
-### 2.3.8.1. Điện trở
+### 2.3.8.1. Điện trở và tụ điện
 
-Điện trở là linh kiện thụ động tạo ra điện áp trên hai đầu khi có dòng điện chạy qua, theo định luật Ohm. Trong đồ án, điện trở đảm nhiệm các chức năng sau:
+#### a. Điện trở
 
-- **Chuyển dòng thành điện áp:** Điện trở gánh biến dòng thứ cấp của biến dòng thành điện áp đo. Điện trở hồi tiếp của mạch TIA xác định điện áp đầu ra thay đổi bao nhiêu khi dòng quang điện thay đổi.
-- **Tạo mức điện áp nền:** Hai điện trở mắc thành cầu chia áp để dịch tín hiệu xoay chiều vào dải đo của ADC.
-- **Lọc tín hiệu:** Điện trở kết hợp với tụ điện thành mạch lọc RC để giảm nhiễu cao tần trước khi tín hiệu đến ADC.
-- **Đặt mức logic mặc định:** Điện trở kéo xuống giữ các chân cấu hình và điều khiển ở mức logic thấp khi chưa có tín hiệu điều khiển.
-- **Ổn định đường truyền RS-485:** Các điện trở phân cực tạo mức chờ trên hai dây A/B khi không có bộ phát hoạt động. Điện trở kết thúc giúp giảm phản xạ tín hiệu. [17], [36]
+Điện trở là linh kiện thụ động tạo ra điện áp trên hai đầu khi có dòng điện chạy qua, theo định luật Ohm. Trong đồ án, điện trở đảm nhiệm các chức năng sau.
+
+- **Chuyển dòng thành điện áp.** Điện trở gánh chuyển dòng thứ cấp của biến dòng thành điện áp đo. Trong mạch TIA, điện trở hồi tiếp xác định mức thay đổi của điện áp đầu ra khi dòng quang điện thay đổi.
+- **Tạo mức điện áp nền.** Hai điện trở mắc thành cầu chia áp tạo mức nền để dịch tín hiệu xoay chiều vào dải đo của ADC.
+- **Lọc tín hiệu.** Điện trở kết hợp với tụ điện thành mạch lọc RC để giảm nhiễu cao tần trước khi tín hiệu đến ADC.
+- **Đặt mức logic mặc định.** Điện trở kéo xuống giữ các chân cấu hình và điều khiển ở mức logic thấp khi chưa có tín hiệu điều khiển.
+- **Ổn định đường truyền RS-485.** Các điện trở phân cực tạo mức chờ trên hai dây A/B khi bus rảnh. Điện trở kết thúc giúp giảm phản xạ tín hiệu. [17], [36]
 
 ![Điện trở](hinh_chuong_2/2_34_dien_tro.png)
 
-*Hình 2.34. Điện trở SMD*
+*Hình 2.34. Điện trở SMD.*
 
-### 2.3.8.2. Tụ điện
+#### b. Tụ điện
 
-Tụ điện là linh kiện thụ động tích trữ năng lượng dưới dạng điện trường; dung kháng giảm khi tần số tăng nên tụ thường dùng để lọc nhiễu cao tần, ổn định nguồn và kết hợp với điện trở tạo mạch lọc RC. 
+Tụ điện là linh kiện thụ động tích trữ năng lượng dưới dạng điện trường. Dung kháng giảm khi tần số tăng nên tụ thường dùng để lọc nhiễu cao tần, ổn định nguồn và kết hợp với điện trở tạo mạch lọc RC.
 
-Trong đồ án, **tụ gốm nhiều lớp (MLCC)** dùng để lọc nhiễu nguồn, tạo mạch lọc RC cho tín hiệu đo và làm tụ tải cho thạch anh. **Tụ tantalum** giúp ổn định điện áp ở đầu vào và đầu ra của IC ổn áp LDO. [19], [20], [26]
+Trong đồ án, tụ gốm nhiều lớp (MLCC) dùng để lọc nhiễu nguồn, tạo mạch lọc RC cho tín hiệu đo và làm tụ tải cho thạch anh. Tụ tantalum giúp ổn định điện áp ở đầu vào và đầu ra của IC ổn áp LDO. [19], [20], [26]
 
 ![Các loại tụ điện SMD](hinh_chuong_2/2_35_tu_dien_smd.png)
 
-*Hình 2.35. Một số dạng tụ điện dán (SMD) và ký hiệu trên sơ đồ.*
+*Hình 2.35. Tụ điện SMD và ký hiệu trên sơ đồ.*
 
-Từ trái sang phải trong Hình 2.35:
+Hình 2.35 minh họa các loại tụ và ký hiệu tương ứng theo thứ tự từ trái sang phải.
 
-- **Tụ gốm MLCC:** Gồm nhiều lớp gốm cách điện xen kẽ các điện cực kim loại. Tụ nhỏ, không phân cực và lọc nhiễu cao tần tốt. Một số loại giảm điện dung khi đặt điện áp một chiều. Ký hiệu trong hình gồm hai bản thẳng song song.
-- **Tụ điện phân nhôm:** Gồm lá nhôm, lớp oxit cách điện và chất điện phân. Tụ có điện dung lớn, thường dùng để lọc gợn nguồn. Tụ có phân cực và tuổi thọ giảm khi làm việc ở nhiệt độ cao. Trong hình, bản thẳng là cực dương và bản cong là cực âm.
-- **Tụ tantalum:** Dùng tantalum làm cực dương và lớp oxit tantalum làm chất cách điện. Tụ có điện dung lớn so với kích thước, phù hợp để ổn định nguồn. Tụ nhạy với điện áp ngược nên cần lắp đúng cực. Trên linh kiện vỏ vàng, vạch màu đánh dấu cực dương.
-- **Tụ phân cực vỏ xám:** Dấu $+$ trên ký hiệu chỉ cực dương. Cấu tạo, công dụng và ưu nhược điểm cụ thể cần xác định theo mã linh kiện.
+- **Tụ gốm MLCC.** Các lớp gốm cách điện xen kẽ với điện cực kim loại. Tụ nhỏ, không phân cực và phù hợp để lọc nhiễu cao tần. Điện dung của một số loại giảm khi đặt điện áp một chiều. Ký hiệu gồm hai bản thẳng song song.
+- **Tụ điện phân nhôm.** Tụ gồm lá nhôm, lớp oxit cách điện và chất điện phân. Điện dung lớn giúp lọc gợn nguồn. Tụ có phân cực và tuổi thọ giảm ở nhiệt độ cao. Trong ký hiệu minh họa, bản thẳng là cực dương và bản cong là cực âm.
+- **Tụ tantalum.** Tantalum làm cực dương và lớp oxit tantalum làm chất cách điện. Tụ có điện dung lớn so với kích thước, phù hợp để ổn định nguồn. Tụ nhạy với điện áp ngược. Vạch màu trên linh kiện vỏ vàng đánh dấu cực dương.
+- **Tụ phân cực vỏ xám.** Dấu $+$ trên ký hiệu chỉ cực dương. Mã linh kiện là căn cứ để xác định loại tụ và đặc tính cụ thể.
 
-### 2.3.8.3. Thạch anh YXC YSX531SL 8MHz
+### 2.3.8.2. Thạch anh và mạch reset
+
+#### a. Thạch anh
 
 Thạch anh YXC YSX531SL 8 MHz là linh kiện cộng hưởng thụ động. Tinh thể thạch anh cộng hưởng ở tần số xác định nhờ hiệu ứng áp điện. Khi kết hợp với mạch dao động trong vi điều khiển và hai tụ tải, linh kiện giúp duy trì xung nhịp ổn định. [11], [12]
 
-Đồ án chọn thạch anh này vì:
-
-- **Phù hợp với STM32F103C8T6:** Tần số 8 MHz nằm trong dải dao động thạch anh ngoài của STM32F103C8T6. Bộ nhân tần PLL có thể nhân 8 MHz lên 72 MHz để làm xung nhịp hệ thống. [11], [12]
-- **Giúp giữ chu kỳ lấy mẫu ổn định:** Xung nhịp hệ thống là cơ sở để định thời bộ Timer. Xung nhịp ổn định giúp Timer kích ADC đều đặn theo chu kỳ đã đặt. [11], [12]
-- **Phù hợp để gắn trên PCB:** Vỏ dán SMD 5,0 × 3,2 mm có kích thước gọn và hàn trực tiếp lên bề mặt bo.
+- **Tần số phù hợp với STM32F103C8T6.** Tần số 8 MHz nằm trong dải dao động thạch anh ngoài của vi điều khiển. Bộ nhân tần PLL có thể nhân xung nhịp 8 MHz lên 72 MHz để làm xung nhịp hệ thống. [11], [12]
+- **Chu kỳ lấy mẫu ổn định.** Bộ định thời sử dụng xung nhịp hệ thống để kích ADC đều đặn theo chu kỳ lấy mẫu đã đặt. [11], [12]
+- **Lắp đặt trên PCB.** Vỏ dán SMD 5,0 × 3,2 mm cho phép hàn trực tiếp linh kiện lên bề mặt bo.
 
 ![Thạch anh YXC YSX531SL](hinh_chuong_2/2_36_thach_anh_ysx531sl.png)
 
-*Hình 2.36. Thạch anh thụ động YXC YSX531SL 8 MHz.*
+*Hình 2.36. Thạch anh YXC YSX531SL 8 MHz.*
 
-### 2.3.8.4. Nút nhấn 2 chân 3 × 6 × 2,5 mm
+#### b. Nút nhấn
 
-Nút nhấn là công tắc cơ khí thường hở, chỉ đóng tiếp điểm khi có lực nhấn. Trong đồ án, nút nhấn 2 chân kích thước nhỏ gọn **3 × 6 × 2,5 mm** được dùng cho mạch **Reset** của STM32F103C8T6 (kéo chân NRST xuống mức thấp để khởi động lại vi điều khiển khi cần), đồng thời có thể mở rộng làm nút thao tác người dùng hoặc kích hoạt chế độ kiểm thử. [2], [34]
+Nút nhấn thường hở đưa tín hiệu reset về mức thấp trong lúc nhấn để khởi động lại vi điều khiển. [34]
 
 ![Nút nhấn hai chân](hinh_chuong_2/2_37_nut_nhan.png)
 
-*Hình 2.37. Nút nhấn 2 chân 3 × 6 × 2,5 mm.*
+*Hình 2.37. Nút nhấn reset.*
 
-### 2.3.8.5. Adapter 5 V DC, 2 A
+### 2.3.8.3. Nguồn cấp và kết nối
 
-Adapter AC–DC là bộ nguồn chuyển điện xoay chiều thành điện một chiều. Đồ án dùng adapter 5 V DC, 2 A để cấp nguồn cho PCB Node qua jack DC 5,5 × 2,1 mm.
+Adapter 5 V DC, 2 A cấp nguồn cho Node qua jack DC 5,5 × 2,1 mm. Đầu nối hàng chân 2,54 mm đưa tín hiệu SWD ra ngoài để nạp và gỡ lỗi. Cầu đấu KF128 dùng tiếp điểm kẹp vít để cố định dây của biến dòng và đường truyền RS-485. [33], [35]
 
 ![Adapter 5 V DC, 2 A](hinh_chuong_2/2_38_adapter_5v_2a.png)
 
 *Hình 2.38. Adapter 5 V DC, 2 A.*
 
-### 2.3.8.6. Jack DC cái 5,5 × 2,1 mm
-
-Jack DC cái là đầu nối tiếp nhận phích nguồn DC. Kích thước 5,5 × 2,1 mm tương ứng với đường kính ngoài và đường kính lỗ tâm của phích tương thích.
-
-- **PCB Node** dùng jack DC cái ba chân hàn trực tiếp lên bo để nhận nguồn 5 V DC từ adapter.
-- **Bộ tải thử** dùng jack DC cái có cầu đấu Domino hai cực để nối đầu ra 12 V AC của biến áp với dây mạch tải.
-
 ![Jack DC cái ba chân gắn PCB](hinh_chuong_2/2_39_jack_dc_55x21.png)
 
-*Hình 2.39. Jack DC cái ba chân dùng trên PCB Node.*
-
-![Jack DC cái có đầu nối Domino hai cực](hinh_chuong_2/2_40_jack_dc_domino.png)
-
-*Hình 2.40. Jack DC cái có cầu đấu Domino dùng cho bộ tải thử.*
-
-### 2.3.8.7. Header
-
-Header là đầu nối dạng hàng chân tiêu chuẩn (2,54 mm) dùng để kết nối bo mạch với cáp hoặc thiết bị ngoại vi bên ngoài. Trong đồ án, header được dùng làm **cổng nạp và gỡ lỗi SWD** (đưa các chân SWDIO, SWCLK, GND, 3V3 ra ngoài để kết nối với mạch nạp ST-Link V2) và dự phòng mở rộng giao tiếp khi thử nghiệm. [35]
+*Hình 2.39. Jack DC cái ba chân.*
 
 ![Header SWD](hinh_chuong_2/2_41_header_swd.png)
 
-*Hình 2.41. Đầu nối hàng chân header 2,54 mm.*
-
-### 2.3.8.8. ST-Link V2
-
-ST-Link V2 (ST-LINK/V2) là thiết bị nạp chương trình và gỡ lỗi cho các vi điều khiển STM32. Thiết bị kết nối với máy tính qua USB và giao tiếp với STM32F103C8T6 qua SWD (Serial Wire Debug). SWD dùng hai đường tín hiệu chính là SWDIO để trao đổi dữ liệu hai chiều và SWCLK để đồng bộ quá trình truyền.
-
-Khi nạp, ST-Link V2 chuyển chương trình từ máy tính vào bộ nhớ Flash của vi điều khiển. Khi gỡ lỗi, thiết bị cho phép dừng chương trình tại điểm đặt trước, chạy từng bước và kiểm tra giá trị thanh ghi hoặc bộ nhớ.
-![Thiết bị nạp và gỡ lỗi ST-Link V2](hinh_chuong_2/2_42_st_link_v2.png)
-
-*Hình 2.42. Thiết bị nạp và gỡ lỗi ST-Link V2.*
-
-### 2.3.8.9. Cầu đấu
-
-Cầu đấu (terminal block) là đầu nối kẹp vít giúp cố định dây dẫn chắc chắn và dễ tháo lắp trên bo mạch. Đồ án sử dụng dòng **cầu đấu KF128**, gồm **loại 2 cực** để đấu hai dây thứ cấp của biến dòng CT và **loại 3 cực** để đấu các dây A, B, GND của đường truyền RS-485. [33]
+*Hình 2.40. Đầu nối SWD 2,54 mm.*
 
 ![Cầu đấu KF128](hinh_chuong_2/2_43_cau_dau_kf128.png)
 
-*Hình 2.43. Cầu đấu dây KF128 (terminal block).*
+*Hình 2.41. Cầu đấu KF128.*
 
-### 2.3.8.10. Cáp tín hiệu xoắn cặp RS-485
+## 2.3.9. Bộ thiết bị kiểm thử
 
-Cáp tín hiệu RS-485 dùng cấu trúc cặp dây xoắn giúp giảm nhiễu điện từ trên hai đường tín hiệu vi sai A/B, kết hợp lớp chống nhiễu bên ngoài để hạn chế nhiễu xuyên từ môi trường. Trong đồ án, cáp RS-485 mã RBTF-2P22L2 (2 cặp xoắn / 4 lõi, cỡ dây 22 AWG, tiết diện 0,32 mm², hai lớp chống nhiễu gồm màng nhôm và lưới bện, đường kính ngoài 7,6 mm, trở kháng đặc trưng 120 Ω) được dùng để truyền cặp tín hiệu vi sai A/B và nối dây GND tham chiếu giữa Node và Gateway.
-
-![Cáp tín hiệu xoắn cặp RS-485 RBTF-2P22L2](hinh_chuong_2/2_44_cap_tin_hieu_rs485_rbtf_2p22l2.png)
-
-*Hình 2.44. Cáp tín hiệu xoắn cặp RS-485 RBTF-2P22L2.*
-
-### 2.3.8.11. Bộ chuyển đổi USB–RS-485 CH340
-
-Bộ chuyển đổi USB–RS-485 cho phép máy tính gửi và nhận dữ liệu trên đường RS-485. CH340 chuyển đổi giữa USB và UART, còn mạch thu phát RS-485 chuyển đổi giữa UART và tín hiệu vi sai trên cặp dây A/B.
-
-Đồ án dùng bộ chuyển đổi này để nối laptop trực tiếp với cổng RS-485 của Node khi kiểm tra truyền thông.
-
-![Bộ chuyển đổi USB–RS-485 CH340](hinh_chuong_2/2_45_usb_rs485_ch340.png)
-
-*Hình 2.45. Bộ chuyển đổi USB–RS-485 CH340.*
-
-### 2.3.8.12. Adapter AC–AC Jameco ReliaPro 12VAC15A
-
-Adapter AC–AC là bộ nguồn dùng biến áp để hạ điện áp xoay chiều. Đồ án dùng adapter Jameco ReliaPro 12VAC15A để cấp nguồn cho bộ tải thử biến dòng CT. Đầu ra danh định ghi trên nhãn là 12 V AC, 1,5 A.
+- **Bộ tạo dòng thử CT:** Adapter Jameco ReliaPro 12VAC15A có đầu ra danh định 12 V AC, 1,5 A và cấp nguồn cho bộ tải gồm ba điện trở sứ 50 Ω, 25 W. Sử dụng một, hai hoặc ba nhánh tải song song để tạo các mức dòng thử cho biến dòng.
 
 ![Adapter AC–AC Jameco ReliaPro 12VAC15A](hinh_chuong_2/2_46_jameco_12vac.png)
 
-*Hình 2.46. Adapter AC–AC Jameco ReliaPro 12VAC15A.*
-
-### 2.3.8.13. Điện trở sứ 50 Ω, 25 W
-
-Điện trở sứ công suất chuyển điện năng thành nhiệt khi có dòng chạy qua. Đồ án dùng điện trở sứ 50 Ω, 25 W cho các nhánh tải để tạo các mức dòng AC khi kiểm thử biến dòng CT.
+*Hình 2.42. Adapter AC–AC Jameco ReliaPro 12VAC15A.*
 
 ![Điện trở sứ 50 Ω, 25 W](hinh_chuong_2/2_47_dien_tro_su_50ohm.png)
 
-*Hình 2.47. Điện trở sứ 50 Ω, 25 W.*
+*Hình 2.43. Điện trở sứ 50 Ω, 25 W.*
 
-### 2.3.8.14. Dây điện bọc silicone
+- **Bộ tạo hồ quang thử nghiệm:** Module kích điện tạo chớp sáng hồ quang để kiểm tra đáp ứng của cảm biến quang. Pin 18650 cấp nguồn cho bộ thử, còn đế pin giữ pin và tạo tiếp điểm điện. Mạch TP4056 sạc pin qua cổng USB Type-C. Công tắc bập bênh bật hoặc tắt bộ thử. Nút nhấn kích dùng để kích hoạt module bằng tay.
 
-Dây điện bọc silicone có lớp cách điện mềm, phù hợp khi cần đi dây gần nguồn nhiệt. AWG là thang cỡ dây dẫn. Số AWG càng nhỏ thì tiết diện lõi dẫn càng lớn.
+![Bộ tạo hồ quang thử nghiệm](hinh_chuong_2/2_44_bo_tao_ho_quang_thu_nghiem.png)
 
-Đồ án dùng dây silicone 20 AWG để nối các nhánh điện trở trong bộ tải thử 12 V AC.
-
-![Dây điện bọc silicone](hinh_chuong_2/2_48_day_silicone_awg.png)
-
-*Hình 2.48. Dây điện bọc silicone.*
+*Hình 2.44. Bộ tạo hồ quang thử nghiệm.*
 
 # 2.4. Giới thiệu phần mềm thiết kế mạch Altium Designer
 
@@ -937,7 +885,7 @@ Altium Designer là phần mềm thiết kế mạch điện tử do Altium Limi
 
 ![Biểu trưng Altium Designer](hinh_chuong_2/2_49_altium-designer-21.png)
 
-*Hình 2.49. Biểu trưng Altium Designer.*
+*Hình 2.45. Biểu trưng Altium Designer.*
 
 Phần mềm tích hợp vẽ sơ đồ nguyên lý, quản lý thư viện linh kiện, bố trí và đi dây PCB, kiểm tra luật thiết kế và xuất dữ liệu gia công. Chương 3 trình bày quá trình thiết kế PCB Node hai lớp trên Altium Designer **21.3.2**, từ sơ đồ nguyên lý đến bộ tệp Gerber và NC Drill. [46]
 
@@ -1077,7 +1025,7 @@ Những nội dung này là cơ sở trực tiếp để triển khai thiết k�
 
 [75] NDLA, [*Bussnettverk*](https://ndla.no/r/energi--og-styresystemer-el-ele-vg1/bussnettverk/c5741cff73), nguồn Hình 2.12.
 
-[76] Belden, [*9841 – Industrial Protocol / Data Bus Cable*](https://catalog.belden.com/index.cfm?event=pd&p=PF_9841&tab=downloads), nguồn Hình 2.13.
+[76] Belden, [*9841 – Industrial Protocol / Data Bus Cable*](https://catalog.belden.com/index.cfm?event=pd&p=PF_9841&tab=downloads), ví dụ cáp truyền dữ liệu công nghiệp có lớp chắn.
 
 [77] P. Sethi và S. R. Sarangi, [*Internet of Things: Architectures, Protocols, and Applications*](https://doi.org/10.1155/2017/9324035), *Journal of Electrical and Computer Engineering*, 2017, mục 2.1, mô hình IoT ba lớp.
 
