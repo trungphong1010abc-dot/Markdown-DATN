@@ -44,7 +44,7 @@ Khi hệ thống hoạt động, STM32F103C8T6 số hóa tín hiệu từ các k
 | STM32F103C8T6 ↔ IC MAX3485 trong Node  | **UART**   | **Nối chân TX/RX mức 3,3 V.** Chân TX của STM32F103C8T6 đưa dữ liệu vào bộ phát MAX3485; chân RX nhận dữ liệu từ bộ thu (lý thuyết UART ở mục 2.2.2.6). | **Toàn song công.** TX và RX tách riêng; vi điều khiển điều khiển MAX3485 đổi lượt phát/thu trên bus A/B. |
 | Node ↔ Gateway                      | **RS-485** | **Nối cặp dây vi sai A/B và GND.** IC MAX3485 ở Node và module RS-485 ở Gateway truyền nhận bản tin trên đường cáp chung (nguyên lý RS-485 ở mục 2.2.2). | **Bán song công.** Hai đầu dùng chung cặp A/B nên mỗi thời điểm chỉ một đầu phát. |
 | Module RS-485 ↔ ESP32 DevKit V1 trong Gateway | **UART**   | **Nối chéo TX/RX mức 3,3 V.** Hai bên dùng cùng tốc độ và định dạng khung để trao đổi byte nối tiếp. | **Toàn song công.** TX và RX tách riêng; ESP32 DevKit V1 điều khiển module đổi lượt phát/thu trên bus RS-485. |
-| Gateway → laptop                    | **USB**    | **Chuẩn giao tiếp số quy định cả tín hiệu điện và giao thức truyền dữ liệu.** Cầu USB–UART trên bo chuyển dữ liệu từ UART của ESP32 DevKit V1 sang USB để laptop đọc qua cổng nối tiếp ảo.                                      | **Bán song công trên đường USB 2.0.** Laptop và Gateway luân phiên truyền trên cặp D+/D−. Riêng dữ liệu đo đi một chiều từ Gateway đến laptop.                                    |
+| Gateway → laptop                    | **USB**    | **Chuẩn giao tiếp số quy định cả tín hiệu điện và giao thức truyền dữ liệu.** Cầu USB–UART trên mạch chuyển dữ liệu từ UART của ESP32 DevKit V1 sang USB để laptop đọc qua cổng nối tiếp ảo.                                      | **Bán song công trên đường USB 2.0.** Laptop và Gateway luân phiên truyền trên cặp D+/D−. Riêng dữ liệu đo đi một chiều từ Gateway đến laptop.                                    |
 
 **Kịch bản kiểm thử hệ thống**
 
@@ -60,9 +60,9 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 - **Khối đo quang** chuyển dòng quang của photodiode thành điện áp và lọc tín hiệu trước khi đưa vào ADC.
 - **Khối truyền thông** dùng IC MAX3485 để chuyển đổi giữa UART của STM32F103C8T6 và đường truyền RS-485.
 
-Ở Gateway, bo ESP32 DevKit V1 và module MAX3485 tích hợp sẵn các mạch cần thiết cho giao tiếp USB và RS-485, giúp đơn giản hóa việc lắp ráp. Module đưa dữ liệu từ đường RS-485 vào UART của ESP32 DevKit V1, sau đó ESP32 DevKit V1 chuyển dữ liệu đến laptop qua USB.
+Ở Gateway, mạch ESP32 DevKit V1 và module MAX3485 tích hợp sẵn các mạch cần thiết cho giao tiếp USB và RS-485, giúp đơn giản hóa việc lắp ráp. Module đưa dữ liệu từ đường RS-485 vào UART của ESP32 DevKit V1, sau đó ESP32 DevKit V1 chuyển dữ liệu đến laptop qua USB.
 
-## 3.2.1. Bo mạch Node
+## 3.2.1. Mạch Node
 
 ### 3.2.1.1. Khối nguồn
 
@@ -135,10 +135,10 @@ Sơ đồ nguyên lý của Node được chia thành năm khối theo chức n�
 | R9 | Điện trở 120 Ω, 1%, 0,25 W | 1206 | 1 | Điện trở kết thúc đường truyền RS485 |
 | R8, R10 | Điện trở 330 Ω, 1%, 0,125 W | 0805 | 2 | Kéo A lên và B xuống để tạo mức chờ cho bus |
 
-## 3.2.2. Bo mạch Gateway
+## 3.2.2. Mạch Gateway
 
 - **ESP32 DevKit V1:** giao tiếp với node, nhận nguồn và truyền dữ liệu qua USB laptop. [11]
-- **Module MAX3485:** chuyển đổi UART–RS485, nguồn 3,3 V từ bo ESP32 DevKit V1; GPIO21 điều khiển phát/nhận. [4]
+- **Module MAX3485:** chuyển đổi UART–RS485, nguồn 3,3 V từ mạch ESP32 DevKit V1; GPIO21 điều khiển phát/nhận. [4]
 - **Cầu đấu TE 282836-3, 3 cực, bước chân 5 mm: 1 cái**, kẹp cáp A/B/GND phía gateway.
 
 ## 3.2.3. Thiết bị ngoại vi và bộ tạo tín hiệu thử
@@ -284,7 +284,7 @@ Bộ chuyển đổi ADC 12 bit của STM32F103C8T6 đọc điện áp kênh dò
 
 **Mạch tạo xung nhịp HSE (Y1, C8, C11)**
 
-Thạch anh Y1 (YXC YSX531SL, 8 MHz) nối giữa chân 5 (PD0_OSC_IN) và chân 6 (PD1_OSC_OUT) của U2, kết hợp với hai tụ tải C8, C11 và mạch dao động nội để tạo nguồn xung HSE 8 MHz [2]. Giá trị **8 MHz** được chọn vì trùng với mạch tham khảo AN2586 của ST (Hình 3.5), phổ biến trên các bo STM32F103 và dễ dàng nhân tần qua bộ PLL nội (hệ số ×9) để đạt xung hệ thống tối đa 72 MHz.
+Thạch anh Y1 (YXC YSX531SL, 8 MHz) nối giữa chân 5 (PD0_OSC_IN) và chân 6 (PD1_OSC_OUT) của U2, kết hợp với hai tụ tải C8, C11 và mạch dao động nội để tạo nguồn xung HSE 8 MHz [2]. Giá trị **8 MHz** được chọn vì trùng với mạch tham khảo AN2586 của ST (Hình 3.5), phổ biến trên các mạch phát triển STM32F103 và dễ dàng nhân tần qua bộ PLL nội (hệ số ×9) để đạt xung hệ thống tối đa 72 MHz.
 
 Thạch anh Y1 được hiệu chỉnh ở điện dung tải danh định $C_L = 20\,\mathrm{pF}$. Điện dung tải hiệu dụng mà thạch anh nhìn thấy giữa hai chân là:
 
@@ -530,13 +530,13 @@ Bên cạnh đó, tụ gốm C16 (100 nF) được đặt sát chân nguồn U5 
 
 ## 3.3.2. Thiết kế sơ đồ nguyên lý Gateway
 
-Tại phía Gateway, hệ thống sử dụng bo ESP32 DevKit V1 kết hợp với module thu phát RS-485 MAX3485 để tiếp nhận dữ liệu đo từ Node rồi chuyển tiếp lên máy tính qua cổng USB. Sơ đồ kết nối giữa các thiết bị được thể hiện trên Hình 3.12.
+Tại phía Gateway, hệ thống sử dụng mạch ESP32 DevKit V1 kết hợp với module thu phát RS-485 MAX3485 để tiếp nhận dữ liệu đo từ Node rồi chuyển tiếp lên máy tính qua cổng USB. Sơ đồ kết nối giữa các thiết bị được thể hiện trên Hình 3.12.
 
 ![Sơ đồ kết nối ESP32 DevKit V1, module MAX3485 và cầu đấu Gateway](hinh_chuong_3/3_12_gateway_max3485_esp32_devkit_v1.png)
 
 *Hình 3.12. Sơ đồ kết nối các linh kiện tại Gateway.*
 
-Bo ESP32 DevKit V1 nhận nguồn 5 V từ laptop qua cáp USB Micro-B, đồng thời truyền dữ liệu lên máy tính qua cầu USB–UART tích hợp trên bo [11]. Module MAX3485CSA+ lấy nguồn 3,3 V từ bo ESP32 DevKit V1 và giao tiếp qua kênh UART2, với chân GPIO21 điều khiển chiều truyền nhận [12]. Sơ đồ nối chân được tổng hợp trong Bảng 3.14.
+Mạch ESP32 DevKit V1 nhận nguồn 5 V từ laptop qua cáp USB Micro-B, đồng thời truyền dữ liệu lên máy tính qua cầu USB–UART tích hợp trên mạch [11]. Module MAX3485CSA+ lấy nguồn 3,3 V từ mạch ESP32 DevKit V1 và giao tiếp qua kênh UART2, với chân GPIO21 điều khiển chiều truyền nhận [12]. Sơ đồ nối chân được tổng hợp trong Bảng 3.14.
 
 *Bảng 3.14. Kết nối chân giữa ESP32 DevKit V1 và module MAX3485CSA+ tại Gateway.*
 
@@ -566,12 +566,12 @@ Mở bảng **Messages** để xem kết quả kiểm tra sơ đồ. Xử lý c�
 
 *Hình 3.14. Bảng Messages sau khi kiểm tra sơ đồ nguyên lý Node.*
 
-Sau khi kiểm tra bảng **Messages**, chọn **Design → Update PCB Document**. Kiểm tra danh sách thay đổi bằng **Validate Changes**, rồi chọn **Execute Changes** để chuyển linh kiện và kết nối sang PCB. Tiếp theo, bố trí linh kiện và đi dây trên bo. [32]
+Sau khi kiểm tra bảng **Messages**, chọn **Design → Update PCB Document**. Kiểm tra danh sách thay đổi bằng **Validate Changes**, rồi chọn **Execute Changes** để chuyển linh kiện và kết nối sang PCB. Tiếp theo, bố trí linh kiện và đi dây trên PCB. [32]
 
 
 ## 3.4.2. Thiết lập luật thiết kế
 
-Sau khi chuyển linh kiện và kết nối sang PCB Node, thiết lập các luật trong bảng **PCB Rules and Constraints Editor** để kiểm soát việc đi dây và kiểm tra các kích thước liên quan đến gia công. Các giá trị được chọn theo khả năng gia công PCB hai lớp, đồng 1 oz của JLCPCB và không gian đi dây thực tế trên bo. [Thông số gia công JLCPCB](https://jlcpcb.com/capabilities/Capabilities).
+Sau khi chuyển linh kiện và kết nối sang PCB Node, thiết lập các luật trong bảng **PCB Rules and Constraints Editor** để kiểm soát việc đi dây và kiểm tra các kích thước liên quan đến gia công. Các giá trị được chọn theo khả năng gia công PCB hai lớp, đồng 1 oz của JLCPCB và không gian đi dây thực tế trên PCB. [Thông số gia công JLCPCB](https://jlcpcb.com/capabilities/Capabilities).
 
 - **Khoảng cách giữa các đường đồng (Clearance):** Chọn 0,254 mm (10 mil) làm khoảng hở chung giữa các đối tượng đồng khác mạng. Với đường mạch trên PCB hai lớp, đồng 1 oz, JLCPCB công bố khoảng hở tối thiểu 0,10 mm. Chọn 0,254 mm để chừa khoảng dự phòng cho sai lệch khi gia công, giúp giảm nguy cơ hai đường đồng khác mạng bị chạm nhau.
 
@@ -579,7 +579,7 @@ Sau khi chuyển linh kiện và kết nối sang PCB Node, thiết lập các l
 
 *Hình 3.15. Khoảng cách giữa các đường đồng.*
 
-- **Độ rộng đường mạch chung (Width_1):** Chọn 0,254 mm (10 mil) làm độ rộng đường mạch thông thường trên cả hai lớp. Ở các vùng có đủ chỗ đi dây, mức này giữ đường đồng rộng hơn giới hạn gia công 0,10 mm và dễ áp dụng đồng nhất trên bo.
+- **Độ rộng đường mạch chung (Width_1):** Chọn 0,254 mm (10 mil) làm độ rộng đường mạch thông thường trên cả hai lớp. Ở các vùng có đủ chỗ đi dây, mức này giữ đường đồng rộng hơn giới hạn gia công 0,10 mm và dễ áp dụng đồng nhất trên mạch.
 
 ![Luật Width_1](hinh_chuong_3/3_16_rule_width.png)
 
@@ -611,7 +611,7 @@ Sau khi chuyển linh kiện và kết nối sang PCB Node, thiết lập các l
 
 ## 3.4.3. Bố trí, đi dây và đổ đồng
 
-Sau khi bố trí linh kiện và đi dây, đổ đồng trên hai lớp của PCB Node. Trong Altium Designer, vùng đổ đồng lớp trên (màu đỏ) nối với nguồn 3V3, còn vùng đổ đồng lớp dưới (màu xanh dương) nối với GND. Hai hình tiếp theo là mô hình 3D nhìn từ mặt trên và mặt dưới của bo.
+Sau khi bố trí linh kiện và đi dây, đổ đồng trên hai lớp của PCB Node. Trong Altium Designer, vùng đổ đồng lớp trên (màu đỏ) nối với nguồn 3V3, còn vùng đổ đồng lớp dưới (màu xanh dương) nối với GND. Hai hình tiếp theo là mô hình 3D nhìn từ mặt trên và mặt dưới của mạch.
 
 ![Lớp đồng trên PCB Node](hinh_chuong_3/3_21_pcb_node_top_copper.png)
 
@@ -631,7 +631,7 @@ Sau khi bố trí linh kiện và đi dây, đổ đồng trên hai lớp của 
 
 ## 3.4.4. Xuất tệp Gerber, NC Drill và đặt gia công PCB tại JLCPCB
 
-Từ PCB hoàn chỉnh, xuất Gerber để mô tả các lớp mạch và đường bao bo. Tiếp theo, xuất NC Drill để cung cấp vị trí và kích thước các lỗ khoan.
+Từ PCB hoàn chỉnh, xuất Gerber để mô tả các lớp mạch và đường bao PCB. Tiếp theo, xuất NC Drill để cung cấp vị trí và kích thước các lỗ khoan.
 
 ![Bộ tệp Gerber và NC Drill của PCB Node](hinh_chuong_3/3_25_pcb_node_gerber_nc_drill.png)
 
@@ -646,17 +646,17 @@ Sau khi xuất Gerber và NC Drill, tải bộ tệp lên JLCPCB và chọn thô
 
 *Hình 3.26. Giao diện cấu hình gia công PCB trên JLCPCB.*
 
-- **Vật liệu và kích thước:** Chọn FR-4 TG135, hai lớp, dày 1,6 mm, đồng ngoài 1 oz. Kích thước bo nhận diện từ Gerber là 71,63 × 48,19 mm.
-- **Số lượng và cách giao:** Chọn 5 bo cùng một thiết kế, giao từng bo rời (Single PCB). Nhóm sản phẩm là Industrial/Consumer electronics.
+- **Vật liệu và kích thước:** Chọn FR-4 TG135, hai lớp, dày 1,6 mm, đồng ngoài 1 oz. Kích thước PCB nhận diện từ Gerber là 71,63 × 48,19 mm.
+- **Số lượng và cách giao:** Chọn 5 PCB cùng một thiết kế, giao từng PCB rời (Single PCB). Nhóm sản phẩm là Industrial/Consumer electronics.
 - **Hoàn thiện bề mặt:** Lớp chống hàn màu xanh lá, chữ in màu trắng và bề mặt pad phủ OSP để bảo vệ phần đồng lộ trước khi hàn.
 - **Via và đường bao:** Chọn phủ chống hàn lên via (Tented) và nhóm lỗ via tối thiểu 0,30 mm, phù hợp với kích thước lỗ via đã thiết kế. Dung sai đường bao chọn mức thường ±0,2 mm.
-- **Kiểm tra và lắp ráp:** Chọn Flying Probe Fully Test để kiểm tra hở mạch và chập mạch trên PCB trần. Đơn đặt hàng gồm bo trần, phần hàn linh kiện được thực hiện sau khi nhận bo.
+- **Kiểm tra và lắp ráp:** Chọn Flying Probe Fully Test để kiểm tra hở mạch và chập mạch trên PCB trần. Đơn đặt hàng gồm mạch trần, phần hàn linh kiện được thực hiện sau khi nhận mạch in.
 
 # 3.5. Kết quả gia công và lắp ráp PCB
 
 ## 3.5.1. PCB trần nhận từ JLCPCB
 
-Bo nhận từ JLCPCB là PCB trần trước khi gắn linh kiện. Hai ảnh ghi lại mặt trên và mặt dưới của bo sau gia công.
+Mạch nhận từ JLCPCB là PCB trần trước khi gắn linh kiện. Hai ảnh ghi lại mặt trên và mặt dưới của mạch in sau gia công.
 
 ![Mặt trên PCB trần nhận từ JLCPCB](hinh_chuong_3/3_27_pcb_node_bare_top.png)
 
@@ -666,44 +666,44 @@ Bo nhận từ JLCPCB là PCB trần trước khi gắn linh kiện. Hai ảnh g
 
 *Hình 3.28. Mặt dưới PCB trần nhận từ JLCPCB.*
 
-## 3.5.2. Bo mạch sau khi hàn lắp
+## 3.5.2. Mạch sau khi hàn lắp
 
-Các ảnh dưới đây ghi lại bo Node và Gateway sau khi hàn lắp linh kiện. Ảnh mặt trên cho thấy vị trí linh kiện và đầu nối, còn ảnh mặt dưới cho thấy các mối hàn xuyên lỗ.
+Các ảnh dưới đây ghi lại mạch Node và Gateway sau khi hàn lắp linh kiện. Ảnh mặt trên cho thấy vị trí linh kiện và đầu nối, còn ảnh mặt dưới cho thấy các mối hàn xuyên lỗ.
 
-![Mặt trên bo Node sau khi hàn lắp](hinh_chuong_3/3_29_bo_node_mat_tren.png)
+![Mặt trên mạch Node sau khi hàn lắp](hinh_chuong_3/3_29_bo_node_mat_tren.png)
 
-*Hình 3.29. Mặt trên bo Node sau khi hàn lắp.*
+*Hình 3.29. Mặt trên mạch Node sau khi hàn lắp.*
 
-![Mặt dưới bo Node sau khi hàn lắp](hinh_chuong_3/3_30_bo_node_mat_duoi.png)
+![Mặt dưới mạch Node sau khi hàn lắp](hinh_chuong_3/3_30_bo_node_mat_duoi.png)
 
-*Hình 3.30. Mặt dưới bo Node sau khi hàn lắp.*
+*Hình 3.30. Mặt dưới mạch Node sau khi hàn lắp.*
 
-Gateway gồm bo ESP32 DevKit V1, module MAX3485 và cầu đấu ba cực, được hàn lên bo mạch đục lỗ. Cách lắp này tận dụng các bo có sẵn, tiết kiệm chi phí gia công một PCB riêng cho Gateway.
+Gateway gồm mạch ESP32 DevKit V1, module MAX3485 và cầu đấu ba cực, được hàn lên mạch in đục lỗ. Cách lắp này tận dụng các mạch có sẵn, tiết kiệm chi phí gia công một PCB riêng cho Gateway.
 
-![Mặt trên bo Gateway sau khi hàn lắp](hinh_chuong_3/3_31_bo_gateway_mat_tren.png)
+![Mặt trên mạch Gateway sau khi hàn lắp](hinh_chuong_3/3_31_bo_gateway_mat_tren.png)
 
-*Hình 3.31. Mặt trên bo Gateway sau khi hàn lắp.*
+*Hình 3.31. Mặt trên mạch Gateway sau khi hàn lắp.*
 
-![Mặt dưới bo Gateway sau khi hàn lắp](hinh_chuong_3/3_32_bo_gateway_mat_duoi.png)
+![Mặt dưới mạch Gateway sau khi hàn lắp](hinh_chuong_3/3_32_bo_gateway_mat_duoi.png)
 
-*Hình 3.32. Mặt dưới bo Gateway sau khi hàn lắp.*
+*Hình 3.32. Mặt dưới mạch Gateway sau khi hàn lắp.*
 
 ## 3.5.3. Kế hoạch kiểm thử phần cứng
 
-Sau khi hoàn thiện hàn lắp bo mạch mẫu, quá trình kiểm thử và xác thực phần cứng được triển khai theo 4 cấp độ từ dưới lên:
+Sau khi hoàn thiện hàn lắp mạch mẫu, quá trình kiểm thử và xác thực phần cứng được triển khai theo 4 cấp độ từ dưới lên:
 
 1. **Kiểm thử cấp mạch/linh kiện (Unit Testing):** Kiểm tra nguội (đo thông mạch, kiểm tra ngắn mạch giữa +5V, 3V3 và GND) và kiểm tra nóng (*Power-up test* đo điện áp 3,3 V tại U1 trước khi nạp chương trình).
 2. **Kiểm thử tích hợp khối (Integration Testing):** Kiểm tra BIAS_1V65 ở mức 1,65 V, tín hiệu dòng tại PA0 nằm trong dải ADC và điện áp quang tại PA1 tăng rồi giảm theo xung sáng. Khi bus RS-485 rảnh, kiểm tra chênh áp A–B đạt ít nhất +0,2 V.
 3. **Kiểm thử hệ thống (System Testing):** Nạp firmware cho STM32F103C8T6 và ESP32 DevKit V1, kết nối hoàn chỉnh Node–Gateway–Laptop để kiểm tra khả năng thu thập dữ liệu và truyền nhận liên tục.
-4. **Kiểm định và hiệu chuẩn (Acceptance):** Hiệu chuẩn ngưỡng dòng–quang trong điều kiện phòng thí nghiệm. Giai đoạn sau dự kiến đối chiếu bố trí linh kiện, bề rộng và khoảng cách đường đồng với tiêu chuẩn thiết kế mạch in của IPC. Đánh giá tương thích điện từ (EMC) bằng cách đo nhiễu điện từ (EMI) do bo phát ra và kiểm tra bo có hoạt động đúng khi chịu nhiễu từ bên ngoài hay không. Nếu thương mại hóa, xem xét điều kiện gắn dấu CE tại EU và quy định của Ủy ban Truyền thông Liên bang Hoa Kỳ (FCC).
+4. **Kiểm định và hiệu chuẩn (Acceptance):** Hiệu chuẩn ngưỡng dòng–quang trong điều kiện phòng thí nghiệm. Giai đoạn sau dự kiến đối chiếu bố trí linh kiện, bề rộng và khoảng cách đường đồng với tiêu chuẩn thiết kế mạch in của IPC. Đánh giá tương thích điện từ (EMC) bằng cách đo nhiễu điện từ (EMI) do mạch phát ra và kiểm tra mạch có hoạt động đúng khi chịu nhiễu từ bên ngoài hay không. Nếu thương mại hóa, xem xét điều kiện gắn dấu CE tại EU và quy định của Ủy ban Truyền thông Liên bang Hoa Kỳ (FCC).
 
 Quy trình đo kiểm, số liệu thực nghiệm và đánh giá kết quả trong điều kiện phòng thí nghiệm được trình bày chi tiết ở **Chương 5**. Các hạng mục kiểm định theo chuẩn IPC, EMI/EMC, CE và FCC được định hướng cho giai đoạn phát triển tiếp theo, chưa triển khai trong phạm vi đồ án.
 
 # 3.6. Kết luận chương 3
 
-Chương 3 đã hoàn thành việc tính toán sơ đồ nguyên lý, thiết kế mạch in hai lớp trên Altium Designer và gia công, hàn lắp hoàn chỉnh hai bo mạch Node và Gateway. Đánh giá mức độ đáp ứng yêu cầu thiết kế:
+Chương 3 đã hoàn thành việc tính toán sơ đồ nguyên lý, thiết kế mạch in hai lớp trên Altium Designer và gia công, hàn lắp hoàn chỉnh hai mạch Node và Gateway. Đánh giá mức độ đáp ứng yêu cầu thiết kế:
 
-- **Phần đạt:** Phần cứng đáp ứng đầy đủ các khối chức năng đề ra, gồm khối nguồn hạ áp 5 V xuống 3,3 V ổn định (dòng cực đại ước tính khoảng 115,4 mA, nhiệt độ mối nối U1 khoảng 51,6 °C), khối xử lý STM32F103C8T6 thu nhận đồng thời hai kênh dòng–quang và khối truyền thông RS-485 (chênh áp chờ toàn bus khoảng 0,293 V > +0,2 V) kết nối về Gateway ESP32 DevKit V1. Hai bo mạch đã vượt qua kiểm tra lỗi thiết kế cơ bản (DRC) và được hàn lắp hoàn chỉnh, sẵn sàng cho giai đoạn lập trình và đo kiểm.
+- **Phần đạt:** Phần cứng đáp ứng đầy đủ các khối chức năng đề ra, gồm khối nguồn hạ áp 5 V xuống 3,3 V ổn định (dòng cực đại ước tính khoảng 115,4 mA, nhiệt độ mối nối U1 khoảng 51,6 °C), khối xử lý STM32F103C8T6 thu nhận đồng thời hai kênh dòng–quang và khối truyền thông RS-485 (chênh áp chờ toàn bus khoảng 0,293 V > +0,2 V) kết nối về Gateway ESP32 DevKit V1. Hai mạch đã vượt qua kiểm tra lỗi thiết kế cơ bản (DRC) và được hàn lắp hoàn chỉnh, sẵn sàng cho giai đoạn lập trình và đo kiểm.
 - **Phần chưa đạt và hướng khắc phục:**
   - *Nguyên nhân:* Giá trị một số linh kiện thụ động ở khâu đo ($R_2 = 150\,\Omega$, $R_6 = 10\,\mathrm{k\Omega}$, $C_{15} = 100\text{ pF}$, lọc RC $1\,\mathrm{k\Omega}/10\text{ nF}$) hiện mới dựa trên tính toán lý thuyết, chưa có số liệu đối chiếu từ dạng xung chớp hồ quang thực tế. Bên cạnh đó, do hạn chế về điều kiện gia công nhiều phiên bản PCB để thử nghiệm đối chứng và chưa đánh giá chuyên sâu theo tiêu chuẩn IPC cũng như EMI/EMC, nên mức độ tối ưu của việc chọn linh kiện, bố trí và đi dây đối với tín hiệu xung nhanh ở phiên bản đầu tiên vẫn chưa được kiểm chứng đầy đủ.
   - *Hướng khắc phục:* Do không có điều kiện gia công lại mạch in trong phạm vi đồ án, hệ thống khắc phục trên phần cứng hiện tại bằng cách hiệu chỉnh linh hoạt độ nhạy và ngưỡng phát hiện thông qua thuật toán xử lý số ở **Chương 4**, đồng thời kiểm chứng đáp ứng thực tế của mạch ở **Chương 5**. Việc đo dạng són xung hồ qguang bằng máy hiện sóng để tối ưu lại linh kiện khâu đo và rà soát bố trí, đi dây theo chuẩn IPC, EMI/EMC được ghi nhận làm hướng phát triển mở rộng sau đồ án.
@@ -728,7 +728,7 @@ Chương 3 đã hoàn thành việc tính toán sơ đồ nguyên lý, thiết k
 
 [9] Hamamatsu Photonics, [Si photodiodes — Technical note](https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_pd_kspd9001e.pdf), mục 1-1 “Structure”, 2-6 “Response speed” và 3-1 “Connection to an op amp”. Cấu tạo photodiode, điện dung tiếp giáp và ảnh hưởng đến đáp ứng mạch.
 
-[11] ICShop, [ESP32 DevKit V1 — phiên bản USB Type-C](https://www.icshop.com.tw/products/368030501852), ảnh bo và sơ đồ chân tham chiếu.
+[11] ICShop, [ESP32 DevKit V1 — phiên bản USB Type-C](https://www.icshop.com.tw/products/368030501852), ảnh mạch và sơ đồ chân tham chiếu.
 
 [12] Espressif Systems, [ESP-IDF v5.5 — Universal Asynchronous Receiver/Transmitter (UART), ESP32](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/api-reference/peripherals/uart.html), mục “Introduction”, “Set Communication Parameters” và “Set Communication Pins”. Căn cứ ba bộ UART, cấu hình baud/data/parity/stop và định tuyến chân bằng uart_set_pin(). GPIO17/GPIO16, việc dành UART0 cho đường laptop và lịch hỏi–đáp là cấu hình của dự án.
 

@@ -1,6 +1,6 @@
 # 2.1. Tìm hiểu về hệ thống bảo vệ hồ quang công nghiệp
 
-Trong tủ điện công nghiệp, hệ thống bảo vệ hồ quang có thể phối hợp hai tín hiệu để phát hiện sự cố. Cảm biến quang ghi nhận chớp sáng trong khoang giám sát, còn biến dòng cung cấp tín hiệu để kiểm tra dòng điện có vượt ngưỡng hay không. Hai mục dưới đây giới thiệu cách sử dụng các cảm biến này trong công nghiệp để làm cơ sở thiết kế khối thu tín hiệu của đồ án.
+Trong tủ điện công nghiệp, hệ thống bảo vệ hồ quang phải tính đến chớp sáng phát sinh khi thiết bị đóng cắt vận hành bình thường. Ví dụ, khi contactor ngắt tải, hồ quang có thể xuất hiện thoáng qua ở tiếp điểm rồi tắt trong buồng dập. [79] Để hạn chế tác động nhầm, khi cảm biến quang ghi nhận chớp sáng trong khoang giám sát, hệ thống có thể dùng tín hiệu từ biến dòng để kiểm tra xem dòng điện có đồng thời vượt ngưỡng hay không. Ở chế độ phối hợp, rơ-le chỉ phát lệnh cắt khi cả tín hiệu quang và dòng điện đều thỏa điều kiện tác động. [80] Hai mục dưới đây giới thiệu cách sử dụng các cảm biến này trong công nghiệp để làm cơ sở thiết kế khối thu tín hiệu của đồ án.
 
 ## 2.1.1. Cảm biến ánh sáng công nghiệp
 
@@ -394,12 +394,12 @@ Trong hệ thống của đồ án, Node gửi bản tin về Gateway qua RS-485
 
 ### 2.3.1.1. Cấu tạo
 
-Trong hệ thống nhúng của đề tài, việc thu thập tín hiệu dòng điện là điều kiện phối hợp quan trọng nhằm xác định sự cố chớp hồ quang (kết hợp tiêu chí quang và quá dòng). Các biến dòng công nghiệp đầu ra 5 A/1 A ở trên có kích thước cồng kềnh và dòng thứ cấp quá lớn so với vi điều khiển. Do đó, đề tài lựa chọn cảm biến dòng điện **DL-CT08CL6-1000/1**, là loại biến dòng mini dạng xỏ dây chuyên dụng cho bo mạch điện tử với đầu ra mức miliampe. [20], [40]
+Trong hệ thống nhúng của đề tài, việc thu thập tín hiệu dòng điện là điều kiện phối hợp quan trọng nhằm xác định sự cố chớp hồ quang (kết hợp tiêu chí quang và quá dòng). Các biến dòng công nghiệp đầu ra 5 A/1 A ở trên có kích thước cồng kềnh và dòng thứ cấp quá lớn so với vi điều khiển. Do đó, đề tài lựa chọn cảm biến dòng điện **DL-CT08CL6-1000/1**, là loại biến dòng mini dạng xỏ dây chuyên dụng cho mạch điện tử với đầu ra mức miliampe. [20], [40]
 
 Cấu tạo của cảm biến DL-CT08CL6-1000/1 gồm:
 - **Lõi từ:** Dạng vòng xuyến (toroidal) vật liệu từ tính cao, dẫn từ thông móc vòng giữa hai cuộn dây.
 - **Cuộn sơ cấp ($N_1 = 1$):** Là chính dây dẫn pha tải được luồn xuyên qua tâm cảm biến.
-- **Cuộn thứ cấp ($N_2 = 1000$):** Quấn đều quanh lõi từ, đưa dòng cảm ứng ra hai dây dẫn mềm nối vào bo mạch.
+- **Cuộn thứ cấp ($N_2 = 1000$):** Quấn đều quanh lõi từ, đưa dòng cảm ứng ra hai dây dẫn mềm nối vào mạch.
 - **Vỏ bảo vệ:** Vỏ nhựa đúc kín cách điện, bảo vệ cuộn dây và định hình lỗ luồn dây. [20], [40]
 
 ![Biến dòng DL-CT08CL6-1000/1](hinh_chuong_2/2_21_ct_thuc_te.png)
@@ -691,7 +691,7 @@ MAX3485 là IC thu phát RS-485 bán song công (dùng chung cặp dây A/B, lu�
 
 ### 2.3.5.2. Module MAX3485
 
-Module MAX3485 là bo chuyển đổi UART–RS-485 dùng để kết nối cổng UART của vi điều khiển với cặp dây A/B. Ký hiệu RXD/TXD trên bo đặt theo chiều dữ liệu của module và đã được đối chiếu thông mạch với các chân IC theo datasheet (Bảng 2.9). [13]
+Module MAX3485 là mạch chuyển đổi UART–RS-485 dùng để kết nối cổng UART của vi điều khiển với cặp dây A/B. Ký hiệu RXD/TXD trên mạch đặt theo chiều dữ liệu của module và đã được đối chiếu thông mạch với các chân IC theo datasheet (Bảng 2.9). [13]
 
 ![Hai mặt của module MAX3485](hinh_chuong_2/2_30_module_max3485_rs485_v205_mat_ic_tren.png)
 
@@ -711,9 +711,9 @@ Module MAX3485 là bo chuyển đổi UART–RS-485 dùng để kết nối cổ
 
 ## 2.3.6. ESP32 DevKit V1
 
-ESP32 DevKit V1 là bo phát triển sử dụng vi điều khiển ESP32, đảm nhiệm vai trò **bên nhận (Gateway)** trong đồ án. Vi điều khiển ESP32 dùng lõi xử lý Xtensa LX6 32 bit. [15] Bo nhận bản tin từ node qua cổng UART nối với module MAX3485, xử lý và đẩy dữ liệu lên máy tính giám sát qua cổng USB–UART tích hợp. [15], [24]
+ESP32 DevKit V1 là mạch phát triển sử dụng vi điều khiển ESP32, đảm nhiệm vai trò **bên nhận (Gateway)** trong đồ án. Vi điều khiển ESP32 dùng lõi xử lý Xtensa LX6 32 bit. [15] Mạch nhận bản tin từ node qua cổng UART nối với module MAX3485, xử lý và đẩy dữ liệu lên máy tính giám sát qua cổng USB–UART tích hợp. [15], [24]
 
-![Bo ESP32 DevKit V1 dùng cổng USB Type-C](hinh_chuong_2/2_31_esp32_devkit_v1_thuc_te.png)
+![Mạch ESP32 DevKit V1 dùng cổng USB Type-C](hinh_chuong_2/2_31_esp32_devkit_v1_thuc_te.png)
 
 *Hình 2.31. ESP32 DevKit V1 với cổng USB Type-C.*
 
@@ -725,7 +725,7 @@ ESP32 DevKit V1 là bo phát triển sử dụng vi điều khiển ESP32, đả
 | Bộ nhớ | 520 KB SRAM, 4 MB Flash | Đệm gói tin UART và lưu chương trình, cấu hình. |
 | Điện áp logic GPIO | 3,3 V | Tương thích trực tiếp với module MAX3485, không cần mạch chuyển mức. |
 | Giao tiếp nối tiếp | Nhiều bộ UART phần cứng | Tách riêng UART giao tiếp RS-485 với cổng USB–UART lên máy tính. |
-| Cổng USB–UART tích hợp | USB Type-C | Cấp nguồn cho bo và truyền dữ liệu trực tiếp lên máy tính giám sát. |
+| Cổng USB–UART tích hợp | USB Type-C | Cấp nguồn cho mạch và truyền dữ liệu trực tiếp lên máy tính giám sát. |
 | Kết nối không dây | Wi-Fi 802.11 b/g/n, Bluetooth | Sẵn sàng mở rộng gửi cảnh báo hoặc giám sát từ xa. |
 
 **Cơ chế xử lý tại Gateway:** ESP32 DevKit V1 dùng một bộ UART phần cứng để nhận gói tin từ module MAX3485 (đồng thời điều khiển chân chọn chiều thu/phát), kiểm tra tính toàn vẹn dữ liệu trong bộ đệm SRAM rồi chuyển tiếp qua cổng USB–UART lên máy tính giám sát. Nhờ tách riêng hai giao diện nối tiếp và có sẵn kết nối không dây, hệ thống vừa đảm bảo truyền nhận ổn định tại chỗ vừa sẵn sàng mở rộng giám sát từ xa. [15], [24]
@@ -825,7 +825,7 @@ Thạch anh YXC YSX531SL 8 MHz là linh kiện cộng hưởng thụ động. Ti
 
 - **Tần số phù hợp với STM32F103C8T6.** Tần số 8 MHz nằm trong dải dao động thạch anh ngoài của vi điều khiển. Bộ nhân tần PLL có thể nhân xung nhịp 8 MHz lên 72 MHz để làm xung nhịp hệ thống. [11], [12]
 - **Chu kỳ lấy mẫu ổn định.** Bộ định thời sử dụng xung nhịp hệ thống để kích ADC đều đặn theo chu kỳ lấy mẫu đã đặt. [11], [12]
-- **Lắp đặt trên PCB.** Vỏ dán SMD 5,0 × 3,2 mm cho phép hàn trực tiếp linh kiện lên bề mặt bo.
+- **Lắp đặt trên PCB.** Vỏ dán SMD 5,0 × 3,2 mm cho phép hàn trực tiếp linh kiện lên bề mặt mạch.
 
 ![Thạch anh YXC YSX531SL](hinh_chuong_2/2_36_thach_anh_ysx531sl.png)
 
@@ -945,7 +945,7 @@ Những nội dung này là cơ sở trực tiếp để triển khai thiết k�
 
 [23] IC Đây Rồi, [MAX3485ESA](https://icdayroi.com/max3485esa), nguồn ảnh sản phẩm.
 
-[24] RobuKits, [ESP32 DevKit V1](https://robukits.in/product/301/esp32-development-board-esp32-devkit-v1), nguồn ảnh bo USB Type-C.
+[24] RobuKits, [ESP32 DevKit V1](https://robukits.in/product/301/esp32-development-board-esp32-devkit-v1), nguồn ảnh mạch USB Type-C.
 
 [25] MakerBazar, [TTL to RS485 Converter](https://makerbazar.in/products/ttl-to-rs485-power-supply-converter-board-hardware-auto-control-module), nguồn ảnh module MAX3485. Các thông số IC được dẫn theo [13].
 
@@ -1030,3 +1030,7 @@ Những nội dung này là cơ sở trực tiếp để triển khai thiết k�
 [77] P. Sethi và S. R. Sarangi, [*Internet of Things: Architectures, Protocols, and Applications*](https://doi.org/10.1155/2017/9324035), *Journal of Electrical and Computer Engineering*, 2017, mục 2.1, mô hình IoT ba lớp.
 
 [78] mPython, [*Tài liệu mPython 2.0.1*](https://mpython.readthedocs.io/zh-cn/v2.0.1/tutorials/advance/iot/index.html), mục 8.1.3 về kiến trúc IoT, nguồn Hình 2.16.
+
+[79] Schneider Electric, [*AC Contactor: Its Kinds, Use, and Principles of Operations*](https://eshop.se.com/in/blog/post/ac-contactors-use-and-working-priciples.html), mục “Key Components of an AC Contactor”.
+
+[80] ABB, [*REA Arc Fault Detection System*](https://electrification.us.abb.com/products/arc-flash-protection-current-limiters/rea-arc-fault-detection-system), chức năng giám sát quang và quá dòng.

@@ -381,7 +381,7 @@ Xem thêm: [Điện áp BIAS](#phu-luc-3).
 | **Giá thành** | Thấp với các trị số phổ thông [9]. | Kinh tế khi cần điện dung lớn [9]. | Cao hơn tụ gốm và tụ hóa nhôm thông dụng [9]. |
 | **Ứng dụng** | Lọc nguồn sát chân IC, lọc nhiễu cao tần và mạch RC [4], [6]. | San phẳng sau chỉnh lưu và dự trữ điện tích tải lớn [2], [5]. | Lọc và ổn định nguồn DC nơi cần tụ SMD nhỏ gọn [3], [9]. |
 
-*Nhận xét:* Trong đồ án, bo Node dùng tụ gốm (MLCC) để lọc nhiễu cao tần sát chân IC và làm tụ lọc tín hiệu RC; dùng tụ tantalum cho C1 (10 µF) và C2 (22 µF) ở khối nguồn LD1117S33TR để ổn định đầu ra và tiết kiệm diện tích PCB.
+*Nhận xét:* Trong đồ án, mạch Node dùng tụ gốm (MLCC) để lọc nhiễu cao tần sát chân IC và làm tụ lọc tín hiệu RC; dùng tụ tantalum cho C1 (10 µF) và C2 (22 µF) ở khối nguồn LD1117S33TR để ổn định đầu ra và tiết kiệm diện tích PCB.
 
 ### Tài liệu tham khảo
 
